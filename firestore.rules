@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// Finanças Família Martins — regras de segurança do Firestore
+// - Cada pessoa só lê e escreve dentro de users/{seu uid}/...
+// - Só e-mails confirmados e liberados em admin/members (campo "emails") têm acesso.
+// - admin/members só pode ser alterado pelo console do Firebase ou pelo gcloud (nunca pelo app).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isMember() {
+      let members = /databases/$(database)/documents/admin/members;
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(members)
+        && request.auth.token.email.lower() in get(members).data.emails;
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid && isMember();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

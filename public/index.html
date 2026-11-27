@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Finanças Família Martins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: liquid-glass app — soft colour-field backdrop, floating glass icon rail on the left, glass header and panels in one column to its right */
+:root{
+  --bg:#eef1f8;
+  --blob1:#9ec5ff; --blob2:#ffc3a8; --blob3:#b9f0dc; --blob4:#d9c4ff;
+  --glass:rgba(255,255,255,.52); --glass-2:rgba(255,255,255,.34); --glass-hi:rgba(255,255,255,.85);
+  --glass-edge:rgba(255,255,255,.7); --glass-shadow:0 8px 32px rgba(40,52,90,.12),0 1px 2px rgba(40,52,90,.06);
+  --surface-solid:#ffffff; --surface-2:rgba(120,130,160,.12); --line:rgba(60,70,100,.12);
+  --ink:#141823; --ink-2:#4f586b; --ink-3:#7c8597;
+  --accent:#007aff; --accent-ink:#ffffff; --accent-soft:rgba(0,122,255,.14);
+  --pos:#1a8f45; --neg:#d70015; --warn:#b26b00;
+  --s1:#257de0; --s2:#f47230; --grid:rgba(60,70,100,.10);
+  --scrim:rgba(20,24,35,.28);
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",ui-sans-serif,system-ui,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --f-num:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",ui-sans-serif,system-ui,sans-serif;
+  --r:22px; --rail:68px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b0e17;
+  --blob1:#1b4fb8; --blob2:#8a3a2a; --blob3:#0f6b57; --blob4:#4b2d99;
+  --glass:rgba(40,46,64,.48); --glass-2:rgba(40,46,64,.32); --glass-hi:rgba(255,255,255,.14);
+  --glass-edge:rgba(255,255,255,.14); --glass-shadow:0 10px 36px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3);
+  --surface-solid:#1c2130; --surface-2:rgba(255,255,255,.08); --line:rgba(255,255,255,.10);
+  --ink:#eef1f7; --ink-2:#b2b9c8; --ink-3:#848c9e;
+  --accent:#0a84ff; --accent-ink:#ffffff; --accent-soft:rgba(10,132,255,.24);
+  --pos:#4cd17a; --neg:#ff6961; --warn:#ffb340;
+  --s1:#338ced; --s2:#e76624; --grid:rgba(255,255,255,.08); --scrim:rgba(0,0,0,.45); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0b0e17;
+  --blob1:#1b4fb8; --blob2:#8a3a2a; --blob3:#0f6b57; --blob4:#4b2d99;
+  --glass:rgba(40,46,64,.48); --glass-2:rgba(40,46,64,.32); --glass-hi:rgba(255,255,255,.14);
+  --glass-edge:rgba(255,255,255,.14); --glass-shadow:0 10px 36px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3);
+  --surface-solid:#1c2130; --surface-2:rgba(255,255,255,.08); --line:rgba(255,255,255,.10);
+  --ink:#eef1f7; --ink-2:#b2b9c8; --ink-3:#848c9e;
+  --accent:#0a84ff; --accent-ink:#ffffff; --accent-soft:rgba(10,132,255,.24);
+  --pos:#4cd17a; --neg:#ff6961; --warn:#ffb340;
+  --s1:#338ced; --s2:#e76624; --grid:rgba(255,255,255,.08); --scrim:rgba(0,0,0,.45); color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+.authwrap{position:fixed;inset:0;z-index:40;display:grid;place-items:center;overflow:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(42vmax 42vmax at 4% 2%,var(--blob1),transparent 70%),radial-gradient(36vmax 36vmax at 100% 22%,var(--blob2),transparent 70%),radial-gradient(40vmax 40vmax at 40% 108%,var(--blob3),transparent 70%),var(--bg)}
+.authcard{width:100%;max-width:400px;border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;gap:14px}
+.authcard h1{font-size:24px}
+.authcard .field input{background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:11px 12px;font-size:16px}
+.authcard .btn.primary{padding:12px 16px;font-size:15px}
+.authcard .notice.ok{color:var(--pos)}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;padding:4px 0;font-size:13px}
+.logout{border:1px solid var(--glass-edge);background:var(--glass-2);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--ink-2)}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;min-height:100vh}
+/* colour field behind the glass */
+.backdrop{display:none}
+body{background:
+  radial-gradient(42vmax 42vmax at 4% 2%,var(--blob1),transparent 70%),
+  radial-gradient(36vmax 36vmax at 100% 22%,var(--blob2),transparent 70%),
+  radial-gradient(40vmax 40vmax at 40% 108%,var(--blob3),transparent 70%),
+  radial-gradient(30vmax 30vmax at 88% 96%,var(--blob4),transparent 70%),
+  var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+
+/* the glass material */
+.glass,.panel,.kpi,.top,.rail,.modal,.act,.month{
+  background:linear-gradient(180deg,var(--glass-hi) -40%,var(--glass) 40%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-hi)}
+
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.02em}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding-left:calc(var(--rail) + 18px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* left icon rail */
+.rail{position:fixed;z-index:8;left:max(12px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);
+  width:var(--rail);padding:8px;border-radius:28px;display:flex;flex-direction:column;gap:6px}
+.rail button{position:relative;border:0;background:transparent;border-radius:20px;padding:10px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-2);transition:background .2s,color .2s,transform .15s}
+.rail button svg{width:24px;height:24px}
+.rail button span{font-size:9.5px;font-weight:600;letter-spacing:.01em;line-height:1}
+.rail button:hover{background:var(--surface-2)}
+.rail button:active{transform:scale(.94)}
+.rail button[aria-selected="true"]{color:var(--accent);background:var(--glass-hi);box-shadow:0 2px 10px rgba(0,0,0,.08),inset 0 0 0 1px var(--glass-edge)}
+.rail .sep{height:1px;background:var(--line);margin:2px 8px}
+
+/* top bar */
+.top{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;margin-top:12px;border-radius:var(--r);padding:12px 14px 12px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand h1{font-size:24px;font-weight:700}
+.brand .who{color:var(--ink-3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month{display:flex;align-items:center;gap:2px;border-radius:999px;padding:3px;box-shadow:inset 0 1px 0 var(--glass-hi)}
+.month button{border:0;background:transparent;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:var(--accent)}
+.month button:hover{background:var(--surface-2)}
+.month span{min-width:132px;text-align:center;font-weight:600}
+
+@media (max-width:760px){
+  :root{--rail:56px}
+  .wrap{padding-left:calc(var(--rail) + 10px)}
+  body{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .rail{left:max(8px,env(safe-area-inset-left,0px));padding:6px;border-radius:24px}
+  .rail button{padding:9px 0 6px;border-radius:17px}
+  .rail button svg{width:22px;height:22px}
+  .rail button span{font-size:8.5px}
+  .brand h1{font-size:20px}
+  .top{padding:10px 10px 10px 14px}
+  .month span{min-width:100px;font-size:13px}
+}
+
+/* panels */
+main{display:grid;gap:14px;padding-top:14px}
+.panel{border-radius:var(--r);padding:18px;min-width:0}
+.panel h2{font-size:17px;font-weight:650;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.panel h2 small{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--ink-3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{border-radius:var(--r);padding:16px 18px;min-width:0}
+.kpi .lbl{font-size:12px;font-weight:600;color:var(--ink-2)}
+.kpi .val{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi .val{font-size:19px}}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+
+.chartbox{position:relative;height:260px}
+.chartbox.tall{height:320px}
+
+/* actions */
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.actions{grid-template-columns:1fr}}
+.act{display:flex;gap:14px;align-items:flex-start;text-align:left;border-radius:var(--r);padding:18px;transition:transform .15s,box-shadow .2s}
+.act:hover{transform:translateY(-2px)}
+.act.drag{outline:2px dashed var(--accent);outline-offset:-6px}
+.act svg{flex:none;width:44px;height:44px;padding:10px;border-radius:14px;color:#fff;background:linear-gradient(160deg,#3d9bff,#0060df);box-shadow:0 4px 12px rgba(0,96,223,.35)}
+#actPhoto svg{background:linear-gradient(160deg,#ffa25c,#f0612a);box-shadow:0 4px 12px rgba(240,97,42,.35)}
+#actManual svg{background:linear-gradient(160deg,#4bd88a,#18a457);box-shadow:0 4px 12px rgba(24,164,87,.35)}
+.act b{display:block;font-family:var(--f-display);font-size:16px;margin-bottom:2px}
+.act span{color:var(--ink-2);font-size:13px}
+
+.btn{border:1px solid var(--glass-edge);background:var(--glass-2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;padding:8px 16px;font-weight:600;color:var(--ink)}
+.btn:hover{background:var(--glass-hi)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 4px 14px rgba(0,122,255,.3)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn.danger{color:var(--neg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* list */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters input,.filters select,.field input,.field select{background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:9px 12px;min-width:0}
+.filters input:focus,.field input:focus,.field select:focus{border-color:var(--accent);outline:none;background:var(--glass-hi)}
+.filters input{flex:1 1 180px}
+.txlist{display:flex;flex-direction:column}
+.dayhead{font-size:12px;font-weight:600;color:var(--ink-3);padding:14px 4px 6px;display:flex;justify-content:space-between;text-transform:capitalize}
+.tx{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 8px;border:0;border-radius:14px;background:transparent;text-align:left;width:100%}
+.tx+.tx{box-shadow:0 -1px 0 var(--line)}
+.tx:hover{background:var(--surface-2);box-shadow:none}
+.tx:hover+.tx{box-shadow:none}
+.tx .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);font-size:11px;font-weight:700;color:var(--accent)}
+.tx .d{min-width:0}
+.tx .d b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .d span{font-size:12px;color:var(--ink-3)}
+.tx .amt{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);margin-right:4px}
+.chip.cash{background:rgba(52,199,89,.18);color:var(--pos)}
+
+.empty{color:var(--ink-2);padding:24px 8px;text-align:center}
+.empty b{display:block;color:var(--ink);font-family:var(--f-display);font-size:16px;margin-bottom:4px}
+
+/* budgets */
+.bud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:11px 0;border-top:1px solid var(--line)}
+.bud:first-child{border-top:0}
+.bud .name{font-weight:600}
+.bud .nums{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-2);text-align:right}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar i.warn{background:var(--warn)} .bar i.over{background:var(--neg)}
+.bud .state{grid-column:1/-1;font-size:12px;color:var(--ink-3)}
+.budedit{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;font-weight:600;color:var(--ink-2)}
+
+/* modal */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px))}
+@media (min-width:761px){.scrim{align-items:center;padding-bottom:12px}}
+.modal{background:linear-gradient(180deg,var(--glass-hi) -40%,var(--glass) 40%),var(--glass);border-radius:26px 26px 0 0;width:100%;max-width:880px;max-height:92vh;display:flex;flex-direction:column;min-width:0;
+  -webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%)}
+@media (min-width:761px){.modal{border-radius:26px}}
+.modal header{padding:18px 20px 8px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.modal header h3{font-size:19px}
+.modal header p{margin:4px 0 0;color:var(--ink-2);font-size:13px}
+.modal .body{padding:8px 20px;overflow:auto;min-height:0}
+.modal footer{padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.x{border:0;background:var(--surface-2);width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;color:var(--ink-2);display:grid;place-items:center}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.formgrid{grid-template-columns:1fr}}
+.formgrid .wide{grid-column:1/-1}
+
+.revtable{width:100%;border-collapse:collapse;min-width:640px}
+.revtable th{font-size:12px;font-weight:600;color:var(--ink-3);text-align:left;padding:6px 4px}
+.revtable td{padding:4px;border-top:1px solid var(--line);vertical-align:middle}
+.revtable input,.revtable select{width:100%;background:var(--surface-2);border:1px solid transparent;border-radius:9px;padding:6px 8px;min-width:0}
+.revtable input.n{font-variant-numeric:tabular-nums;text-align:right}
+.revtable tr.dup td{opacity:.5}
+.revtable .flag{font-size:11px;color:var(--warn);white-space:nowrap}
+.tscroll{overflow-x:auto}
+
+.progress{display:flex;gap:12px;align-items:center;padding:20px 0}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--surface-2);border-top-color:var(--accent);animation:sp 0.9s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.act:hover{transform:none}}
+.preview{max-height:180px;border-radius:12px;border:1px solid var(--glass-edge)}
+
+.notice{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--glass-edge);border-radius:16px;padding:10px 14px;font-size:13px;color:var(--ink-2)}
+.notice.err{color:var(--neg)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;background:rgba(30,34,46,.82);color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:500;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-2);margin:-4px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rowflex{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.muted{color:var(--ink-3);font-size:12px}
+.lang{gap:0}
+.lang button{width:auto;min-width:38px;padding:0 10px;font-size:13px;font-weight:700;border-radius:999px;color:var(--ink-2)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.catcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.catcols{grid-template-columns:1fr}}
+.cathead{font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.catchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--glass-edge);background:var(--glass-2);border-radius:999px;padding:6px 12px;font-weight:500;font-size:13px}
+.catchip:hover{background:var(--glass-hi)}
+.catchip.fixed{opacity:.75;cursor:default}
+.catchip small{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.catadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.catadd input,.catadd select{background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:9px 12px;min-width:0}
+.catadd input{flex:1 1 180px}
+.ytable{width:100%;border-collapse:collapse;font-size:13px}
+.ytable th{font-size:12px;font-weight:600;color:var(--ink-3);text-align:left;padding:6px 6px}
+.ytable td{padding:7px 6px;border-top:1px solid var(--line)}
+.ytable td.n,.ytable th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ytable tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.taxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.taxcard{border:1px solid var(--glass-edge);background:var(--glass-2);border-radius:16px;padding:12px 14px}
+.taxcard b{display:block;font-size:13px}
+.taxcard .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.taxcard span{font-size:12px;color:var(--ink-3)}
+.taxdet{margin-top:14px}
+.taxdet summary{cursor:pointer;font-weight:600;color:var(--accent)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.panel,.kpi,.top,.rail,.modal,.act,.month{background:var(--surface-solid)}}
+</style>
+</head>
+<body>
+
+
+<div id="authScreen" class="authwrap" hidden>
+  <form class="authcard glass" id="authForm" novalidate>
+    <h1>Finanças Família Martins</h1>
+    <p class="muted" id="authSub" style="font-size:13px;margin:0">Entre com seu e-mail e senha.</p>
+    <div id="authFields" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field" id="authNameRow" hidden><label for="authName">Seu nome</label><input id="authName" type="text" autocomplete="given-name"></div>
+      <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="authPass">Senha</label><input id="authPass" type="password" autocomplete="current-password" minlength="8" required></div>
+    </div>
+    <div class="notice err" id="authErr" hidden></div>
+    <button class="btn primary" id="authGo" type="submit">Entrar</button>
+    <div class="rowflex" id="authLinks"><button type="button" class="linkbtn" id="authToggle">Criar conta</button><button type="button" class="linkbtn" id="authReset">Esqueci a senha</button></div>
+    <div id="verifyBox" hidden style="display:flex;flex-direction:column;gap:10px">
+      <button type="button" class="btn primary" id="vDone">Já confirmei</button>
+      <div class="rowflex"><button type="button" class="linkbtn" id="vResend">Reenviar e-mail</button><button type="button" class="linkbtn" id="vOut">Sair</button></div>
+    </div>
+    <div class="lang month" role="group" aria-label="Idioma" style="align-self:center"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div>
+  </form>
+</div>
+<nav class="tabs rail" role="tablist" aria-label="Seções">
+  <button role="tab" data-view="painel" aria-selected="true" title="Painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></svg><span>Painel</span></button>
+  <button role="tab" data-view="lancamentos" aria-selected="false" title="Lançamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span>Lançam.</span></button>
+  <button role="tab" data-view="importar" aria-selected="false" title="Adicionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span>Adicionar</span></button>
+  <button role="tab" data-view="orcamentos" aria-selected="false" title="Orçamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg><span>Orçam.</span></button>
+  <button role="tab" data-view="ano" aria-selected="false" title="Resumo anual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Ano</span></button>
+</nav>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Finanças Família Martins</h1><span class="who" id="who"></span></div>
+    <div class="month" role="group" aria-label="Mês">
+      <button id="prevM" aria-label="Mês anterior">‹</button>
+      <span id="monthLbl" class="num"></span>
+      <button id="nextM" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="lang month" role="group" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="de" aria-pressed="false">DE</button></div>
+    <button class="logout" id="btnLogout" title="Sair da conta">Sair</button>
+  </header>
+
+  <div id="status" class="notice" style="margin-top:16px" hidden></div>
+
+  <!-- PAINEL -->
+  <main id="v-painel">
+    <section class="kpis" aria-label="Resumo do mês">
+      <div class="kpi"><div class="lbl">Entradas</div><div class="val pos" id="kIn">–</div><div class="sub" id="kInSub">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Saídas</div><div class="val neg" id="kOut">–</div><div class="sub" id="kOutSub">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Saldo do mês</div><div class="val" id="kBal">–</div><div class="sub" id="kBalSub">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Dinheiro vivo</div><div class="val" id="kCash">–</div><div class="sub" id="kCashSub">&nbsp;</div></div>
+    </section>
+    <div class="grid2">
+      <section class="panel"><h2>Gastos por categoria <small id="catTotal"></small></h2><div class="chartbox tall"><canvas id="cCat" role="img" aria-label="Gastos por categoria"></canvas></div><div id="catEmpty" class="empty" hidden><b>Sem gastos neste mês</b>Importe um extrato ou fotografe um recibo.</div></section>
+      <section class="panel"><h2>Gasto acumulado <small>este mês × mês anterior</small></h2>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Este mês</span><span><i style="background:var(--s2)"></i>Mês anterior</span></div>
+        <div class="chartbox"><canvas id="cCum" role="img" aria-label="Gasto acumulado por dia"></canvas></div></section>
+    </div>
+    <div class="grid2">
+      <section class="panel"><h2>Entradas × saídas <small>últimos 6 meses</small></h2>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Entradas</span><span><i style="background:var(--s2)"></i>Saídas</span></div>
+        <div class="chartbox"><canvas id="cHist" role="img" aria-label="Entradas e saídas por mês"></canvas></div></section>
+      <section class="panel"><h2>Orçamentos do mês <small><button class="btn" data-go="orcamentos" style="padding:3px 10px">Editar</button></small></h2><div id="budMini"></div></section>
+    </div>
+    <section class="panel"><h2>Últimos lançamentos <small><button class="btn" data-go="lancamentos" style="padding:3px 10px">Ver todos</button></small></h2><div id="recent" class="txlist"></div></section>
+  </main>
+
+  <!-- LANCAMENTOS -->
+  <main id="v-lancamentos" hidden>
+    <section class="panel">
+      <div class="rowflex" style="margin-bottom:12px"><h2 style="margin:0">Lançamentos do mês</h2>
+        <div style="display:flex;gap:8px"><button class="btn" id="btnCsv" hidden>Exportar CSV</button><button class="btn primary" id="btnNew">+ Novo</button></div></div>
+      <div class="filters">
+        <input id="fQ" type="search" placeholder="Buscar descrição…" aria-label="Buscar">
+        <select id="fCat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+        <select id="fAcc" aria-label="Conta"><option value="">Banco e dinheiro</option><option value="banco">Só banco</option><option value="dinheiro">Só dinheiro vivo</option></select>
+      </div>
+      <div id="list" class="txlist"></div>
+    </section>
+  </main>
+
+  <!-- IMPORTAR -->
+  <main id="v-importar" hidden>
+    <div class="actions">
+      <button class="act" id="actPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Extrato do banco (PDF)</b><span>Envie o PDF que o app do banco gera. As transações são lidas e você revisa antes de lançar.</span></div></button>
+      <button class="act" id="actPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Foto de recibo (Rechnung)</b><span>Tire a foto do Kassenbon de uma compra em dinheiro. Valor, loja e itens são reconhecidos.</span></div></button>
+      <button class="act" id="actManual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg><div><b>Lançamento manual</b><span>Registre uma entrada ou saída à mão.</span></div></button>
+    </div>
+    <input type="file" id="inPdf" accept="application/pdf,.pdf" multiple hidden>
+    <input type="file" id="inPhoto" accept="image/*" capture="environment" hidden>
+    <input type="file" id="inPhotoGal" accept="image/*" multiple hidden>
+    <section class="panel">
+      <h2>Como funciona</h2>
+      <p style="margin:0 0 8px;color:var(--ink-2);max-width:65ch">O PDF é lido no seu navegador e o texto vai para o Claude, que identifica data, descrição, valor e categoria de cada transação. Para recibos, a foto é analisada da mesma forma. Nada é lançado sem você revisar; transações que já existem são marcadas como duplicadas.</p>
+      <div class="rowflex"><span class="muted">No notebook, você também pode arrastar PDFs e fotos para os botões acima.</span><button class="btn" id="actGallery">Escolher fotos da galeria</button></div>
+    </section>
+  </main>
+
+  <!-- ORCAMENTOS -->
+  <main id="v-orcamentos" hidden>
+    <section class="panel">
+      <h2>Categorias <small>toque numa categoria para renomear ou remover</small></h2>
+      <div class="catcols">
+        <div><h3 class="cathead">Gastos</h3><div class="chips" id="catGasto"></div></div>
+        <div><h3 class="cathead">Ganhos</h3><div class="chips" id="catGanho"></div><h3 class="cathead" style="margin-top:12px">Neutra</h3><div class="chips" id="catNeutral"></div></div>
+      </div>
+      <div class="catadd">
+        <input id="newCat" type="text" maxlength="40" placeholder="Nova categoria" aria-label="Nova categoria">
+        <select id="newCatType" aria-label="Tipo"><option value="gasto">Gasto</option><option value="ganho">Ganho</option></select>
+        <button class="btn primary" id="btnAddCat">Adicionar</button>
+      </div>
+      <p class="muted" style="margin:10px 0 0">“Outros” e “Transferências” são fixas. Transferências (como o pagamento da fatura do cartão) não contam como gasto nem como ganho.</p>
+    </section>
+    <section class="panel"><h2>Situação do mês</h2><div id="budFull"></div></section>
+    <section class="panel">
+      <h2>Limites mensais por categoria <small>deixe vazio para não acompanhar</small></h2>
+      <div class="budedit" id="budEdit"></div>
+      <div class="rowflex" style="margin-top:16px">
+        <div class="field" style="flex-direction:row;align-items:center;gap:8px"><label for="cfgCur">Moeda</label><select id="cfgCur"><option value="EUR">Euro (€)</option><option value="BRL">Real (R$)</option><option value="USD">Dólar (US$)</option><option value="CHF">Franco suíço (CHF)</option></select></div>
+        <button class="btn primary" id="btnSaveBud">Salvar orçamentos</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Backup dos dados <small>arquivo JSON</small></h2>
+      <p style="margin:0 0 12px;color:var(--ink-2);max-width:70ch">Exporte todos os seus lançamentos, categorias, orçamentos e grupos fiscais num único arquivo. Use para guardar uma cópia de segurança ou para levar os dados para outra versão do app. Importar não apaga nada: lançamentos com o mesmo código são atualizados e os novos são acrescentados.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="btnExportJson">Exportar backup</button><button class="btn" id="btnImportJson">Importar backup</button></div>
+      <input type="file" id="inJson" accept="application/json,.json" hidden>
+    </section>
+  </main>
+  <!-- ANO -->
+  <main id="v-ano" hidden>
+    <section class="panel">
+      <div class="rowflex"><h2 style="margin:0">Resumo anual</h2>
+        <div class="month" role="group" aria-label="Ano"><button id="prevY" aria-label="Ano anterior">‹</button><span id="yearLbl" class="num" style="min-width:70px"></span><button id="nextY" aria-label="Próximo ano">›</button></div></div>
+      <p class="muted" id="yearNote" style="margin:8px 0 0"></p>
+    </section>
+    <section class="kpis" aria-label="Resumo do ano">
+      <div class="kpi"><div class="lbl">Entradas no ano</div><div class="val pos" id="yIn">–</div><div class="sub" id="yInSub">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Saídas no ano</div><div class="val neg" id="yOut">–</div><div class="sub" id="yOutSub">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Saldo do ano</div><div class="val" id="yBal">–</div><div class="sub">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Lançamentos</div><div class="val" id="yCount">–</div><div class="sub" id="yCountSub">&nbsp;</div></div>
+    </section>
+    <section class="panel">
+      <h2>Para a declaração de imposto <small>Steuererklärung</small></h2>
+      <p style="margin:0 0 12px;color:var(--ink-2);max-width:70ch">Associe cada categoria a um grupo da declaração alemã. O total de cada grupo no ano aparece abaixo, pronto para conferir ao preencher no ELSTER. Dica: crie categorias próprias como “Material de trabalho” ou “Doações” para separar o que é dedutível.</p>
+      <div id="yTax"></div>
+      <details class="taxdet"><summary>Associar categorias aos grupos</summary>
+        <div class="budedit" id="taxMap" style="margin-top:12px"></div>
+        <div class="rowflex" style="margin-top:12px"><span class="muted">Só gastos entram nos grupos.</span><button class="btn primary" id="btnSaveTax">Salvar grupos</button></div>
+      </details>
+      <p class="muted" style="margin:12px 0 0">Isto organiza os seus lançamentos e não substitui consultoria fiscal. Guarde os comprovantes (Belege) e, em caso de dúvida, confira com um Steuerberater ou um Lohnsteuerhilfeverein.</p>
+    </section>
+    <div class="grid2">
+      <section class="panel"><h2>Por categoria <small>ano inteiro</small></h2><div class="tscroll"><table class="ytable" id="yCats"></table></div></section>
+      <section class="panel"><h2>Mês a mês</h2><div class="tscroll"><table class="ytable" id="yMonths"></table></div></section>
+    </div>
+    <section class="panel"><div class="rowflex"><h2 style="margin:0">Exportar o ano</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnYearCsv">Lançamentos (CSV)</button><button class="btn" id="btnYearSum">Resumo por categoria (CSV)</button></div></div>
+      <p class="muted" style="margin:8px 0 0">Com o site em alemão, o CSV sai com cabeçalhos e categorias em alemão, datas no formato TT.MM.JJJJ e vírgula decimal, pronto para abrir no Excel ou entregar ao Steuerberater.</p></section>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+const DEF_CATS={gasto:["Mercado","Restaurantes","Transporte","Moradia","Contas e serviços","Saúde","Lazer","Compras","Educação","Assinaturas","Outros"],ganho:["Salário e renda","Reembolsos","Outras entradas"]};
+const NEUTRAL="Transferências",FIXED=["Outros",NEUTRAL];
+const catsOf=t=>{const c=S.cfg.categories&&S.cfg.categories[t];return Array.isArray(c)&&c.length?c:DEF_CATS[t]};
+const allCats=()=>[...catsOf("gasto"),...catsOf("ganho"),NEUTRAL];
+const $=s=>document.querySelector(s);
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e};
+
+const S={db:null,user:null,sample:null,downloads:null,uid:null,col:null,txs:[],cfg:{budgets:{},currency:"EUR"},month:new Date(),view:"painel",loaded:false};
+S.month=new Date(S.month.getFullYear(),S.month.getMonth(),1);
+
+/* ---------- formatting ---------- */
+const fmt=v=>{try{return new Intl.NumberFormat(L(),{style:"currency",currency:S.cfg.currency||"EUR"}).format(v)}catch{return v.toFixed(2)}};
+const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+const monthName=d=>{const t=d.toLocaleDateString(L(),{month:"long",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)};
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayLabel=iso=>{const[y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(L(),{weekday:"short",day:"2-digit",month:"short"})};
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"").slice(0,24);
+const hashTx=t=>t.date+"|"+Number(t.amount).toFixed(2)+"|"+norm(t.desc);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const newId=()=>"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const validISO=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,3200)}
+function status(msg,err){const s=$("#status");if(!msg){s.hidden=true;return}s.textContent=msg;s.className="notice"+(err?" err":"");s.hidden=false}
+
+/* ---------- views ---------- */
+function setView(v){S.view=v;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.view===v);
+  for(const id of["painel","lancamentos","importar","orcamentos","ano"])$("#v-"+id).hidden=id!==v;
+  try{history.replaceState(null,"",v==="painel"?location.pathname+location.search:"#"+v)}catch{}
+  render()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setView(b.dataset.go));
+$("#prevM").onclick=()=>{S.month=new Date(S.month.getFullYear(),S.month.getMonth()-1,1);render()};
+$("#nextM").onclick=()=>{S.month=new Date(S.month.getFullYear(),S.month.getMonth()+1,1);render()};
+["#fQ","#fCat","#fAcc"].forEach(s=>$(s).addEventListener("input",()=>renderList()));
+function fillCatFilter(){const s=$("#fCat"),key=allCats().join("|");if(s.dataset.k===key)return;const v=s.value;
+  s.replaceChildren(el("option",{value:"",text:"Todas as categorias"}));for(const c of allCats())s.append(el("option",{value:c,text:c,selected:c===v}));s.dataset.k=key}
+
+/* ---------- data helpers ---------- */
+const inMonth=(d,key)=>S.txs.filter(t=>t.date&&t.date.startsWith(key));
+function monthStats(key){let inc=0,out=0,cash=0,ncash=0;const byCat={};for(const t of inMonth(null,key)){if(t.amount>=0){if(t.category!=="Transferências")inc+=t.amount}else{const a=-t.amount;if(t.category!=="Transferências"){out+=a;byCat[t.category||"Outros"]=(byCat[t.category||"Outros"]||0)+a}if(t.account==="dinheiro"){cash+=a;ncash++}}}return{inc,out,cash,ncash,byCat}}
+
+/* ---------- rendering ---------- */
+function render(){
+  $("#monthLbl").textContent=monthName(S.month);fillCatFilter();
+  if(S.view==="painel")renderDash();
+  if(S.view==="lancamentos")renderList();
+  if(S.view==="orcamentos")renderBudgets();
+  if(S.view==="ano")renderYear();
+}
+function txRow(t){
+  const cat=t.category||"Outros";
+  const b=el("button",{class:"tx",onclick:()=>openTxForm(t)},
+    el("span",{class:"dot",text:cat.slice(0,2).toUpperCase(),"aria-hidden":"true"}),
+    el("span",{class:"d"},t.desc?el("b",{text:t.desc,"data-notr":""}):el("b",{text:"(sem descrição)"}),el("span",{},el("span",{class:"chip"+(t.account==="dinheiro"?" cash":""),text:t.account==="dinheiro"?"Dinheiro":"Banco"}),cat+(t.source==="foto"?" · recibo":t.source==="pdf"?" · extrato":""))),
+    el("span",{class:"amt "+(t.amount<0?"neg":"pos"),text:(t.amount>0?"+":"")+fmt(t.amount)}));
+  return b}
+function groupByDay(list,box){
+  box.replaceChildren();let cur=null,head=null,sum=0;
+  const flush=()=>{if(head)head.lastChild.textContent=fmt(sum)};
+  for(const t of list){if(t.date!==cur){flush();cur=t.date;sum=0;head=el("div",{class:"dayhead"},el("span",{text:dayLabel(t.date)}),el("span",{class:"num"}));box.append(head)}sum+=t.amount;box.append(txRow(t))}
+  flush()}
+function emptyState(box,title,text){box.replaceChildren(el("div",{class:"empty"},el("b",{text:title}),text))}
+
+function renderDash(){
+  const key=ym(S.month),prev=new Date(S.month.getFullYear(),S.month.getMonth()-1,1),pkey=ym(prev);
+  const m=monthStats(key),p=monthStats(pkey);
+  $("#kIn").textContent=fmt(m.inc);$("#kOut").textContent=fmt(m.out);
+  const bal=m.inc-m.out;$("#kBal").textContent=fmt(bal);$("#kBal").className="val "+(bal<0?"neg":"pos");
+  $("#kCash").textContent=fmt(m.cash);$("#kCashSub").textContent=m.ncash?m.ncash+" recibo"+(m.ncash>1?"s":"")+" em dinheiro":"nenhum gasto em dinheiro";
+  const diff=(a,b)=>b?((a-b)/b*100).toFixed(0)+"% vs. mês anterior":"sem dados do mês anterior";
+  $("#kInSub").textContent=diff(m.inc,p.inc);$("#kOutSub").textContent=diff(m.out,p.out);
+  $("#kBalSub").textContent=m.inc?("guardou "+Math.max(0,bal/m.inc*100).toFixed(0)+"% da renda"):" ";
+  drawCharts(key,pkey,m);
+  const recent=S.txs.slice(0,8);
+  if(!S.loaded)emptyState($("#recent"),"Carregando seus dados…","");
+  else if(!recent.length)emptyState($("#recent"),"Nenhum lançamento ainda","Vá em Adicionar para importar um extrato em PDF ou fotografar um recibo.");
+  else groupByDay(recent,$("#recent"));
+  renderBudgetBars($("#budMini"),m,true);
+}
+function renderList(){
+  const key=ym(S.month),q=norm($("#fQ").value),c=$("#fCat").value,a=$("#fAcc").value;
+  let list=inMonth(null,key);
+  if(q)list=list.filter(t=>norm(t.desc).includes(q)||norm(t.desc+" "+(t.items||[]).map(i=>i.name).join(" ")).includes(q));
+  if(c)list=list.filter(t=>(t.category||"Outros")===c);
+  if(a)list=list.filter(t=>(t.account||"banco")===a);
+  if(!list.length)emptyState($("#list"),S.loaded?"Nada encontrado":"Carregando…",S.loaded?"Nenhum lançamento neste mês com esses filtros.":"");
+  else groupByDay(list,$("#list"));
+}
+function renderBudgetBars(box,m,mini){
+  box.replaceChildren();
+  const entries=Object.entries(S.cfg.budgets||{}).filter(([,v])=>v>0);
+  if(!entries.length){box.append(el("div",{class:"empty"},el("b",{text:"Nenhum orçamento definido"}),"Defina limites mensais por categoria na aba Orçamentos."));return}
+  entries.sort((x,y)=>(m.byCat[y[0]]||0)/y[1]-(m.byCat[x[0]]||0)/x[1]);
+  for(const[cat,lim]of(mini?entries.slice(0,6):entries)){
+    const spent=m.byCat[cat]||0,pct=spent/lim*100,cls=pct>100?"over":pct>=80?"warn":"";
+    const state=pct>100?"Acima do limite em "+fmt(spent-lim):pct>=80?"Atenção: "+pct.toFixed(0)+"% usado":"Restam "+fmt(lim-spent);
+    box.append(el("div",{class:"bud"},el("span",{class:"name",text:cat}),el("span",{class:"nums",text:fmt(spent)+" / "+fmt(lim)}),
+      el("div",{class:"bar"},el("i",{class:cls,style:"width:"+Math.min(100,pct).toFixed(1)+"%"})),
+      el("span",{class:"state "+(pct>100?"neg":""),style:pct>=80&&pct<=100?"color:var(--warn)":"",text:(pct>100?"▲ ":pct>=80?"● ":"")+state})))}
+}
+function renderBudgets(){
+  const m=monthStats(ym(S.month));renderBudgetBars($("#budFull"),m,false);
+  const box=$("#budEdit");if(box.dataset.built!==String(S.cfgVersion||0)){box.replaceChildren();
+    for(const c of catsOf("gasto")){const id="b_"+norm(c);
+      box.append(el("div",{class:"field"},el("label",{for:id,text:c}),el("input",{id,type:"number",min:"0",step:"10",inputmode:"decimal",value:S.cfg.budgets?.[c]||"",placeholder:"sem limite","data-cat":c})))}
+    box.dataset.built=String(S.cfgVersion||0)}
+  $("#cfgCur").value=S.cfg.currency||"EUR";
+  renderCatManager();
+}
+
+/* ---------- storage: one document per month (data/users/<id>/m2026-10 → {tx:{id:{…}}}) ---------- */
+const mkey=d=>"m"+String(d).slice(0,7);
+const WQ={};
+function queueWrite(mk,txmap){const run=async()=>{const del=firebase.firestore.FieldValue.delete(),tx={};
+    for(const[k,v]of Object.entries(txmap))tx[k]=v===null?del:v;
+    await S.col.doc(mk).set({kind:"month",month:mk.slice(1),tx},{merge:true})};
+  const p=(WQ[mk]||Promise.resolve()).catch(()=>{}).then(run);WQ[mk]=p;return p}
+const cleanRec=t=>{const r={};for(const k of["date","desc","amount","category","account","source","items","hash","createdAt","updatedAt"])if(t[k]!==undefined)r[k]=t[k];return r};
+async function putTx(rec,id,old){
+  if(old&&!old._legacy&&mkey(old.date)!==mkey(rec.date))await queueWrite(mkey(old.date),{[id]:null});
+  await queueWrite(mkey(rec.date),{[id]:cleanRec(rec)});
+  if(old&&old._legacy)await S.col.doc(id).delete()}
+async function removeTx(t){if(t._legacy)return S.col.doc(t.id).delete();return queueWrite(mkey(t.date),{[t.id]:null})}
+async function putMany(recs,onProgress){const by={};for(const[id,r]of recs)(by[mkey(r.date)]=by[mkey(r.date)]||{})[id]=cleanRec(r);
+  let done=0,fail=null;const keys=Object.keys(by);
+  for(const mk of keys){const map=by[mk],ids=Object.keys(map);
+    for(let i=0;i<ids.length;i+=150){const part={};ids.slice(i,i+150).forEach(k=>part[k]=map[k]);
+      try{await queueWrite(mk,part);done+=Object.keys(part).length}catch(e){fail=e}onProgress&&onProgress(done,recs.length)}}
+  return{done,fail}}
+async function migrateLegacy(list){if(S.migrating)return;S.migrating=true;
+  try{status("Reorganizando "+list.length+" lançamentos para o novo formato com mais capacidade…");
+    const {fail}=await putMany(list.map(t=>[t.id,t]));if(fail)throw fail;
+    for(let i=0;i<list.length;i+=10)await Promise.all(list.slice(i,i+10).map(t=>S.col.doc(t.id).delete()));
+    status("")}catch(e){status("Não foi possível reorganizar os lançamentos ("+(e.code||e.message)+"). Recarregue a página.",true)}
+  S.migrating=false}
+
+/* ---------- categories ---------- */
+function renderCatManager(){
+  for(const t of["gasto","ganho"]){const box=$(t==="gasto"?"#catGasto":"#catGanho");box.replaceChildren();
+    for(const c of catsOf(t)){const n=S.txs.filter(x=>x.category===c).length;
+      box.append(el("button",{class:"catchip"+(FIXED.includes(c)?" fixed":""),title:FIXED.includes(c)?"Categoria fixa":"Renomear ou remover",onclick:()=>FIXED.includes(c)?toast("“"+c+"” é fixa e não pode ser alterada."):openCatEdit(c,t)},
+        c,el("small",{text:n?String(n):""})))}}
+  const nb=$("#catNeutral");nb.replaceChildren(el("span",{class:"catchip fixed"},NEUTRAL,el("small",{text:String(S.txs.filter(x=>x.category===NEUTRAL).length||"")})));
+}
+async function saveCfg(patch){Object.assign(S.cfg,patch);
+  await S.col.doc("cfg").set({kind:"cfg",budgets:S.cfg.budgets||{},currency:S.cfg.currency||"EUR",categories:{gasto:catsOf("gasto"),ganho:catsOf("ganho")},tax:S.cfg.tax||{},lang:S.lang})}
+async function moveTxCategory(from,to,onProgress){const list=S.txs.filter(x=>x.category===from);let done=0;
+  const legacy=list.filter(x=>x._legacy),cur=list.filter(x=>!x._legacy);
+  for(const x of legacy)await putTx({...x,category:to,updatedAt:Date.now()},x.id,x);
+  const by={};for(const x of cur)(by[mkey(x.date)]=by[mkey(x.date)]||{})[x.id]={category:to,updatedAt:Date.now()};
+  for(const[mk,map]of Object.entries(by)){await queueWrite(mk,map);done+=Object.keys(map).length;onProgress&&onProgress(done,list.length)}return list.length}
+$("#btnAddCat").onclick=async()=>{
+  const name=$("#newCat").value.trim().replace(/\s+/g," ").slice(0,40),t=$("#newCatType").value;
+  if(!S.col){toast("Entre na sua conta para editar categorias.");return}
+  if(!name){toast("Digite o nome da nova categoria.");return}
+  if(allCats().some(c=>c.toLowerCase()===name.toLowerCase())){toast("Já existe uma categoria com esse nome.");return}
+  const cats={gasto:[...catsOf("gasto")],ganho:[...catsOf("ganho")]};cats[t].push(name);
+  try{await saveCfg({categories:cats});$("#newCat").value="";toast("Categoria “"+name+"” adicionada")}catch(e){toast("Não foi possível salvar: "+(e.message||e.code))}};
+$("#newCat").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btnAddCat").click()});
+function openCatEdit(c,t){
+  const n=S.txs.filter(x=>x.category===c).length;
+  const inp=el("input",{id:"catName",type:"text",value:c});
+  const others=allCats().filter(x=>x!==c);
+  const dest=el("select",{id:"catDest"},...others.map(x=>el("option",{value:x,text:x,selected:x===(t==="gasto"?"Outros":(catsOf("ganho").find(y=>y!==c)||"Outros"))})));
+  const err=el("div",{class:"notice err",hidden:true});
+  const body=el("div",{class:"formgrid"},
+    el("div",{class:"field wide"},el("label",{for:"catName",text:"Nome"}),inp),
+    el("div",{class:"field wide"},el("label",{for:"catDest",text:"Ao remover, mover os "+n+" lançamento"+(n===1?"":"s")+" para"}),dest),err);
+  const save=el("button",{class:"btn primary",text:"Renomear"}),del=el("button",{class:"btn danger",text:"Remover categoria"});
+  const h=modal({title:"Categoria “"+c+"”",sub:(t==="gasto"?"Categoria de gasto":"Categoria de ganho")+" · "+n+" lançamento"+(n===1?"":"s"),body,foot:[del,el("span",{style:"flex:1"}),save]});
+  const lock=v=>{save.disabled=del.disabled=v};
+  save.onclick=async()=>{const name=inp.value.trim().replace(/\s+/g," ").slice(0,40);
+    if(!name||name===c){h.close();return}
+    if(allCats().some(x=>x!==c&&x.toLowerCase()===name.toLowerCase())){err.hidden=false;err.textContent="Já existe uma categoria com esse nome.";return}
+    lock(true);try{const cats={gasto:catsOf("gasto").map(x=>x===c?name:x),ganho:catsOf("ganho").map(x=>x===c?name:x)};
+      const budgets={...(S.cfg.budgets||{})};if(budgets[c]!=null){budgets[name]=budgets[c];delete budgets[c]}
+      await saveCfg({categories:cats,budgets});await moveTxCategory(c,name,(d,tot)=>save.textContent="Atualizando "+d+"/"+tot);
+      toast("Categoria renomeada para “"+name+"”");h.close()}catch(e){lock(false);err.hidden=false;err.textContent="Não foi possível renomear: "+(e.message||e.code)}};
+  del.onclick=async()=>{if(del.dataset.armed!=="1"){del.dataset.armed="1";del.textContent="Confirmar remoção";return}
+    if(catsOf(t).length<=1){err.hidden=false;err.textContent="Mantenha pelo menos uma categoria de "+(t==="gasto"?"gasto":"ganho")+".";return}
+    lock(true);try{const moved=await moveTxCategory(c,dest.value,(d,tot)=>del.textContent="Movendo "+d+"/"+tot);
+      const cats={gasto:catsOf("gasto").filter(x=>x!==c),ganho:catsOf("ganho").filter(x=>x!==c)};const budgets={...(S.cfg.budgets||{})};delete budgets[c];
+      await saveCfg({categories:cats,budgets});toast("Categoria removida"+(moved?"; "+moved+" lançamentos foram para “"+dest.value+"”":""));h.close()}
+    catch(e){lock(false);err.hidden=false;err.textContent="Não foi possível remover: "+(e.message||e.code)}};
+}
+
+/* ---------- charts ---------- */
+const charts={};
+function baseOpts(){const ink=cssv("--ink-2"),grid=cssv("--grid");
+  return{responsive:true,maintainAspectRatio:false,animation:{duration:250},
+  plugins:{legend:{display:false},tooltip:{backgroundColor:cssv("--surface-solid"),titleColor:cssv("--ink"),bodyColor:cssv("--ink"),borderColor:cssv("--line"),borderWidth:1,padding:10,
+    callbacks:{label:c=>" "+(c.dataset.label?c.dataset.label+": ":"")+fmt(c.parsed.x!==undefined&&c.chart.options.indexAxis==="y"?c.parsed.x:c.parsed.y)}}},
+  scales:{x:{grid:{color:grid,drawTicks:false},border:{display:false},ticks:{color:ink,font:{family:"-apple-system,BlinkMacSystemFont,Inter,sans-serif",size:11}}},
+          y:{grid:{color:grid,drawTicks:false},border:{display:false},ticks:{color:ink,font:{family:"-apple-system,BlinkMacSystemFont,Inter,sans-serif",size:11}}}}}}
+const shortMoney=v=>{const a=Math.abs(v);return(a>=1000?(v/1000).toFixed(a>=10000?0:1)+"k":v.toFixed(0))};
+function mk(id,cfg){if(typeof Chart==="undefined")return;if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
+function drawCharts(key,pkey,m){
+  if(typeof Chart==="undefined")return;
+  const s1=cssv("--s1"),s2=cssv("--s2");
+  // categories
+  const cats=Object.entries(m.byCat).sort((a,b)=>b[1]-a[1]);
+  $("#catEmpty").hidden=!!cats.length||!S.loaded;$("#cCat").parentElement.hidden=!cats.length&&S.loaded;
+  $("#catTotal").textContent=cats.length?fmt(m.out):"";
+  const o1=baseOpts();o1.indexAxis="y";o1.scales.x.ticks.callback=shortMoney;o1.scales.y.grid.display=false;
+  mk("cCat",{type:"bar",data:{labels:cats.map(c=>T(c[0])),datasets:[{data:cats.map(c=>+c[1].toFixed(2)),backgroundColor:s1,borderRadius:4,borderSkipped:"start",barThickness:16,maxBarThickness:18}]},options:o1});
+  // cumulative
+  const [y,mo]=key.split("-").map(Number),days=new Date(y,mo,0).getDate();
+  const [py,pmo]=pkey.split("-").map(Number),pdays=new Date(py,pmo,0).getDate();
+  const cum=(k,n)=>{const arr=Array(n).fill(0);for(const t of S.txs)if(t.date.startsWith(k)&&t.amount<0&&t.category!=="Transferências")arr[+t.date.slice(8,10)-1]-=t.amount;let s=0;return arr.map(v=>+(s+=v).toFixed(2))};
+  let cur=cum(key,days);const now=new Date();if(ym(now)===key)cur=cur.map((v,i)=>i<now.getDate()?v:null);
+  const prevArr=cum(pkey,pdays);
+  const o2=baseOpts();o2.interaction={mode:"index",intersect:false};o2.scales.y.ticks.callback=shortMoney;o2.scales.x.grid.display=false;o2.scales.x.ticks.maxTicksLimit=8;
+  mk("cCum",{type:"line",data:{labels:Array.from({length:Math.max(days,pdays)},(_, i)=>String(i+1)),datasets:[
+    {label:T("Este mês"),data:cur,borderColor:s1,backgroundColor:s1+"22",fill:true,borderWidth:2,pointRadius:0,pointHoverRadius:5,tension:.2},
+    {label:T("Mês anterior"),data:prevArr,borderColor:s2,borderWidth:2,borderDash:[5,4],pointRadius:0,pointHoverRadius:5,tension:.2,fill:false}]},options:o2});
+  // history
+  const months=[];for(let i=5;i>=0;i--)months.push(new Date(S.month.getFullYear(),S.month.getMonth()-i,1));
+  const st=months.map(d=>monthStats(ym(d)));
+  const o3=baseOpts();o3.scales.y.ticks.callback=shortMoney;o3.scales.x.grid.display=false;o3.interaction={mode:"index",intersect:false};
+  mk("cHist",{type:"bar",data:{labels:months.map(d=>d.toLocaleDateString(L(),{month:"short"})),datasets:[
+    {label:T("Entradas"),data:st.map(s=>+s.inc.toFixed(2)),backgroundColor:s1,borderRadius:4,borderSkipped:"start",maxBarThickness:22},
+    {label:T("Saídas"),data:st.map(s=>+s.out.toFixed(2)),backgroundColor:s2,borderRadius:4,borderSkipped:"start",maxBarThickness:22}]},
+    options:Object.assign(o3,{datasets:{bar:{categoryPercentage:.7,barPercentage:.9}}})});
+}
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>render())}catch{}
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+/* ---------- modal ---------- */
+function modal({title,sub,body,foot,wide}){
+  const root=$("#modalRoot");
+  const close=()=>{root.replaceChildren();document.removeEventListener("keydown",esc)};
+  const esc=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",esc);
+  const m=el("div",{class:"modal",role:"dialog","aria-modal":"true","aria-label":title,style:wide?"":"max-width:560px"},
+    el("header",{},el("div",{},el("h3",{text:title}),sub?el("p",{text:sub}):null),el("button",{class:"x","aria-label":"Fechar",onclick:close,text:"×"})),
+    el("div",{class:"body"},body),foot?el("footer",{},foot):null);
+  const scrim=el("div",{class:"scrim",onclick:e=>{if(e.target===scrim)close()}},m);
+  root.replaceChildren(scrim);return{close,m}}
+
+function catSelect(val,id){const s=el("select",id?{id}:{});const v=val||"Outros";
+  const grp=(lbl,list)=>el("optgroup",{label:lbl},...list.map(c=>el("option",{value:c,text:c,selected:c===v})));
+  s.append(grp("Gastos",catsOf("gasto")),grp("Ganhos",catsOf("ganho")),grp("Neutro",[NEUTRAL]));
+  if(val&&!allCats().includes(val))s.prepend(el("option",{value:val,text:val+" (removida)",selected:true}));return s}
+
+function openTxForm(t){
+  const isNew=!t;t=t||{date:todayISO(),desc:"",amount:0,category:"Mercado",account:"dinheiro",source:"manual"};
+  const kind=el("select",{id:"fKind"},el("option",{value:"out",text:"Saída (gasto)",selected:t.amount<=0}),el("option",{value:"in",text:"Entrada",selected:t.amount>0}));
+  const amt=el("input",{id:"fAmt",type:"number",step:"0.01",min:"0",inputmode:"decimal",value:t.amount?Math.abs(t.amount).toFixed(2):"",required:true});
+  const date=el("input",{id:"fDate",type:"date",value:t.date});
+  const desc=el("input",{id:"fDesc",type:"text",value:t.desc,placeholder:"Ex.: REWE, Aluguel, Salário"});
+  const cat=catSelect(t.category,"fCatSel");
+  const acc=el("select",{id:"fAccSel"},el("option",{value:"banco",text:"Banco",selected:t.account!=="dinheiro"}),el("option",{value:"dinheiro",text:"Dinheiro vivo",selected:t.account==="dinheiro"}));
+  const err=el("div",{class:"notice err",hidden:true});
+  const f=(lbl,inp,wide)=>el("div",{class:"field"+(wide?" wide":"")},el("label",{for:inp.id,text:lbl}),inp);
+  const body=el("div",{class:"formgrid"},f("Tipo",kind),f("Valor",amt),f("Data",date),f("Conta",acc),f("Descrição",desc,true),f("Categoria",cat,true),err);
+  if(t.items&&t.items.length){body.append(el("div",{class:"wide"},el("div",{class:"muted",text:"Itens do recibo"}),
+    el("div",{class:"num","data-notr":"",style:"font-size:12px;color:var(--ink-2)"},...t.items.map(i=>el("div",{class:"rowflex"},el("span",{text:i.name}),el("span",{text:i.price!=null?fmt(+i.price):""}))))))}
+  const save=el("button",{class:"btn primary",text:isNew?"Lançar":"Salvar"});
+  const del=isNew?null:el("button",{class:"btn danger",text:"Excluir"});
+  const {close}=modal({title:isNew?"Novo lançamento":"Editar lançamento",body,foot:[del,el("span",{style:"flex:1"}),save]});
+  if(del)del.onclick=async()=>{if(del.dataset.armed!=="1"){del.dataset.armed="1";del.textContent="Confirmar exclusão";return}
+    del.disabled=true;try{await removeTx(t);toast("Lançamento excluído");close()}catch(e){err.hidden=false;err.textContent="Não foi possível excluir: "+(e.message||e.code)}};
+  save.onclick=async()=>{
+    const v=parseFloat(amt.value);if(!(v>0)){err.hidden=false;err.textContent="Informe um valor maior que zero.";return}
+    if(!validISO(date.value)){err.hidden=false;err.textContent="Informe uma data válida.";return}
+    const rec={kind:"tx",date:date.value,desc:desc.value.trim(),amount:+(kind.value==="out"?-v:v).toFixed(2),category:cat.value,account:acc.value,source:t.source||"manual"};
+    if(t.items)rec.items=t.items;rec.hash=hashTx(rec);rec.updatedAt=Date.now();if(isNew)rec.createdAt=Date.now();
+    save.disabled=true;
+    try{if(isNew)await putTx(rec,newId());else await putTx({...t,...rec},t.id,t);toast(isNew?"Lançado":"Salvo");close()}
+    catch(e){save.disabled=false;err.hidden=false;err.textContent="Não foi possível salvar: "+(e.code==="quota_exceeded"?"limite de armazenamento atingido.":e.message||e.code)}};
+  amt.focus();
+}
+$("#btnNew").onclick=()=>openTxForm(null);
+$("#actManual").onclick=()=>openTxForm(null);
+
+/* ---------- AI import ---------- */
+const catHint=()=>`para SAÍDAS use uma de [${catsOf("gasto").join(", ")}]; para ENTRADAS use uma de [${catsOf("ganho").join(", ")}]; use "${NEUTRAL}" para movimentações entre contas próprias`;
+function needAI(){if(!S.sample){toast("A leitura automática de PDF e fotos ainda não está configurada nesta versão. Por enquanto, use o lançamento manual.");return false}return true}
+function busyModal(title,msg,cancelText){const p=el("div",{class:"progress"},el("div",{class:"spin"}),el("div",{text:msg,style:"white-space:pre-line"}));const ctl=new AbortController();
+  const cancel=el("button",{class:"btn",text:cancelText||"Cancelar",onclick:()=>{ctl.abort();h.close()}});const h=modal({title,body:p,foot:[cancel]});
+  return{set:t=>p.lastChild.textContent=t,ctl,close:h.close}}
+function aiErr(e){const c=e&&e.code;return c==="not_granted"?"Você não autorizou o uso do Claude nesta página.":c==="rate_limited"?"Muitas leituras seguidas. Aguarde um minuto e tente de novo.":c==="images_unavailable"?"A leitura de imagens não está disponível aqui.":c==="prompt_too_large"?"O arquivo é grande demais. Tente enviar menos páginas.":c==="cancelled"?"Cancelado.":"Não consegui ler o arquivo ("+(c||e?.message||"erro")+")."}
+
+async function pdfToText(file){
+  if(!window.pdfjsLib)throw{code:"pdf",message:"leitor de PDF não carregou"};
+  const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+  const pages=[];
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();
+    // rebuild lines by y position
+    const rows={};for(const it of tc.items){if(!it.str)continue;const y=Math.round(it.transform[5]);(rows[y]=rows[y]||[]).push({x:it.transform[4],s:it.str})}
+    const lines=Object.keys(rows).map(Number).sort((a,b)=>b-a).map(y=>rows[y].sort((a,b)=>a.x-b.x).map(r=>r.s).join(" ").replace(/\s+/g," ").trim()).filter(Boolean);
+    pages.push(lines.join("\n"))}
+  return{doc,pages}}
+async function pdfToImages(doc,max){const out=[];for(let i=1;i<=Math.min(doc.numPages,max);i++){const pg=await doc.getPage(i);const vp=pg.getViewport({scale:1.6});
+  const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+  out.push(await new Promise(r=>c.toBlob(r,"image/jpeg",.85)))}return out}
+
+function stmtPrompt(text,part,total,fname){return `Você é um assistente de contabilidade pessoal. Abaixo está o texto extraído de um extrato bancário em PDF (arquivo "${fname}", parte ${part} de ${total}). O extrato pode estar em alemão, português ou inglês (ex.: Lastschrift, Kartenzahlung, Gutschrift, Überweisung, Buchungstag, Wertstellung).
+
+Extraia TODAS as transações individuais. Ignore saldos (Kontostand/Saldo), totais, cabeçalhos, rodapés e informações de juros que não sejam lançamentos.
+
+Para cada transação:
+- date: data de lançamento no formato YYYY-MM-DD (se o ano não aparecer na linha, use o ano do período do extrato)
+- desc: nome curto e legível do estabelecimento ou contraparte (ex.: "REWE", "Netflix", "Aluguel - Fulano"), sem números de cartão ou referências longas
+- amount: número; NEGATIVO para saídas/débitos, POSITIVO para entradas/créditos
+- category: escreva exatamente um destes nomes: ${catHint()}
+
+REGRAS IMPORTANTES:
+- O débito no extrato da conta corrente que paga a fatura do cartão de crédito (ex.: "ABRECHNUNG KREDITKARTE", "Kreditkartenabrechnung", "Mastercard Abrechnung", "Visa Abrechnung") deve ter category "Transferências" e desc "Pagamento fatura cartão de crédito", pois as compras do cartão são lançadas separadamente pela fatura do cartão.
+- Na fatura do cartão de crédito (Kreditkarten-Umsatzabrechnung), use a coluna "Betrag in EUR". Taxas sem data própria (ex.: AUSLANDSEINSATZENTGELT, taxa de uso no exterior) usam a data da linha anterior; a anuidade (JAHRESBEITRAG) é category "Contas e serviços". Nunca lance a linha de Saldo final como transação.
+- Transferências entre contas próprias também são category "Transferências".
+
+Responda apenas com JSON no formato {"transactions":[{"date":"","desc":"","amount":0,"category":""}]}. Se não houver transações, responda {"transactions":[]}.
+
+TEXTO DO EXTRATO:
+${text}`}
+const receiptPrompt=()=>`Esta é a foto de um recibo de compra (pode ser alemão: Rechnung, Kassenbon, Quittung). Leia o recibo e responda apenas com JSON:
+{"merchant":"nome da loja","date":"YYYY-MM-DD ou vazio se ilegível","total":número positivo do valor total pago (Summe/Gesamt/Total/zu zahlen),"currency":"EUR","category":"uma destas categorias de gasto: ${catsOf("gasto").join(", ")}","items":[{"name":"descrição curta do item","price":número}]}
+Se a imagem não for um recibo, responda {"error":"não é um recibo"}.`;
+
+function cleanTx(r,extra){const amount=+parseFloat(String(r.amount).replace(",",".")).toFixed(2);
+  const t={kind:"tx",date:validISO(r.date)?r.date:todayISO(),desc:String(r.desc||"").slice(0,120),amount:isFinite(amount)?amount:0,category:allCats().includes(r.category)?r.category:(amount>0?(catsOf("ganho").at(-1)||"Outros"):"Outros"),account:"banco",source:"pdf",...extra};
+  t.hash=hashTx(t);return t}
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function askAI(prompt,opts,b,tag){
+  for(let a=0;;a++){try{return await S.sample.json(prompt,opts)}catch(e){
+    if(e&&e.code==="rate_limited"&&a<3&&!opts.signal.aborted){const wait=30*(a+1);
+      for(let s=wait;s>0;s--){b.set(tag+`Muitas leituras seguidas. Retomando em ${s}s…`);await sleep(1000);if(opts.signal.aborted)throw{code:"cancelled"}}continue}
+    throw e}}}
+async function importPdfs(files){
+  if(!needAI())return;
+  files=[...files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const many=files.length>1;
+  const b=busyModal(many?"Lendo "+files.length+" extratos":"Lendo extrato","Abrindo o PDF…",many?"Parar e revisar":"Cancelar");
+  const all=[],errs=[];let wl=null;
+  try{wl=await navigator.wakeLock?.request("screen")}catch{}
+  const lim=await S.sample.limits().catch(()=>({maxPromptBytes:150000}));
+  const chunkMax=Math.min(60000,Math.max(8000,(lim.maxPromptBytes||150000)-6000));
+  let n=0;
+  for(const file of files){n++;if(b.ctl.signal.aborted)break;
+    const tag=many?`Arquivo ${n} de ${files.length} · ${all.length} transações até agora\n`:"";
+    const opts={signal:b.ctl.signal,modelTier:"default"};
+    try{
+      b.set(tag+"Lendo o texto de "+file.name+"…");
+      const {doc,pages}=await pdfToText(file);
+      const textLen=pages.join("").replace(/\s/g,"").length;
+      if(textLen<80){ // scanned PDF -> images
+        if(!lim.images)throw{code:"images_unavailable"};
+        b.set(tag+"PDF escaneado: analisando as páginas como imagem…");
+        const imgs=await pdfToImages(doc,Math.min(lim.images.maxCount||5,8));
+        const r=await askAI(stmtPrompt("(o extrato está nas imagens anexadas)",1,1,file.name),{...opts,images:imgs},b,tag);
+        (r.transactions||[]).forEach(x=>all.push(cleanTx(x,{source:"pdf",_file:file.name})));continue}
+      const chunks=[];let cur="";for(const p of pages){if((cur+p).length>chunkMax&&cur){chunks.push(cur);cur=""}cur+=p+"\n\n"}if(cur)chunks.push(cur);
+      for(let i=0;i<chunks.length;i++){b.set(tag+`Identificando transações em ${file.name}${chunks.length>1?` (parte ${i+1} de ${chunks.length})`:""}…`);
+        const r=await askAI(stmtPrompt(chunks[i],i+1,chunks.length,file.name),opts,b,tag);
+        (r.transactions||[]).forEach(x=>all.push(cleanTx(x,{source:"pdf",_file:file.name})))}
+    }catch(e){if(b.ctl.signal.aborted)break;errs.push(file.name+": "+aiErr(e));if(e&&(e.code==="not_granted"||e.code==="sampling_disabled"))break}
+  }
+  try{wl&&wl.release()}catch{}
+  const stopped=b.ctl.signal.aborted&&n<files.length;
+  b.close();
+  if(!all.length){toast(errs[0]||(stopped?"Importação interrompida.":"Nenhuma transação encontrada no PDF."));return}
+  if(stopped)errs.unshift(`Importação interrompida no arquivo ${n} de ${files.length}. Os arquivos seguintes não foram lidos.`);
+  review(all,many?files.length+" extratos":"Extrato: "+files[0].name,errs);
+}
+
+async function shrinkImage(file){
+  try{const bmp=await createImageBitmap(file);const sc=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");
+    c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,"image/jpeg",.85))}catch{return file}}
+async function importPhotos(files){
+  if(!needAI())return;
+  const lim=await S.sample.limits().catch(()=>({}));if(!lim.images){toast(aiErr({code:"images_unavailable"}));return}
+  const b=busyModal("Lendo recibo","Preparando a foto…");const all=[];
+  try{let i=0;for(const f of files){i++;b.set(files.length>1?`Lendo recibo ${i} de ${files.length}…`:"Lendo valores, loja e itens…");
+      const img=await shrinkImage(f);
+      const r=await S.sample.json(receiptPrompt(),{images:[img],signal:b.ctl.signal,modelTier:"default"});
+      if(r.error){toast(f.name+": "+r.error);continue}
+      const total=Math.abs(parseFloat(String(r.total).replace(",",".")))||0;
+      const items=Array.isArray(r.items)?r.items.slice(0,60).map(x=>({name:String(x.name||"").slice(0,60),price:isFinite(+x.price)?+x.price:null})):[];
+      const t=cleanTx({date:r.date,desc:r.merchant||"Compra em dinheiro",amount:-total,category:r.category},{account:"dinheiro",source:"foto",items});
+      t._preview=URL.createObjectURL(img);all.push(t)}
+    b.close();if(all.length)review(all,"Recibos fotografados");
+  }catch(e){if(b.ctl.signal.aborted)return;b.close();toast(aiErr(e))}
+}
+
+function review(rows,source,errs){
+  const existing=new Set(S.txs.map(t=>t.hash));
+  rows.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  rows.forEach(r=>{r._dup=existing.has(r.hash);r._on=!r._dup});
+  const cbs=[];
+  const tb=el("tbody");
+  const count=el("span",{class:"muted"});
+  const all=el("input",{type:"checkbox","aria-label":"Selecionar todas",style:"width:auto"});
+  const upd=()=>{const n=rows.filter(r=>r._on).length;count.textContent=n+" de "+rows.length+" selecionadas";go.disabled=!n;go.textContent=n?"Lançar "+n:"Lançar";
+    all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length};
+  all.onchange=()=>{rows.forEach((r,i)=>{r._on=all.checked;cbs[i].checked=all.checked});upd()};
+  for(const r of rows){
+    const cb=el("input",{type:"checkbox",checked:r._on,"aria-label":"Incluir",style:"width:auto"});cbs.push(cb);
+    const d=el("input",{type:"date",value:r.date}),ds=el("input",{type:"text",value:r.desc}),a=el("input",{class:"n",type:"number",step:"0.01",value:r.amount.toFixed(2)}),c=catSelect(r.category);
+    const acc=el("select",{},el("option",{value:"banco",text:"Banco",selected:r.account==="banco"}),el("option",{value:"dinheiro",text:"Dinheiro",selected:r.account==="dinheiro"}));
+    const tr=el("tr",{class:r._dup?"dup":""},el("td",{},cb),el("td",{},d),el("td",{},ds,r._dup?el("div",{class:"flag",text:"já lançada"}):null,r._file&&rows.length&&source.indexOf("extratos")>0?el("div",{class:"muted",style:"font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px",text:r._file}):null),el("td",{},c),el("td",{},acc),el("td",{style:"width:110px"},a));
+    cb.onchange=()=>{r._on=cb.checked;upd()};d.oninput=()=>r.date=d.value;ds.oninput=()=>r.desc=ds.value;a.oninput=()=>r.amount=parseFloat(a.value)||0;c.onchange=()=>r.category=c.value;acc.onchange=()=>r.account=acc.value;
+    tb.append(tr);
+    if(r.items&&r.items.length){tb.append(el("tr",{},el("td",{}),el("td",{colspan:"5",class:"muted",text:"Itens: "+r.items.map(i=>i.name+(i.price!=null?" "+fmt(i.price):"")).join(" · ")})))}
+  }
+  const pics=rows.filter(r=>r._preview).map(r=>el("img",{src:r._preview,alt:"Recibo",class:"preview"}));
+  const body=el("div",{},errs&&errs.length?el("div",{class:"notice err",style:"margin-bottom:10px;white-space:pre-line",text:errs.join("\n")}):null,pics.length?el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"},pics):null,
+    el("div",{class:"tscroll"},el("table",{class:"revtable"},el("thead",{},el("tr",{},el("th",{},all),el("th",{text:"Data"}),el("th",{text:"Descrição"}),el("th",{text:"Categoria"}),el("th",{text:"Conta"}),el("th",{text:"Valor",style:"text-align:right"}))),tb)));
+  const go=el("button",{class:"btn primary"});
+  const h=modal({title:"Revise antes de lançar",sub:source+" · "+rows.length+" transações encontradas. Valores negativos são saídas.",body,wide:true,foot:[count,el("span",{style:"flex:1"}),el("button",{class:"btn",text:"Descartar",onclick:()=>h.close()}),go]});
+  upd();
+  go.onclick=async()=>{go.disabled=true;const sel=rows.filter(r=>r._on);let ok=0,fail=null;
+    const recs=sel.map(r=>{const rec={date:validISO(r.date)?r.date:todayISO(),desc:r.desc.trim(),amount:+(+r.amount).toFixed(2),category:r.category,account:r.account,source:r.source,createdAt:Date.now()};
+      if(r.items&&r.items.length)rec.items=r.items.slice(0,40);rec.hash=hashTx(rec);return[newId(),rec]});
+    const res=await putMany(recs,(d,t)=>go.textContent="Lançando… "+d+"/"+t);ok=res.done;fail=res.fail;
+    rows.forEach(r=>r._preview&&URL.revokeObjectURL(r._preview));
+    h.close();toast(fail?`${ok} lançadas; algumas falharam (${fail.code==="quota_exceeded"?"limite de armazenamento":fail.code||"erro"}).`:`${ok} transações lançadas`);
+    const first=sel.map(r=>r.date).sort().pop();if(first){const[y,m]=first.split("-").map(Number);S.month=new Date(y,m-1,1)}setView("painel")};
+}
+
+/* file inputs + drag/drop */
+$("#actPdf").onclick=()=>needAI()&&$("#inPdf").click();
+$("#actPhoto").onclick=()=>needAI()&&$("#inPhoto").click();
+$("#actGallery").onclick=()=>needAI()&&$("#inPhotoGal").click();
+$("#inPdf").onchange=e=>{const f=[...e.target.files];e.target.value="";if(f.length)importPdfs(f)};
+$("#inPhoto").onchange=e=>{const f=[...e.target.files];e.target.value="";if(f.length)importPhotos(f)};
+$("#inPhotoGal").onchange=e=>{const f=[...e.target.files];e.target.value="";if(f.length)importPhotos(f)};
+for(const id of["#actPdf","#actPhoto"]){const b=$(id);
+  b.addEventListener("dragover",e=>{e.preventDefault();b.classList.add("drag")});b.addEventListener("dragleave",()=>b.classList.remove("drag"));
+  b.addEventListener("drop",e=>{e.preventDefault();b.classList.remove("drag");const fs=[...e.dataTransfer.files];
+    const pdfs=fs.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)),imgs=fs.filter(f=>f.type.startsWith("image/"));
+    if(pdfs.length)importPdfs(pdfs);else if(imgs.length)importPhotos(imgs)})}
+
+/* budgets save */
+$("#btnSaveBud").onclick=async()=>{const budgets={};document.querySelectorAll("#budEdit input").forEach(i=>{const v=parseFloat(i.value);if(v>0)budgets[i.dataset.cat]=v});
+  const btn=$("#btnSaveBud");btn.disabled=true;
+  if(!S.col){toast("Entre na sua conta para salvar.");btn.disabled=false;return}
+  try{await saveCfg({budgets,currency:$("#cfgCur").value});toast("Orçamentos salvos")}catch(e){toast("Não foi possível salvar: "+(e.message||e.code))}btn.disabled=false};
+
+/* CSV export */
+$("#btnCsv").onclick=()=>{const key=ym(S.month);const rows=[["data","descricao","valor","categoria","tipo","conta","origem","grupo_fiscal"].map(T)];
+  for(const t of [...inMonth(null,key)].reverse())rows.push([csvDate(t.date),t.desc,csvNum(t.amount),T(t.category||"Outros"),T(catType(t.category)),T(t.account||"banco"),T(t.source||"manual"),taxName(t.category)]);
+  saveCsv((S.lang==="de"?"Finanzen-Martins-":"financas-martins-")+key+".csv",csvOut(rows))};
+
+/* ---------- language (PT / DE) ---------- */
+const DE={
+"Finanças Família Martins":"Finanzen Familie Martins","Painel":"Übersicht","Lançamentos":"Buchungen","Lançam.":"Buchung.","Adicionar":"Hinzufügen","Orçamentos":"Budgets","Orçam.":"Budgets","Ano":"Jahr","Resumo anual":"Jahresübersicht","Seções":"Bereiche","Idioma":"Sprache",
+"Mês":"Monat","Mês anterior":"Vormonat","Próximo mês":"Nächster Monat","Ano anterior":"Vorjahr","Próximo ano":"Nächstes Jahr",
+"Resumo do mês":"Monatsübersicht","Entradas":"Einnahmen","Saídas":"Ausgaben","Saldo do mês":"Monatssaldo","Dinheiro vivo":"Bargeld",
+"Gastos por categoria":"Ausgaben nach Kategorie","Sem gastos neste mês":"Keine Ausgaben in diesem Monat","Importe um extrato ou fotografe um recibo.":"Importiere einen Kontoauszug oder fotografiere einen Beleg.",
+"Gasto acumulado":"Kumulierte Ausgaben","Gasto acumulado por dia":"Kumulierte Ausgaben pro Tag","este mês × mês anterior":"dieser Monat × Vormonat","Este mês":"Dieser Monat",
+"Entradas × saídas":"Einnahmen × Ausgaben","Entradas e saídas por mês":"Einnahmen und Ausgaben pro Monat","últimos 6 meses":"letzte 6 Monate",
+"Orçamentos do mês":"Budgets des Monats","Editar":"Bearbeiten","Últimos lançamentos":"Letzte Buchungen","Ver todos":"Alle anzeigen",
+"Lançamentos do mês":"Buchungen des Monats","Exportar CSV":"CSV exportieren","+ Novo":"+ Neu","Buscar":"Suchen","Buscar descrição…":"Beschreibung suchen…",
+"Todas as categorias":"Alle Kategorien","Banco e dinheiro":"Bank und Bargeld","Só banco":"Nur Bank","Só dinheiro vivo":"Nur Bargeld","Categoria":"Kategorie","Conta":"Konto",
+"Extrato do banco (PDF)":"Kontoauszug (PDF)","Envie o PDF que o app do banco gera. As transações são lidas e você revisa antes de lançar.":"Lade das PDF aus deiner Banking-App hoch. Die Umsätze werden ausgelesen und du prüfst sie vor dem Buchen.",
+"Foto de recibo (Rechnung)":"Foto eines Belegs (Rechnung)","Tire a foto do Kassenbon de uma compra em dinheiro. Valor, loja e itens são reconhecidos.":"Fotografiere den Kassenbon eines Barkaufs. Betrag, Geschäft und Artikel werden erkannt.",
+"Lançamento manual":"Manuelle Buchung","Registre uma entrada ou saída à mão.":"Erfasse eine Einnahme oder Ausgabe von Hand.","Como funciona":"So funktioniert es",
+"O PDF é lido no seu navegador e o texto vai para o Claude, que identifica data, descrição, valor e categoria de cada transação. Para recibos, a foto é analisada da mesma forma. Nada é lançado sem você revisar; transações que já existem são marcadas como duplicadas.":"Das PDF wird in deinem Browser gelesen und der Text an Claude geschickt, das Datum, Beschreibung, Betrag und Kategorie jeder Buchung erkennt. Fotos von Belegen werden genauso ausgewertet. Nichts wird ohne deine Prüfung gebucht; bereits vorhandene Buchungen werden als Duplikat markiert.",
+"No notebook, você também pode arrastar PDFs e fotos para os botões acima.":"Am Laptop kannst du PDFs und Fotos auch auf die Schaltflächen oben ziehen.","Escolher fotos da galeria":"Fotos aus der Galerie wählen",
+"Situação do mês":"Stand des Monats","Limites mensais por categoria":"Monatliche Limits pro Kategorie","deixe vazio para não acompanhar":"leer lassen, um nicht zu verfolgen","Moeda":"Währung",
+"Euro (€)":"Euro (€)","Real (R$)":"Brasilianischer Real (R$)","Dólar (US$)":"US-Dollar (US$)","Franco suíço (CHF)":"Schweizer Franken (CHF)","Salvar orçamentos":"Budgets speichern",
+"Categorias":"Kategorien","toque numa categoria para renomear ou remover":"tippe auf eine Kategorie, um sie umzubenennen oder zu löschen","Gastos":"Ausgaben","Ganhos":"Einnahmen","Neutra":"Neutral","Neutro":"Neutral",
+"Nova categoria":"Neue Kategorie","Tipo":"Art","Gasto":"Ausgabe","Ganho":"Einnahme",
+"“Outros” e “Transferências” são fixas. Transferências (como o pagamento da fatura do cartão) não contam como gasto nem como ganho.":"„Sonstiges“ und „Umbuchungen“ sind fest. Umbuchungen (z. B. die Kreditkartenabrechnung) zählen weder als Ausgabe noch als Einnahme.",
+"Categoria fixa":"Feste Kategorie","Renomear ou remover":"Umbenennen oder löschen","Nome":"Name","Renomear":"Umbenennen","Remover categoria":"Kategorie löschen","Confirmar remoção":"Löschen bestätigen",
+"Categoria de gasto":"Ausgabenkategorie","Categoria de ganho":"Einnahmenkategorie",
+"Seu nome":"Dein Name","E-mail":"E-Mail","Senha":"Passwort","Entrar":"Anmelden","Criar conta":"Konto erstellen","Já tenho conta":"Ich habe ein Konto","Esqueci a senha":"Passwort vergessen","Sair":"Abmelden","Sair da conta":"Abmelden",
+"Já confirmei":"Ich habe bestätigt","Reenviar e-mail":"E-Mail erneut senden","E-mail reenviado.":"E-Mail erneut gesendet.",
+"Entre com seu e-mail e senha.":"Melde dich mit E-Mail und Passwort an.","Crie sua conta com e-mail e senha (mínimo de 8 caracteres).":"Erstelle dein Konto mit E-Mail und Passwort (mindestens 8 Zeichen).",
+"E-mail ou senha incorretos.":"E-Mail oder Passwort falsch.","Já existe uma conta com este e-mail. Use Entrar.":"Mit dieser E-Mail gibt es bereits ein Konto. Nutze „Anmelden“.","A senha precisa ter pelo menos 8 caracteres.":"Das Passwort muss mindestens 8 Zeichen haben.",
+"E-mail inválido.":"Ungültige E-Mail.","Muitas tentativas. Aguarde alguns minutos e tente de novo.":"Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.","Sem conexão com a internet.":"Keine Internetverbindung.","Preencha e-mail e senha.":"Gib E-Mail und Passwort ein.",
+"Digite seu e-mail acima e toque de novo em “Esqueci a senha”.":"Gib oben deine E-Mail ein und tippe erneut auf „Passwort vergessen“.","Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha.":"Falls ein Konto mit dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen gesendet.",
+"O e-mail ainda não foi confirmado. Abra o link que enviamos e tente de novo.":"Die E-Mail wurde noch nicht bestätigt. Öffne den Link und versuche es erneut.",
+"A leitura automática de PDF e fotos ainda não está configurada nesta versão. Por enquanto, use o lançamento manual.":"Das automatische Auslesen von PDFs und Fotos ist in dieser Version noch nicht eingerichtet. Nutze vorerst die manuelle Buchung.",
+/* categories */
+"Mercado":"Lebensmittel","Restaurantes":"Restaurants","Transporte":"Mobilität","Moradia":"Wohnen","Contas e serviços":"Verträge & Gebühren","Saúde":"Gesundheit","Lazer":"Freizeit","Compras":"Einkäufe","Educação":"Bildung","Assinaturas":"Abos","Outros":"Sonstiges","Salário e renda":"Gehalt & Einkommen","Reembolsos":"Erstattungen","Outras entradas":"Sonstige Einnahmen","Transferências":"Umbuchungen",
+/* list + forms */
+"Banco":"Bank","Dinheiro":"Bar","(sem descrição)":"(ohne Beschreibung)","Carregando seus dados…":"Daten werden geladen…","Carregando…":"Wird geladen…","Nenhum lançamento ainda":"Noch keine Buchungen",
+"Vá em Adicionar para importar um extrato em PDF ou fotografar um recibo.":"Unter „Hinzufügen“ kannst du einen Kontoauszug importieren oder einen Beleg fotografieren.",
+"Nada encontrado":"Nichts gefunden","Nenhum lançamento neste mês com esses filtros.":"Keine Buchungen in diesem Monat mit diesen Filtern.",
+"Nenhum orçamento definido":"Keine Budgets festgelegt","Defina limites mensais por categoria na aba Orçamentos.":"Lege monatliche Limits pro Kategorie im Bereich Budgets fest.","sem limite":"kein Limit",
+"Novo lançamento":"Neue Buchung","Editar lançamento":"Buchung bearbeiten","Saída (gasto)":"Ausgabe","Entrada":"Einnahme","Valor":"Betrag","Data":"Datum","Descrição":"Beschreibung",
+"Ex.: REWE, Aluguel, Salário":"z. B. REWE, Miete, Gehalt","Itens do recibo":"Artikel auf dem Beleg","Lançar":"Buchen","Salvar":"Speichern","Excluir":"Löschen","Confirmar exclusão":"Löschen bestätigen","Fechar":"Schließen",
+"Informe um valor maior que zero.":"Gib einen Betrag größer als null ein.","Informe uma data válida.":"Gib ein gültiges Datum ein.","Lançado":"Gebucht","Salvo":"Gespeichert","Lançamento excluído":"Buchung gelöscht",
+"limite de armazenamento atingido.":"Speicherlimit erreicht.","Dinheiro vivo":"Bargeld","Incluir":"Übernehmen","Selecionar todas":"Alle auswählen","já lançada":"bereits gebucht","Descartar":"Verwerfen",
+"Revise antes de lançar":"Vor dem Buchen prüfen","Recibos fotografados":"Fotografierte Belege","Recibo":"Beleg","Cancelar":"Abbrechen","Parar e revisar":"Anhalten und prüfen",
+"Lendo extrato":"Kontoauszug wird gelesen","Lendo recibo":"Beleg wird gelesen","Abrindo o PDF…":"PDF wird geöffnet…","PDF escaneado: analisando as páginas como imagem…":"Gescanntes PDF: Seiten werden als Bild ausgewertet…",
+"Preparando a foto…":"Foto wird vorbereitet…","Lendo valores, loja e itens…":"Betrag, Geschäft und Artikel werden gelesen…","Importação interrompida.":"Import abgebrochen.","Nenhuma transação encontrada no PDF.":"Im PDF wurden keine Buchungen gefunden.",
+"nenhum gasto em dinheiro":"keine Barausgaben","sem dados do mês anterior":"keine Daten aus dem Vormonat",
+"A leitura automática não está disponível nesta visualização. Use o lançamento manual.":"Das automatische Auslesen ist in dieser Ansicht nicht verfügbar. Nutze die manuelle Buchung.",
+"Você não autorizou o uso do Claude nesta página.":"Du hast die Nutzung von Claude auf dieser Seite nicht erlaubt.","Muitas leituras seguidas. Aguarde um minuto e tente de novo.":"Zu viele Anfragen hintereinander. Warte eine Minute und versuche es erneut.",
+"A leitura de imagens não está disponível aqui.":"Das Auslesen von Bildern ist hier nicht verfügbar.","O arquivo é grande demais. Tente enviar menos páginas.":"Die Datei ist zu groß. Versuche es mit weniger Seiten.","Cancelado.":"Abgebrochen.",
+"não é um recibo":"kein Beleg","Orçamentos salvos":"Budgets gespeichert","Entre na sua conta para salvar.":"Melde dich an, um zu speichern.","Entre na sua conta para editar categorias.":"Melde dich an, um Kategorien zu bearbeiten.",
+"Digite o nome da nova categoria.":"Gib den Namen der neuen Kategorie ein.","Já existe uma categoria com esse nome.":"Es gibt bereits eine Kategorie mit diesem Namen.",
+"Ainda não consegui carregar seus dados. Verifique a conexão; a página continua tentando.":"Deine Daten konnten noch nicht geladen werden. Prüfe die Verbindung; die Seite versucht es weiter.",
+"Abra esta página pela claude.ai para entrar com sua conta e ver seus dados.":"Öffne diese Seite über claude.ai, um dich anzumelden und deine Daten zu sehen.",
+"Entre na sua conta claude.ai para usar o Finanças Família Martins. Cada pessoa vê apenas os próprios lançamentos.":"Melde dich bei claude.ai an, um Finanzen Familie Martins zu nutzen. Jede Person sieht nur ihre eigenen Buchungen.",
+"Não foi possível identificar sua conta. Entre na claude.ai e abra a página de novo.":"Dein Konto konnte nicht erkannt werden. Melde dich bei claude.ai an und öffne die Seite erneut.",
+/* year */
+"Resumo do ano":"Jahresübersicht","Entradas no ano":"Einnahmen im Jahr","Saídas no ano":"Ausgaben im Jahr","Saldo do ano":"Jahressaldo",
+"Para a declaração de imposto":"Für die Steuererklärung","Steuererklärung":"Einkommensteuer",
+"Associe cada categoria a um grupo da declaração alemã. O total de cada grupo no ano aparece abaixo, pronto para conferir ao preencher no ELSTER. Dica: crie categorias próprias como “Material de trabalho” ou “Doações” para separar o que é dedutível.":"Ordne jede Kategorie einer Gruppe der Steuererklärung zu. Die Jahressumme jeder Gruppe steht unten, zum Abgleich beim Ausfüllen in ELSTER. Tipp: Lege eigene Kategorien wie „Arbeitsmittel“ oder „Spenden“ an, um Absetzbares zu trennen.",
+"Associar categorias aos grupos":"Kategorien den Gruppen zuordnen","Só gastos entram nos grupos.":"Nur Ausgaben fließen in die Gruppen ein.","Salvar grupos":"Gruppen speichern","Grupos salvos":"Gruppen gespeichert",
+"Isto organiza os seus lançamentos e não substitui consultoria fiscal. Guarde os comprovantes (Belege) e, em caso de dúvida, confira com um Steuerberater ou um Lohnsteuerhilfeverein.":"Dies ordnet deine Buchungen und ersetzt keine Steuerberatung. Bewahre die Belege auf und frage im Zweifel einen Steuerberater oder Lohnsteuerhilfeverein.",
+"Por categoria":"Nach Kategorie","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
+"Este arquivo não é um backup válido.":"Diese Datei ist keine gültige Sicherung.","Entre na sua conta para exportar.":"Melde dich an, um zu exportieren.","Entre na sua conta para importar.":"Melde dich an, um zu importieren.",
+"Exporte todos os seus lançamentos, categorias, orçamentos e grupos fiscais num único arquivo. Use para guardar uma cópia de segurança ou para levar os dados para outra versão do app. Importar não apaga nada: lançamentos com o mesmo código são atualizados e os novos são acrescentados.":"Exportiere alle Buchungen, Kategorien, Budgets und Steuergruppen in eine einzige Datei. Nutze sie als Sicherung oder um die Daten in eine andere Version der App zu übertragen. Beim Import wird nichts gelöscht: Buchungen mit demselben Code werden aktualisiert, neue werden ergänzt.","ano inteiro":"ganzes Jahr","Mês a mês":"Monat für Monat","Exportar o ano":"Jahr exportieren","Lançamentos (CSV)":"Buchungen (CSV)","Resumo por categoria (CSV)":"Summen nach Kategorie (CSV)",
+"Com o site em alemão, o CSV sai com cabeçalhos e categorias em alemão, datas no formato TT.MM.JJJJ e vírgula decimal, pronto para abrir no Excel ou entregar ao Steuerberater.":"Die CSV-Datei hat deutsche Spaltennamen und Kategorien, Datumsangaben im Format TT.MM.JJJJ und Dezimalkomma, bereit für Excel oder den Steuerberater.",
+"Mês ":"Monat ","Total":"Summe","Qtd.":"Anz.","Saldo":"Saldo","Nenhum grupo associado":"Keine Gruppe zugeordnet","Nenhum lançamento neste ano":"Keine Buchungen in diesem Jahr",
+"Abra “Associar categorias aos grupos” e escolha, por exemplo, Saúde → Despesas extraordinárias.":"Öffne „Kategorien den Gruppen zuordnen“ und wähle z. B. Gesundheit → Außergewöhnliche Belastungen.",
+"— não entra —":"— keine —",
+"Werbungskosten · despesas do trabalho (Anlage N)":"Werbungskosten (Anlage N)","Vorsorgeaufwendungen · seguros e previdência":"Vorsorgeaufwendungen (Versicherungen)",
+"Sonderausgaben · doações, Kirchensteuer, creche":"Sonderausgaben (Spenden, Kirchensteuer, Kinderbetreuung)","Außergewöhnliche Belastungen · saúde e despesas extraordinárias":"Außergewöhnliche Belastungen (Krankheitskosten u. a.)",
+"Haushaltsnahe Dienstleistungen · serviços domésticos e artesãos (§35a)":"Haushaltsnahe Dienstleistungen & Handwerker (§35a)","Kapitalerträge / outras receitas":"Sonstige Einkünfte",
+"ex.: material de trabalho, deslocamento, cursos, Arbeitszimmer":"z. B. Arbeitsmittel, Fahrtkosten, Fortbildung, Arbeitszimmer","ex.: Haftpflicht, Kranken-, Pflege-, Berufsunfähigkeitsversicherung":"z. B. Haftpflicht-, Kranken-, Pflege-, BU-Versicherung",
+"ex.: Spenden, Kirchensteuer, Kinderbetreuungskosten":"z. B. Spenden, Kirchensteuer, Kinderbetreuungskosten","ex.: médicos, remédios, óculos não reembolsados":"z. B. Arzt, Medikamente, Brille (nicht erstattet)",
+"ex.: limpeza, jardinagem, consertos (só mão de obra)":"z. B. Reinigung, Gartenpflege, Reparaturen (nur Arbeitskosten)","ex.: renda de aluguel, juros":"z. B. Mieteinnahmen, Zinsen",
+"data":"Datum","descricao":"Beschreibung","valor":"Betrag","categoria":"Kategorie","conta":"Konto","origem":"Quelle","grupo_fiscal":"Steuergruppe","tipo":"Art","quantidade":"Anzahl","total":"Summe",
+"pdf":"Kontoauszug","foto":"Beleg","manual":"manuell","banco":"Bank","dinheiro":"Bar","gasto":"Ausgabe","ganho":"Einnahme","neutro":"neutral"
+};
+const DEP=[
+[/^([▲●]\s)?Restam (.+)$/,"$1Noch $2 übrig"],[/^([▲●]\s)?Acima do limite em (.+)$/,"$1Limit um $2 überschritten"],[/^([▲●]\s)?Atenção: (\d+)% usado$/,"$1Achtung: $2 % verbraucht"],
+[/^(\d+) recibos? em dinheiro$/,"$1 Barbeleg(e)"],[/^(-?\d+)% vs\. mês anterior$/,"$1 % ggü. Vormonat"],[/^guardou (\d+)% da renda$/,"$1 % des Einkommens gespart"],
+[/^(.+) · extrato$/,"$1 · Kontoauszug"],[/^(.+) · recibo$/,"$1 · Beleg"],[/^de (.+)$/,"von $1"],
+[/^(\d+) de (\d+) selecionadas$/,"$1 von $2 ausgewählt"],[/^Lançar (\d+)$/,"$1 buchen"],[/^Lançando… (\d+)\/(\d+)$/,"Buche… $1/$2"],
+[/^(.+) · (\d+) transações encontradas\. Valores negativos são saídas\.$/,"$1 · $2 Buchungen gefunden. Negative Beträge sind Ausgaben."],
+[/^Extrato: (.+)$/,"Kontoauszug: $1"],[/^(\d+) extratos$/,"$1 Kontoauszüge"],[/^Lendo (\d+) extratos$/,"$1 Kontoauszüge werden gelesen"],
+[/^(\d+) transações lançadas$/,"$1 Buchungen gespeichert"],[/^(\d+) lançadas; algumas falharam \((.+)\)\.$/,"$1 gebucht; einige sind fehlgeschlagen ($2)."],
+[/^Arquivo (\d+) de (\d+) · (\d+) transações até agora$/,"Datei $1 von $2 · bisher $3 Buchungen"],[/^Lendo o texto de (.+)…$/,"Text aus $1 wird gelesen…"],
+[/^Identificando transações em (.+) \(parte (\d+) de (\d+)\)…$/,"Buchungen in $1 werden erkannt (Teil $2 von $3)…"],[/^Identificando transações em (.+)…$/,"Buchungen in $1 werden erkannt…"],
+[/^Muitas leituras seguidas\. Retomando em (\d+)s…$/,"Zu viele Anfragen. Weiter in $1 s…"],[/^Lendo recibo (\d+) de (\d+)…$/,"Beleg $1 von $2 wird gelesen…"],
+[/^Importação interrompida no arquivo (\d+) de (\d+)\. Os arquivos seguintes não foram lidos\.$/,"Import bei Datei $1 von $2 abgebrochen. Die folgenden Dateien wurden nicht gelesen."],
+[/^Não consegui ler o arquivo \((.+)\)\.$/,"Die Datei konnte nicht gelesen werden ($1)."],[/^Não foi possível (salvar|excluir|renomear|remover): (.+)$/,(v,e)=>({salvar:"Speichern",excluir:"Löschen",renomear:"Umbenennen",remover:"Löschen"}[v])+" nicht möglich: "+T(e)],
+[/^Não foi possível exportar \((.+)\)\.$/,"Export nicht möglich ($1)."],[/^Seus dados não puderam ser carregados \((.+)\)\. Recarregue a página\.$/,"Deine Daten konnten nicht geladen werden ($1). Lade die Seite neu."],
+[/^Categoria “(.+)”$/,"Kategorie „$1“"],[/^(Categoria de gasto|Categoria de ganho) · (\d+) lançamentos?$/,"$1 · $2 Buchung(en)"],[/^Ao remover, mover os (\d+) lançamentos? para$/,"Beim Löschen $1 Buchung(en) verschieben nach"],
+[/^Atualizando (\d+)\/(\d+)$/,"Aktualisiere $1/$2"],[/^Movendo (\d+)\/(\d+)$/,"Verschiebe $1/$2"],[/^Categoria “(.+)” adicionada$/,"Kategorie „$1“ hinzugefügt"],[/^Categoria renomeada para “(.+)”$/,"Kategorie in „$1“ umbenannt"],
+[/^Categoria removida; (\d+) lançamentos foram para “(.+)”$/,"Kategorie gelöscht; $1 Buchungen wurden nach „$2“ verschoben"],[/^Categoria removida$/,"Kategorie gelöscht"],
+[/^“(.+)” é fixa e não pode ser alterada\.$/,"„$1“ ist fest und kann nicht geändert werden."],[/^Mantenha pelo menos uma categoria de (gasto|ganho)\.$/,(t)=>"Behalte mindestens eine "+(t==="gasto"?"Ausgaben":"Einnahmen")+"kategorie."],
+[/^Itens: (.+)$/,"Artikel: $1"],
+[/^Enviamos um link de confirmação para (.+)\. Abra o e-mail, confirme e depois toque em “Já confirmei”\.$/,"Wir haben einen Bestätigungslink an $1 gesendet. Öffne die E-Mail, bestätige und tippe dann auf „Ich habe bestätigt“."],
+[/^A conta (.+) ainda não tem acesso aos dados\. Peça ao administrador para liberar este e-mail\.$/,"Das Konto $1 hat noch keinen Zugriff. Bitte den Administrator, diese E-Mail freizuschalten."],
+[/^Não foi possível concluir \((.+)\)\.$/,"Vorgang nicht möglich ($1)."],
+
+[/^(\d+) lançamentos importados$/,"$1 Buchungen importiert"],[/^Importando… (\d+)\/(\d+)$/,"Importiere… $1/$2"],[/^Não foi possível importar: (.+)$/,"Import nicht möglich: $1"],
+[/^(\d+) lançamentos e as configurações \(categorias, orçamentos, grupos fiscais\) serão importados\. Nada será apagado\.$/,"$1 Buchungen und die Einstellungen (Kategorien, Budgets, Steuergruppen) werden importiert. Nichts wird gelöscht."],
+[/^Reorganizando (\d+) lançamentos para o novo formato com mais capacidade…$/,"$1 Buchungen werden ins neue Format mit mehr Kapazität übertragen…"],
+[/^Não foi possível reorganizar os lançamentos \((.+)\)\. Recarregue a página\.$/,"Die Buchungen konnten nicht umgestellt werden ($1). Lade die Seite neu."],[/^(.+) \(removida\)$/,"$1 (gelöscht)"],[/^([^:\n]+\.(?:pdf|PDF|jpe?g|JPE?G|png|PNG|heic|HEIC)): (.+)$/,"$1: $2"],
+[/^(\d+) lançamentos no ano$/,"$1 Buchungen im Jahr"],[/^(\d+) lançamentos$/,"$1 Buchungen"],[/^média de (.+) por mês$/,"Ø $1 pro Monat"],[/^em (\d+) categorias?$/,"in $1 Kategorie(n)"],
+[/^(\d+) categorias?: (.+)$/,"$1 Kategorie(n): $2"],
+[/^Dados de (\d{4}) completos\.$/,"Daten für $1 vollständig."],[/^Mostrando os (\d+) lançamentos mais recentes de (\d{4}); pode haver mais\.$/,"Es werden die $1 neuesten Buchungen von $2 angezeigt; es kann mehr geben."]
+];
+function T(s){if(S.lang!=="de"||s==null||s==="")return s;s=String(s);
+  if(s.includes("\n"))return s.split("\n").map(T).join("\n");
+  const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core)return s;
+  let o=Object.prototype.hasOwnProperty.call(DE,core)?DE[core]:null;
+  if(o==null)for(const[re,rep]of DEP){const mm=core.match(re);if(mm){o=typeof rep==="function"?rep(...mm.slice(1)):rep.replace(/\$(\d)/g,(_,i)=>T(mm[+i]||""));break}}
+  return o==null?s:m[1]+o+m[3]}
+const L=()=>S.lang==="de"?"de-DE":"pt-BR";
+/* translate the live DOM: every text node and a few attributes, remembering the Portuguese original */
+const TXT=new WeakMap(),ATR=new WeakMap(),TATTRS=["placeholder","title","aria-label","label"];
+function trNode(n){if(n.parentElement&&n.parentElement.closest("[data-notr]"))return;const cur=n.data,rec=TXT.get(n);const pt=rec&&cur===rec.out?rec.pt:cur;const out=T(pt);TXT.set(n,{pt,out});if(out!==cur)n.data=out}
+function trAttr(e,a){if(!e.hasAttribute(a))return;const cur=e.getAttribute(a);let m=ATR.get(e);if(!m){m={};ATR.set(e,m)}const rec=m[a];const pt=rec&&cur===rec.out?rec.pt:cur;const out=T(pt);m[a]={pt,out};if(out!==cur)e.setAttribute(a,out)}
+function trTree(root){if(!root)return;if(root.nodeType===3){if(!/^(SCRIPT|STYLE)$/.test(root.parentNode?.nodeName||""))trNode(root);return}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE|CANVAS|svg)$/i.test(root.nodeName))return;
+  for(const a of TATTRS)trAttr(root,a);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TITLE)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode())trNode(n);
+  root.querySelectorAll("[placeholder],[title],[aria-label],optgroup[label]").forEach(e=>TATTRS.forEach(a=>trAttr(e,a)))}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(trTree);else if(m.type==="characterData")trNode(m.target);else if(m.type==="attributes")trAttr(m.target,m.attributeName)}})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TATTRS});
+function setLang(l,persist){S.lang=l==="de"?"de":"pt";if(persist!==false){S.langTouched=true;try{localStorage.setItem("lc_lang",S.lang)}catch{}if(S.col)saveCfg({}).catch(()=>{})}
+  document.documentElement.lang=S.lang==="de"?"de":"pt-BR";document.title=T("Finanças Família Martins");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
+  trTree(document.body);render()}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* ---------- year view (Jahresübersicht) ---------- */
+const TAXG=[
+ {k:"werbung",n:"Werbungskosten · despesas do trabalho (Anlage N)",h:"ex.: material de trabalho, deslocamento, cursos, Arbeitszimmer"},
+ {k:"vorsorge",n:"Vorsorgeaufwendungen · seguros e previdência",h:"ex.: Haftpflicht, Kranken-, Pflege-, Berufsunfähigkeitsversicherung"},
+ {k:"sonder",n:"Sonderausgaben · doações, Kirchensteuer, creche",h:"ex.: Spenden, Kirchensteuer, Kinderbetreuungskosten"},
+ {k:"agb",n:"Außergewöhnliche Belastungen · saúde e despesas extraordinárias",h:"ex.: médicos, remédios, óculos não reembolsados"},
+ {k:"hnd",n:"Haushaltsnahe Dienstleistungen · serviços domésticos e artesãos (§35a)",h:"ex.: limpeza, jardinagem, consertos (só mão de obra)"}];
+S.year=new Date().getFullYear();
+$("#prevY").onclick=()=>{S.year--;renderYear()};$("#nextY").onclick=()=>{S.year++;renderYear()};
+async function yearTxs(y){const key=String(y);
+  return{list:S.txs.filter(t=>t.date.startsWith(key)),complete:true}}
+const catType=c=>c===NEUTRAL?"neutro":catsOf("ganho").includes(c)?"ganho":"gasto";
+async function renderYear(){
+  const y=S.year,seq=(S.ySeq=(S.ySeq||0)+1);$("#yearLbl").textContent=String(y);
+  const {list,complete}=await yearTxs(y);if(seq!==S.ySeq)return;S.yList=list;
+  $("#yearNote").textContent=!list.length?"":complete?`Dados de ${y} completos.`:`Mostrando os ${list.length} lançamentos mais recentes de ${y}; pode haver mais.`;
+  let inc=0,out=0;const byCat={},byMonth=Array.from({length:12},()=>({i:0,o:0}));
+  for(const t of list){const c=t.category||"Outros";if(c===NEUTRAL)continue;const mi=+t.date.slice(5,7)-1;
+    (byCat[c]=byCat[c]||{v:0,n:0});byCat[c].v+=t.amount;byCat[c].n++;
+    if(t.amount>=0){inc+=t.amount;byMonth[mi].i+=t.amount}else{out-=t.amount;byMonth[mi].o-=t.amount}}
+  const monthsWithData=byMonth.filter(m=>m.i||m.o).length||1;
+  $("#yIn").textContent=fmt(inc);$("#yOut").textContent=fmt(out);const bal=inc-out;$("#yBal").textContent=fmt(bal);$("#yBal").className="val "+(bal<0?"neg":"pos");
+  $("#yCount").textContent=String(list.length);$("#yInSub").textContent=`média de ${fmt(inc/monthsWithData)} por mês`;$("#yOutSub").textContent=`média de ${fmt(out/monthsWithData)} por mês`;
+  $("#yCountSub").textContent=`em ${Object.keys(byCat).length} categorias`;
+  // tax groups
+  const tax=S.cfg.tax||{},box=$("#yTax");box.replaceChildren();
+  const grid=el("div",{class:"taxgrid"});let any=false;
+  for(const g of TAXG){const cats=Object.keys(tax).filter(c=>tax[c]===g.k);if(!cats.length)continue;any=true;
+    const v=cats.reduce((s,c)=>s+(byCat[c]&&byCat[c].v<0?-byCat[c].v:0),0);
+    grid.append(el("div",{class:"taxcard"},el("b",{text:g.n}),el("div",{class:"v",text:fmt(v)}),el("span",{text:`${cats.length} ${cats.length>1?"categorias":"categoria"}: ${cats.map(T).join(", ")}`})))}
+  box.append(any?grid:el("div",{class:"empty"},el("b",{text:"Nenhum grupo associado"}),"Abra “Associar categorias aos grupos” e escolha, por exemplo, Saúde → Despesas extraordinárias."));
+  // tax mapping editor
+  const tm=$("#taxMap"),k=catsOf("gasto").join("|")+"#"+(S.cfgVersion||0);
+  if(tm.dataset.k!==k){tm.replaceChildren();for(const c of catsOf("gasto")){const id="tx_"+norm(c);
+    const sel=el("select",{id,"data-cat":c},el("option",{value:"",text:"— não entra —"}),...TAXG.map(g=>el("option",{value:g.k,text:g.n,selected:tax[c]===g.k})));
+    tm.append(el("div",{class:"field"},el("label",{for:id,text:c}),sel))}tm.dataset.k=k}
+  // per category table
+  const rows=Object.entries(byCat).sort((a,b)=>Math.abs(b[1].v)-Math.abs(a[1].v));
+  const ct=$("#yCats");ct.replaceChildren();
+  if(!rows.length){ct.append(el("tbody",{},el("tr",{},el("td",{class:"muted",text:"Nenhum lançamento neste ano"}))))}
+  else{ct.append(el("thead",{},el("tr",{},el("th",{text:"Categoria"}),el("th",{class:"n",text:"Qtd."}),el("th",{class:"n",text:"Total"}))),
+    el("tbody",{},...rows.map(([c,o])=>el("tr",{},el("td",{text:c}),el("td",{class:"n",text:String(o.n)}),el("td",{class:"n "+(o.v<0?"neg":"pos"),text:fmt(o.v)})))),
+    el("tfoot",{},el("tr",{},el("td",{text:"Saldo"}),el("td",{class:"n",text:String(rows.reduce((s,r)=>s+r[1].n,0))}),el("td",{class:"n",text:fmt(bal)}))))}
+  // per month table
+  const mt=$("#yMonths");mt.replaceChildren(el("thead",{},el("tr",{},el("th",{text:"Mês"}),el("th",{class:"n",text:"Entradas"}),el("th",{class:"n",text:"Saídas"}),el("th",{class:"n",text:"Saldo"}))),
+    el("tbody",{},...byMonth.map((m,i)=>{const nm=new Date(y,i,1).toLocaleDateString(L(),{month:"long"});const b=m.i-m.o;
+      return el("tr",{},el("td",{text:nm.charAt(0).toUpperCase()+nm.slice(1)}),el("td",{class:"n",text:m.i?fmt(m.i):"–"}),el("td",{class:"n",text:m.o?fmt(m.o):"–"}),el("td",{class:"n "+(b<0?"neg":b>0?"pos":""),text:(m.i||m.o)?fmt(b):"–"}))})),
+    el("tfoot",{},el("tr",{},el("td",{text:"Total"}),el("td",{class:"n",text:fmt(inc)}),el("td",{class:"n",text:fmt(out)}),el("td",{class:"n",text:fmt(bal)}))));
+}
+$("#btnSaveTax").onclick=async()=>{if(!S.col){toast("Entre na sua conta para salvar.");return}const tax={};
+  document.querySelectorAll("#taxMap select").forEach(s=>{if(s.value)tax[s.dataset.cat]=s.value});
+  try{await saveCfg({tax});toast("Grupos salvos");renderYear()}catch(e){toast("Não foi possível salvar: "+(e.message||e.code))}};
+function csvOut(rows){return"\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n")}
+const csvNum=v=>(+v).toFixed(2).replace(".",",");
+const csvDate=d=>S.lang==="de"?d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4):d;
+const taxName=c=>{const g=TAXG.find(g=>g.k===(S.cfg.tax||{})[c]);return g?T(g.n):""};
+async function saveFile(name,data){const type=name.endsWith(".json")?"application/json":"text/csv;charset=utf-8";
+  const url=URL.createObjectURL(new Blob([data],{type}));const a=el("a",{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+const saveCsv=saveFile;
+/* ---------- JSON backup ---------- */
+$("#btnExportJson").onclick=()=>{if(!S.loaded||!S.col){toast("Entre na sua conta para exportar.");return}
+  const data={format:"financas-familia-martins/v1",exportedAt:new Date().toISOString(),lang:S.lang,
+    cfg:{budgets:S.cfg.budgets||{},currency:S.cfg.currency||"EUR",categories:{gasto:catsOf("gasto"),ganho:catsOf("ganho")},tax:S.cfg.tax||{}},
+    transactions:[...S.txs].sort((a,b)=>a.date<b.date?-1:1).map(t=>({id:t.id,...cleanRec(t)}))};
+  saveFile("backup-financas-martins-"+todayISO()+".json",JSON.stringify(data,null,1))};
+$("#btnImportJson").onclick=()=>{if(!S.col){toast("Entre na sua conta para importar.");return}$("#inJson").click()};
+$("#inJson").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  let data;try{data=JSON.parse(await f.text())}catch{toast("Este arquivo não é um backup válido.");return}
+  if(!data||!String(data.format||"").startsWith("financas-familia-martins/")||!Array.isArray(data.transactions)){toast("Este arquivo não é um backup válido.");return}
+  const txs=data.transactions.filter(t=>t&&t.id&&validISO(t.date)&&isFinite(+t.amount)).map(t=>[String(t.id),{...t,amount:+(+t.amount).toFixed(2)}]);
+  const go=el("button",{class:"btn primary",text:"Importar"});
+  const h=modal({title:"Importar backup",sub:f.name,body:el("p",{style:"margin:0;color:var(--ink-2)",text:`${txs.length} lançamentos e as configurações (categorias, orçamentos, grupos fiscais) serão importados. Nada será apagado.`}),
+    foot:[el("button",{class:"btn",text:"Cancelar",onclick:()=>h.close()}),go]});
+  go.onclick=async()=>{go.disabled=true;try{
+      if(data.cfg){const c=data.cfg;await saveCfg({budgets:c.budgets||{},currency:c.currency||S.cfg.currency||"EUR",categories:c.categories||null,tax:c.tax||{}})}
+      const res=await putMany(txs,(d,t)=>go.textContent="Importando… "+d+"/"+t);if(res.fail)throw res.fail;
+      h.close();toast(`${res.done} lançamentos importados`)}catch(e2){go.disabled=false;go.textContent="Importar";toast("Não foi possível importar: "+(e2.message||e2.code))}}};
+$("#btnYearCsv").onclick=()=>{const list=[...(S.yList||[])].sort((a,b)=>a.date<b.date?-1:1);
+  const rows=[["data","descricao","valor","categoria","tipo","conta","origem","grupo_fiscal"].map(T)];
+  for(const t of list)rows.push([csvDate(t.date),t.desc,csvNum(t.amount),T(t.category||"Outros"),T(catType(t.category)),T(t.account||"banco"),T(t.source||"manual"),taxName(t.category)]);
+  saveCsv((S.lang==="de"?"Finanzen-Martins-":"financas-martins-")+S.year+".csv",csvOut(rows))};
+$("#btnYearSum").onclick=()=>{const by={};for(const t of S.yList||[]){const c=t.category||"Outros";(by[c]=by[c]||{v:0,n:0});by[c].v+=t.amount;by[c].n++}
+  const rows=[["categoria","tipo","grupo_fiscal","quantidade","total"].map(T)];
+  for(const[c,o]of Object.entries(by).sort((a,b)=>a[1].v-b[1].v))rows.push([T(c),T(catType(c)),taxName(c),o.n,csvNum(o.v)]);
+  saveCsv((S.lang==="de"?"Jahresuebersicht-":"resumo-anual-")+S.year+".csv",csvOut(rows))};
+
+/* ---------- boot ---------- */
+try{const l=localStorage.getItem("lc_lang");if(l)S.lang=l}catch{}
+S.lang=S.lang||"pt";setLang(S.lang,false);
+const FB_CONFIG={apiKey:"AIzaSyDKBfG5_IdJfCt_s-DUh0nk7wS6REzx7Zo",authDomain:"financas-familia-martins.firebaseapp.com",projectId:"financas-familia-martins",storageBucket:"financas-familia-martins.firebasestorage.app",messagingSenderId:"142968876794",appId:"1:142968876794:web:f2c52c317ebe7ff052a343"};
+firebase.initializeApp(FB_CONFIG);
+const auth=firebase.auth(),fdb=firebase.firestore();
+try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch{}
+S.sample=null;S.downloads=true;$("#btnCsv").hidden=false;
+let unsubs=[],authMode="login";
+const aErr=(m,ok)=>{const e=$("#authErr");e.textContent=m||"";e.hidden=!m;e.className="notice "+(ok?"ok":"err")};
+function authView(mode,u){ // mode: login | signup | verify | hidden
+  $("#authScreen").hidden=mode==="hidden";if(mode==="hidden")return;
+  const v=mode==="verify";$("#authFields").hidden=v;$("#authGo").hidden=v;$("#authLinks").hidden=v;$("#verifyBox").hidden=!v;
+  if(v){$("#authSub").textContent=`Enviamos um link de confirmação para ${u.email}. Abra o e-mail, confirme e depois toque em “Já confirmei”.`;return}
+  authMode=mode;const su=mode==="signup";$("#authNameRow").hidden=!su;
+  $("#authGo").textContent=su?"Criar conta":"Entrar";$("#authToggle").textContent=su?"Já tenho conta":"Criar conta";
+  $("#authSub").textContent=su?"Crie sua conta com e-mail e senha (mínimo de 8 caracteres).":"Entre com seu e-mail e senha.";
+  $("#authPass").setAttribute("autocomplete",su?"new-password":"current-password")}
+function authMsg(e){const c=(e&&e.code)||"";
+  return /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?"E-mail ou senha incorretos.":/email-already-in-use/.test(c)?"Já existe uma conta com este e-mail. Use Entrar.":
+  /weak-password/.test(c)?"A senha precisa ter pelo menos 8 caracteres.":/invalid-email/.test(c)?"E-mail inválido.":/too-many-requests/.test(c)?"Muitas tentativas. Aguarde alguns minutos e tente de novo.":
+  /network/.test(c)?"Sem conexão com a internet.":"Não foi possível concluir ("+(c||"erro")+")."}
+$("#authToggle").onclick=()=>{aErr("");authView(authMode==="login"?"signup":"login")};
+$("#authForm").addEventListener("submit",async e=>{e.preventDefault();aErr("");
+  const em=$("#authEmail").value.trim(),pw=$("#authPass").value,btn=$("#authGo");
+  if(!em||!pw){aErr("Preencha e-mail e senha.");return}
+  if(authMode==="signup"&&pw.length<8){aErr("A senha precisa ter pelo menos 8 caracteres.");return}
+  btn.disabled=true;auth.languageCode=S.lang==="de"?"de":"pt";
+  try{if(authMode==="login")await auth.signInWithEmailAndPassword(em,pw);
+    else{const c=await auth.createUserWithEmailAndPassword(em,pw);const n=$("#authName").value.trim();if(n)await c.user.updateProfile({displayName:n});await c.user.sendEmailVerification();authView("verify",c.user)}}
+  catch(x){aErr(authMsg(x))}finally{btn.disabled=false}});
+$("#authReset").onclick=async()=>{const em=$("#authEmail").value.trim();if(!em){aErr("Digite seu e-mail acima e toque de novo em “Esqueci a senha”.");return}
+  auth.languageCode=S.lang==="de"?"de":"pt";try{await auth.sendPasswordResetEmail(em)}catch(x){if(/invalid-email/.test(x.code||"")){aErr(authMsg(x));return}}
+  aErr("Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha.",true)};
+$("#vResend").onclick=async()=>{try{auth.languageCode=S.lang==="de"?"de":"pt";await auth.currentUser.sendEmailVerification();aErr("E-mail reenviado.",true)}catch(x){aErr(authMsg(x))}};
+$("#vDone").onclick=async()=>{const u=auth.currentUser;if(!u)return;await u.reload();if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);aErr("");startData(auth.currentUser)}else aErr("O e-mail ainda não foi confirmado. Abra o link que enviamos e tente de novo.")};
+$("#vOut").onclick=()=>auth.signOut();
+$("#btnLogout").onclick=()=>auth.signOut();
+function stopData(){unsubs.forEach(f=>{try{f()}catch{}});unsubs=[];S.col=null;S.txs=[];S.loaded=false;S.uid=null;render()}
+function startData(u){stopData();authView("hidden");
+  S.uid=u.uid;$("#who").textContent="de "+((u.displayName||u.email||"").split(/[ @]/)[0]);
+  S.col=fdb.collection("users").doc(u.uid).collection("data");
+  const timer=setTimeout(()=>{if(!S.loaded)status("Ainda não consegui carregar seus dados. Verifique a conexão; a página continua tentando.")},10000);
+  const denied=e=>{clearTimeout(timer);S.loaded=true;
+    status(e&&e.code==="permission-denied"?`A conta ${u.email} ainda não tem acesso aos dados. Peça ao administrador para liberar este e-mail.`:"Seus dados não puderam ser carregados ("+((e&&e.code)||"erro")+"). Recarregue a página.",true);render()};
+  unsubs.push(S.col.doc("cfg").onSnapshot(d=>{const cfg=d.exists?d.data()||{}:null;if(!cfg)return;
+    S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{}};S.cfgVersion=(S.cfgVersion||0)+1;
+    if(cfg.lang&&cfg.lang!==S.lang&&!S.langTouched)setLang(cfg.lang,false);else render()},()=>{}));
+  unsubs.push(S.col.onSnapshot(snap=>{
+    const txs=[];S.monthIds=new Set();
+    for(const d of snap.docs){const v=d.data()||{};if(d.id==="cfg"||v.kind!=="month")continue;S.monthIds.add(d.id);
+      for(const[id,t]of Object.entries(v.tx||{})){if(t&&validISO(t.date))txs.push({...t,id,amount:+t.amount||0})}}
+    txs.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
+    S.txs=txs;S.txVer=(S.txVer||0)+1;
+    if(!snap.metadata.fromCache){S.loaded=true;clearTimeout(timer);status("")}
+    else if(!S.loaded&&snap.size)S.loaded=true;
+    render();
+  },denied));
+}
+auth.onAuthStateChanged(u=>{
+  if(!u){stopData();S.cfg={budgets:{},currency:"EUR"};$("#who").textContent="";authView("login");return}
+  if(!u.emailVerified){stopData();authView("verify",u);return}
+  startData(u)});
+const h0=(location.hash||"").slice(1);if(["lancamentos","importar","orcamentos","ano"].includes(h0))setView(h0);
+</script>
+
+</body>
+</html>
