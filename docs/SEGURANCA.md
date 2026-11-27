@@ -35,5 +35,6 @@ curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/js
 - Cabeçalhos de segurança no Hosting: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`.
 - O site tem `noindex` (não aparece em buscadores).
 - Os PDFs e fotos não são guardados; só os lançamentos.
+- A leitura por IA só aceita pedidos de usuários logados (testado: sem login → 401). Os extratos são processados pelo Gemini no Vertex AI em Frankfurt; no plano pago o Google não usa os dados para treinar modelos.
 - Alerta de orçamento de 5 €/mês no projeto (só avisa por e-mail, não bloqueia cobranças).
 - Use senha forte e única; troque pelo link "Esqueci a senha" se desconfiar de algo.

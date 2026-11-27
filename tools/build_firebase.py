@@ -96,6 +96,12 @@ rep('''async function saveFile(name,data){if(!S.downloads){toast("Não foi poss�
 '''async function saveFile(name,data){const type=name.endsWith(".json")?"application/json":"text/csv;charset=utf-8";
   const url=URL.createObjectURL(new Blob([data],{type}));const a=el("a",{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}''')
 
+# ---- AI error messages and "how it works" text (Gemini instead of Claude) ----
+a=s.index('function aiErr(e){');b=s.index('\n',a)
+s=s[:a]+'function aiErr(e){const c=e&&e.code;return c==="not_signed_in"?"Entre na sua conta para usar a leitura automática.":c==="rate_limited"?"Muitas leituras seguidas. Aguarde um minuto e tente de novo.":c==="network"?"Sem conexão com a internet.":c==="prompt_too_large"?"O arquivo é grande demais. Tente enviar menos páginas.":c==="cancelled"?"Cancelado.":c==="refused"?"A IA recusou analisar este arquivo.":c==="billing"?"A leitura automática ainda não foi liberada pelo Google para este projeto (conta de cobrança). Por enquanto, use o lançamento manual.":"Não consegui ler o arquivo ("+(c||"erro")+(e&&e.message?": "+String(e.message).slice(0,120):"")+")."}'+s[b:]
+rep('O PDF é lido no seu navegador e o texto vai para o Claude, que identifica data, descrição, valor e categoria de cada transação.',
+    'O PDF é lido no seu navegador e o texto vai para o Gemini (IA do Google, processada em Frankfurt), que identifica data, descrição, valor e categoria de cada transação.',2)
+
 # ---- AI not configured yet ----
 rep('''function needAI(){if(!S.sample){toast("A leitura automática não está disponível nesta visualização. Use o lançamento manual.");return false}return true}''',
 '''function needAI(){if(!S.sample){toast("A leitura automática de PDF e fotos ainda não está configurada nesta versão. Por enquanto, use o lançamento manual.");return false}return true}''')
@@ -107,7 +113,32 @@ s=s[:a]+r'''const FB_CONFIG={apiKey:"AIzaSyDKBfG5_IdJfCt_s-DUh0nk7wS6REzx7Zo",au
 firebase.initializeApp(FB_CONFIG);
 const auth=firebase.auth(),fdb=firebase.firestore();
 try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch{}
-S.sample=null;S.downloads=true;$("#btnCsv").hidden=false;
+S.downloads=true;
+/* Leitura automática: Gemini 3.5 Flash via Firebase AI Logic (backend Vertex AI, região europe-west3 / Frankfurt).
+   Mesmo formato de pedido do SDK oficial firebase/ai; o projeto exige usuário logado (trafficFilter.firebaseAuthRequired). */
+const AI_MODEL="gemini-3.5-flash",AI_LOCATION="europe-west3";
+const AI_URL=`https://firebasevertexai.googleapis.com/v1beta/projects/${FB_CONFIG.projectId}/locations/${AI_LOCATION}/publishers/google/models/${AI_MODEL}:generateContent`;
+const blobToB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+function makeAI(){
+  const call=async(prompt,opts={})=>{
+    const u=auth.currentUser;if(!u)throw{code:"not_signed_in"};
+    const tok=await u.getIdToken();
+    const parts=[{text:String(prompt)}];
+    for(const im of [].concat(opts.images||[]))parts.push({inlineData:{mimeType:im.type||"image/jpeg",data:await blobToB64(im)}});
+    const body={contents:[{role:"user",parts}],generationConfig:{responseMimeType:"application/json",maxOutputTokens:16384,thinkingConfig:{thinkingBudget:0}}};
+    let res;
+    try{res=await fetch(AI_URL,{method:"POST",signal:opts.signal,headers:{"Content-Type":"application/json","x-goog-api-key":FB_CONFIG.apiKey,"X-Firebase-Appid":FB_CONFIG.appId,"Authorization":"Firebase "+tok},body:JSON.stringify(body)})}
+    catch(e){if(e&&e.name==="AbortError")throw{code:"cancelled"};throw{code:"network",message:String(e&&e.message||e)}}
+    const d=await res.json().catch(()=>({}));const msg=(d&&d.error&&d.error.message)||("HTTP "+res.status);
+    if(!res.ok)throw{code:res.status===429?"rate_limited":res.status===401?"not_signed_in":/billing account/i.test(msg)?"billing":(res.status===400&&/token|too large|size/i.test(msg))?"prompt_too_large":"upstream_error",message:msg};
+    const cand=d.candidates&&d.candidates[0];const txt=((cand&&cand.content&&cand.content.parts)||[]).map(x=>x.text||"").join("");
+    if(!txt)throw{code:cand&&cand.finishReason==="SAFETY"?"refused":"empty_completion"};
+    try{return JSON.parse(txt)}catch{const m=txt.match(/[\[{][\s\S]*[\]}]/);if(m){try{return JSON.parse(m[0])}catch{}}throw{code:"invalid_json"}}};
+  const f=async(p,o)=>({text:JSON.stringify(await call(p,o))});
+  f.json=call;
+  f.limits=async()=>({maxPromptBytes:400000,images:{maxCount:8,maxInputBytes:7000000,mediaTypes:["image/jpeg","image/png","image/webp","image/heic","image/heif"]}});
+  return f}
+S.sample=makeAI();$("#btnCsv").hidden=false;
 let unsubs=[],authMode="login";
 const aErr=(m,ok)=>{const e=$("#authErr");e.textContent=m||"";e.hidden=!m;e.className="notice "+(ok?"ok":"err")};
 function authView(mode,u){ // mode: login | signup | verify | hidden
@@ -213,7 +244,8 @@ extra='''"Seu nome":"Dein Name","E-mail":"E-Mail","Senha":"Passwort","Entrar":"A
 "E-mail inválido.":"Ungültige E-Mail.","Muitas tentativas. Aguarde alguns minutos e tente de novo.":"Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.","Sem conexão com a internet.":"Keine Internetverbindung.","Preencha e-mail e senha.":"Gib E-Mail und Passwort ein.",
 "Digite seu e-mail acima e toque de novo em “Esqueci a senha”.":"Gib oben deine E-Mail ein und tippe erneut auf „Passwort vergessen“.","Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha.":"Falls ein Konto mit dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen gesendet.",
 "O e-mail ainda não foi confirmado. Abra o link que enviamos e tente de novo.":"Die E-Mail wurde noch nicht bestätigt. Öffne den Link und versuche es erneut.",
-"Salvar nova senha":"Neues Passwort speichern","Entrar com Google":"Mit Google anmelden","Manter conectado":"Angemeldet bleiben","ou com e-mail":"oder mit E-Mail",
+"Salvar nova senha":"Neues Passwort speichern","Entre na sua conta para usar a leitura automática.":"Melde dich an, um das automatische Auslesen zu nutzen.","A IA recusou analisar este arquivo.":"Die KI hat die Analyse dieser Datei abgelehnt.","A leitura automática ainda não foi liberada pelo Google para este projeto (conta de cobrança). Por enquanto, use o lançamento manual.":"Das automatische Auslesen wurde von Google für dieses Projekt noch nicht freigeschaltet (Rechnungskonto). Nutze vorerst die manuelle Buchung.",
+"O PDF é lido no seu navegador e o texto vai para o Gemini (IA do Google, processada em Frankfurt), que identifica data, descrição, valor e categoria de cada transação. Para recibos, a foto é analisada da mesma forma. Nada é lançado sem você revisar; transações que já existem são marcadas como duplicadas.":"Das PDF wird in deinem Browser gelesen und der Text an Gemini (KI von Google, verarbeitet in Frankfurt) geschickt, das Datum, Beschreibung, Betrag und Kategorie jeder Buchung erkennt. Fotos von Belegen werden genauso ausgewertet. Nichts wird ohne deine Prüfung gebucht; bereits vorhandene Buchungen werden als Duplikat markiert.","Entrar com Google":"Mit Google anmelden","Manter conectado":"Angemeldet bleiben","ou com e-mail":"oder mit E-Mail",
 "Entre com sua conta Google ou com e-mail e senha.":"Melde dich mit deinem Google-Konto oder mit E-Mail und Passwort an.",
 "Crie sua conta com e-mail e senha (mínimo de 8 caracteres), ou use a sua conta Google.":"Erstelle dein Konto mit E-Mail und Passwort (mindestens 8 Zeichen) oder nutze dein Google-Konto.",
 "Este tipo de login não está ativado no Firebase.":"Diese Anmeldeart ist in Firebase nicht aktiviert.","Já existe uma conta com este e-mail. Entre com e-mail e senha.":"Mit dieser E-Mail gibt es bereits ein Konto. Melde dich mit E-Mail und Passwort an.",

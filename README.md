@@ -13,7 +13,7 @@ Controle financeiro da família: lançamentos do banco e em dinheiro, gráficos,
 | Login | Conta Google ou e-mail e senha (Firebase Authentication), "Manter conectado", confirmação de e-mail, recuperação de senha. Só e-mails liberados acessam os dados. |
 | Painel | Entradas, saídas, saldo e dinheiro vivo do mês; gastos por categoria; gasto acumulado × mês anterior; entradas × saídas dos últimos 6 meses. |
 | Lançamentos | Lista por dia, busca e filtros, edição, exclusão, lançamento manual, CSV do mês. |
-| Adicionar | Extratos PDF e fotos de recibos (a leitura por IA ainda será configurada, ver `docs/PENDENCIAS.md`), lançamento manual. |
+| Adicionar | Extratos PDF e fotos de recibos lidos pelo Gemini 3.5 Flash (Firebase AI Logic, processado em Frankfurt), revisão antes de lançar, lançamento manual. |
 | Orçamentos | Categorias editáveis (gastos/ganhos), limite mensal por categoria, backup JSON (exportar/importar). |
 | Ano | Totais do ano, por categoria e mês a mês; grupos da Steuererklärung (Werbungskosten etc.); CSV em formato alemão. |
 | Idiomas | Português e alemão (botão PT/DE). |

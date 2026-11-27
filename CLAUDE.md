@@ -24,6 +24,10 @@ Depois da publicação, atualize `docs/HISTORICO.md` e faça commit.
 - Login em sessão nova: `firebase login --no-localhost` e `gcloud auth login --no-launch-browser` (o usuário abre o link e devolve o código).
 - Não coloque o e-mail pessoal do usuário em commits; use o endereço noreply do GitHub.
 
+## Leitura por IA
+
+- Gemini `gemini-3.5-flash` em `europe-west3`, via Firebase AI Logic (função `makeAI` em `tools/build_firebase.py`). Detalhes em `docs/ARQUITETURA.md`.
+
 ## Dados e segurança
 
 - Firestore: `users/{uid}/data/cfg` e `users/{uid}/data/m{AAAA-MM}` (um documento por mês). Lista de acesso em `admin/members` (campo `emails`).

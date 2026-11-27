@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 27/11/2026 — leitura de PDF e foto com Gemini
+
+- Leitura automática de extratos PDF e fotos de recibos com **Gemini 3.5 Flash** (Firebase AI Logic, backend Vertex AI em Frankfurt), só para usuários logados.
+- O Gemini 2.5 Flash, escolhido inicialmente, não está disponível para projetos novos.
+- Teste com extrato fictício: todas as transações corretas, inclusive a fatura do cartão como "Transferências".
+- Pendente: o Google ainda recusa a maioria dos pedidos por causa da conta de cobrança (ver PENDENCIAS).
+
 ## 27/11/2026 — login com Google
 
 - Botão **Entrar com Google** e caixa **Manter conectado** na tela de login (PT e DE).

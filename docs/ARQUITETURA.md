@@ -8,6 +8,7 @@
 | Login | Firebase Authentication | Google (janela pop-up, com redirecionamento se o pop-up for bloqueado) e e-mail/senha; e-mail confirmado obrigatório; persistência LOCAL ("Manter conectado") ou SESSION. |
 | Banco | Cloud Firestore (modo nativo) | Região `europe-west3` (Frankfurt). Atualização em tempo real entre celular e notebook; cache offline no navegador. |
 | Backup | Backups agendados do Firestore | Diário, retenção de 7 dias. |
+| Leitura de PDF/foto | Firebase AI Logic → Vertex AI | Modelo `gemini-3.5-flash`, região `europe-west3` (Frankfurt), "raciocínio" desligado (`thinkingBudget: 0`), resposta em JSON. Só aceita pedidos de usuários logados (`trafficFilter.firebaseAuthRequired`). |
 | Bibliotecas (CDN) | gstatic / cdnjs | Firebase JS SDK 10.14.1 (compat), Chart.js 4.4.1, pdf.js 3.11.174. |
 
 ## Modelo de dados
@@ -41,6 +42,13 @@ Gravações usam `set(..., {merge: true})` no documento do mês; excluir um lan�
 - A categoria **Transferências** não conta como gasto nem como ganho. Exemplo: o pagamento da fatura do cartão de crédito no extrato da conta, para não contar duas vezes as compras do Mastercard.
 - Categorias fixas: **Outros** e **Transferências**.
 - Os nomes das categorias são guardados em português; a tradução para alemão é só na tela.
+
+## Leitura por IA (versão Firebase)
+
+- O PDF é lido no navegador (pdf.js); só o **texto** vai para a IA. PDFs escaneados (sem texto) e fotos de recibos vão como imagem (JPEG reduzido para no máximo 1800 px).
+- Pedido: `POST https://firebasevertexai.googleapis.com/v1beta/projects/financas-familia-martins/locations/europe-west3/publishers/google/models/gemini-3.5-flash:generateContent`, com os mesmos cabeçalhos do SDK oficial `firebase/ai` (`x-goog-api-key`, `X-Firebase-Appid`, `Authorization: Firebase <token de login>`). O app usa o SDK "compat", que não tem o módulo de IA, por isso a chamada é feita com `fetch` (função `makeAI` em `tools/build_firebase.py`).
+- Os modelos Gemini 2.5 não estão disponíveis para projetos novos; por isso o modelo é o 3.5 Flash. O Flash-Lite 3.5 não está disponível para o projeto.
+- Configuração do AI Logic (`projects/financas-familia-martins/locations/global/config`): `trafficFilter.firebaseAuthRequired = true`. APIs ativadas: `firebasevertexai.googleapis.com`, `aiplatform.googleapis.com` (e `generativelanguage.googleapis.com`, não usada: exige créditos pré-pagos no AI Studio).
 
 ## Duas versões do mesmo app
 
