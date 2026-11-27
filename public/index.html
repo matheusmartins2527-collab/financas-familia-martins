@@ -917,6 +917,11 @@ const DE={
 "E-mail inválido.":"Ungültige E-Mail.","Muitas tentativas. Aguarde alguns minutos e tente de novo.":"Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.","Sem conexão com a internet.":"Keine Internetverbindung.","Preencha e-mail e senha.":"Gib E-Mail und Passwort ein.",
 "Digite seu e-mail acima e toque de novo em “Esqueci a senha”.":"Gib oben deine E-Mail ein und tippe erneut auf „Passwort vergessen“.","Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha.":"Falls ein Konto mit dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen gesendet.",
 "O e-mail ainda não foi confirmado. Abra o link que enviamos e tente de novo.":"Die E-Mail wurde noch nicht bestätigt. Öffne den Link und versuche es erneut.",
+"Salvar nova senha":"Neues Passwort speichern","Senha alterada. Agora entre com a nova senha.":"Passwort geändert. Melde dich jetzt mit dem neuen Passwort an.",
+"Este link já foi usado ou expirou. Peça um novo em “Esqueci a senha”.":"Dieser Link wurde bereits verwendet oder ist abgelaufen. Fordere über „Passwort vergessen“ einen neuen an.",
+"E-mail confirmado! Agora é só entrar com seu e-mail e senha.":"E-Mail bestätigt! Melde dich jetzt mit E-Mail und Passwort an.","O e-mail da conta foi restaurado. Entre de novo.":"Die E-Mail des Kontos wurde wiederhergestellt. Melde dich erneut an.",
+"Este link já foi usado ou expirou. Entre com seu e-mail e senha; se o e-mail ainda não estiver confirmado, peça um novo link.":"Dieser Link wurde bereits verwendet oder ist abgelaufen. Melde dich an; falls die E-Mail noch nicht bestätigt ist, fordere einen neuen Link an.",
+"Este link não é válido. Peça um novo e-mail pelo app.":"Dieser Link ist ungültig. Fordere in der App eine neue E-Mail an.",
 "A leitura automática de PDF e fotos ainda não está configurada nesta versão. Por enquanto, use o lançamento manual.":"Das automatische Auslesen von PDFs und Fotos ist in dieser Version noch nicht eingerichtet. Nutze vorerst die manuelle Buchung.",
 /* categories */
 "Mercado":"Lebensmittel","Restaurantes":"Restaurants","Transporte":"Mobilität","Moradia":"Wohnen","Contas e serviços":"Verträge & Gebühren","Saúde":"Gesundheit","Lazer":"Freizeit","Compras":"Einkäufe","Educação":"Bildung","Assinaturas":"Abos","Outros":"Sonstiges","Salário e renda":"Gehalt & Einkommen","Reembolsos":"Erstattungen","Outras entradas":"Sonstige Einnahmen","Transferências":"Umbuchungen",
@@ -986,6 +991,7 @@ const DEP=[
 [/^Enviamos um link de confirmação para (.+)\. Abra o e-mail, confirme e depois toque em “Já confirmei”\.$/,"Wir haben einen Bestätigungslink an $1 gesendet. Öffne die E-Mail, bestätige und tippe dann auf „Ich habe bestätigt“."],
 [/^A conta (.+) ainda não tem acesso aos dados\. Peça ao administrador para liberar este e-mail\.$/,"Das Konto $1 hat noch keinen Zugriff. Bitte den Administrator, diese E-Mail freizuschalten."],
 [/^Não foi possível concluir \((.+)\)\.$/,"Vorgang nicht möglich ($1)."],
+[/^Crie uma nova senha para (.+)\.$/,"Lege ein neues Passwort für $1 fest."],
 
 [/^(\d+) lançamentos importados$/,"$1 Buchungen importiert"],[/^Importando… (\d+)\/(\d+)$/,"Importiere… $1/$2"],[/^Não foi possível importar: (.+)$/,"Import nicht möglich: $1"],
 [/^(\d+) lançamentos e as configurações \(categorias, orçamentos, grupos fiscais\) serão importados\. Nada será apagado\.$/,"$1 Buchungen und die Einstellungen (Kategorien, Budgets, Steuergruppen) werden importiert. Nichts wird gelöscht."],
@@ -1119,7 +1125,9 @@ function authView(mode,u){ // mode: login | signup | verify | hidden
   $("#authScreen").hidden=mode==="hidden";if(mode==="hidden")return;
   const v=mode==="verify";$("#authFields").hidden=v;$("#authGo").hidden=v;$("#authLinks").hidden=v;$("#verifyBox").hidden=!v;
   if(v){$("#authSub").textContent=`Enviamos um link de confirmação para ${u.email}. Abra o e-mail, confirme e depois toque em “Já confirmei”.`;return}
-  authMode=mode;const su=mode==="signup";$("#authNameRow").hidden=!su;
+  authMode=mode;const su=mode==="signup",rs=mode==="reset";$("#authNameRow").hidden=!su;
+  $("#authEmail").closest(".field").hidden=rs;$("#authLinks").hidden=rs;
+  if(rs){$("#authGo").textContent="Salvar nova senha";$("#authSub").textContent=`Crie uma nova senha para ${u}.`;$("#authPass").value="";$("#authPass").setAttribute("autocomplete","new-password");return}
   $("#authGo").textContent=su?"Criar conta":"Entrar";$("#authToggle").textContent=su?"Já tenho conta":"Criar conta";
   $("#authSub").textContent=su?"Crie sua conta com e-mail e senha (mínimo de 8 caracteres).":"Entre com seu e-mail e senha.";
   $("#authPass").setAttribute("autocomplete",su?"new-password":"current-password")}
@@ -1131,6 +1139,9 @@ $("#authToggle").onclick=()=>{aErr("");authView(authMode==="login"?"signup":"log
 $("#authForm").addEventListener("submit",async e=>{e.preventDefault();aErr("");
   const em=$("#authEmail").value.trim(),pw=$("#authPass").value,btn=$("#authGo");
   if(!em||!pw){aErr("Preencha e-mail e senha.");return}
+  if(authMode==="reset"){if(pw.length<8){aErr("A senha precisa ter pelo menos 8 caracteres.");return}
+    btn.disabled=true;try{await auth.confirmPasswordReset(S.resetCode,pw);S.resetCode=null;S.resetDone&&S.resetDone();aErr("Senha alterada. Agora entre com a nova senha.",true);authView("login")}
+    catch(x){aErr(/invalid-action-code|expired-action-code/.test(x.code||"")?"Este link já foi usado ou expirou. Peça um novo em “Esqueci a senha”.":authMsg(x));authView("login")}finally{btn.disabled=false}return}
   if(authMode==="signup"&&pw.length<8){aErr("A senha precisa ter pelo menos 8 caracteres.");return}
   btn.disabled=true;auth.languageCode=S.lang==="de"?"de":"pt";
   try{if(authMode==="login")await auth.signInWithEmailAndPassword(em,pw);
@@ -1164,10 +1175,30 @@ function startData(u){stopData();authView("hidden");
     render();
   },denied));
 }
-auth.onAuthStateChanged(u=>{
+/* links from the confirmation / password e-mails land here (?mode=...&oobCode=...); tolerant of links rewritten by mail programs */
+function actionParams(){const pick=str=>{const q=new URLSearchParams(str.replace(/^\?/,""));return{mode:q.get("mode"),code:q.get("oobCode"),lang:q.get("lang")}};
+  let r=pick(location.search||"");if(r.mode&&r.code)return r;
+  let raw=(location.search||"")+"&"+(location.hash||"").slice(1);try{raw=decodeURIComponent(raw)}catch{}
+  return pick(raw.replace(/&amp;/g,"&").replace(/amp;/g,""))}
+async function handleAction(){const {mode,code,lang}=actionParams();if(!mode||!code)return;
+  try{history.replaceState(null,"",location.pathname)}catch{}
+  if(lang&&/^de/.test(lang)&&S.lang!=="de")setLang("de",false);
+  $("#authScreen").hidden=false;
+  if(mode==="verifyEmail"||mode==="recoverEmail"){
+    try{await auth.applyActionCode(code);
+      if(auth.currentUser){await auth.currentUser.reload();await auth.currentUser.getIdToken(true)}
+      aErr(mode==="verifyEmail"?"E-mail confirmado! Agora é só entrar com seu e-mail e senha.":"O e-mail da conta foi restaurado. Entre de novo.",true)}
+    catch(x){aErr(/invalid-action-code|expired-action-code/.test(x.code||"")?"Este link já foi usado ou expirou. Entre com seu e-mail e senha; se o e-mail ainda não estiver confirmado, peça um novo link.":authMsg(x))}
+    return}
+  if(mode==="resetPassword"){
+    try{const email=await auth.verifyPasswordResetCode(code);S.resetCode=code;authView("reset",email);await new Promise(r=>S.resetDone=r)}
+    catch(x){aErr("Este link já foi usado ou expirou. Peça um novo em “Esqueci a senha”.")}
+    return}
+  aErr("Este link não é válido. Peça um novo e-mail pelo app.")}
+handleAction().catch(()=>{}).finally(()=>auth.onAuthStateChanged(u=>{
   if(!u){stopData();S.cfg={budgets:{},currency:"EUR"};$("#who").textContent="";authView("login");return}
   if(!u.emailVerified){stopData();authView("verify",u);return}
-  startData(u)});
+  startData(u)}));
 const h0=(location.hash||"").slice(1);if(["lancamentos","importar","orcamentos","ano"].includes(h0))setView(h0);
 </script>
 
