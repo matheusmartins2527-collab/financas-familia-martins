@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 27/11/2026 — atualização automática do atalho do celular
+
+- Corrigido: o endereço principal (`/`) era entregue com `cache-control: max-age=3600` (o celular guardava a página por até 1 hora). Agora `/`, `*.html` e o manifesto usam `no-cache`, e `version.json` usa `no-store`.
+- Cada publicação gera um número de versão (`public/version.json`). O app confere a versão ao voltar para a tela (atalho que estava em segundo plano) e a cada 10 minutos; se houver versão nova, recarrega sozinho — ou mostra um aviso se houver formulário aberto.
+
 ## 27/11/2026 — botão Atualizar
 
 - Ícone discreto de **Atualizar** (setas circulares) no topo, no PC e no celular: recarrega o app com os dados e a versão mais recentes, mantendo a seção e o mês abertos.

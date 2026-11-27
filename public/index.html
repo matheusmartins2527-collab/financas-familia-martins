@@ -1101,7 +1101,7 @@ const DE={
 "Por categoria":"Nach Kategorie","Gastos em dinheiro vivo":"Barausgaben","Por data":"Nach Datum","Por valor":"Nach Betrag","Ordenar":"Sortieren",
 "Toque numa categoria para filtrar":"Tippe auf eine Kategorie zum Filtern","Nenhuma entrada neste mês":"Keine Einnahmen in diesem Monat","Nenhuma saída neste mês":"Keine Ausgaben in diesem Monat",
 "Nenhum gasto em dinheiro neste mês":"Keine Barausgaben in diesem Monat","Os lançamentos aparecem aqui assim que forem adicionados.":"Die Buchungen erscheinen hier, sobald sie hinzugefügt werden.",
-"Ver todas as entradas do mês":"Alle Einnahmen des Monats anzeigen","Ver todas as saídas do mês":"Alle Ausgaben des Monats anzeigen","Ver os gastos em dinheiro vivo do mês":"Barausgaben des Monats anzeigen","Mais opções":"Weitere Optionen","Atualizar":"Aktualisieren","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
+"Ver todas as entradas do mês":"Alle Einnahmen des Monats anzeigen","Ver todas as saídas do mês":"Alle Ausgaben des Monats anzeigen","Ver os gastos em dinheiro vivo do mês":"Barausgaben des Monats anzeigen","Mais opções":"Weitere Optionen","Atualizar":"Aktualisieren","Nova versão do app disponível. Toque em Atualizar (↻) quando terminar.":"Neue App-Version verfügbar. Tippe auf Aktualisieren (↻), wenn du fertig bist.","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
 "Este arquivo não é um backup válido.":"Diese Datei ist keine gültige Sicherung.","Entre na sua conta para exportar.":"Melde dich an, um zu exportieren.","Entre na sua conta para importar.":"Melde dich an, um zu importieren.",
 "Exporte todos os seus lançamentos, categorias, orçamentos e grupos fiscais num único arquivo. Use para guardar uma cópia de segurança ou para levar os dados para outra versão do app. Importar não apaga nada: lançamentos com o mesmo código são atualizados e os novos são acrescentados.":"Exportiere alle Buchungen, Kategorien, Budgets und Steuergruppen in eine einzige Datei. Nutze sie als Sicherung oder um die Daten in eine andere Version der App zu übertragen. Beim Import wird nichts gelöscht: Buchungen mit demselben Code werden aktualisiert, neue werden ergänzt.","ano inteiro":"ganzes Jahr","Mês a mês":"Monat für Monat","Exportar o ano":"Jahr exportieren","Lançamentos (CSV)":"Buchungen (CSV)","Resumo por categoria (CSV)":"Summen nach Kategorie (CSV)",
 "Com o site em alemão, o CSV sai com cabeçalhos e categorias em alemão, datas no formato TT.MM.JJJJ e vírgula decimal, pronto para abrir no Excel ou entregar ao Steuerberater.":"Die CSV-Datei hat deutsche Spaltennamen und Kategorien, Datumsangaben im Format TT.MM.JJJJ und Dezimalkomma, bereit für Excel oder den Steuerberater.",
@@ -1387,6 +1387,22 @@ handleAction().catch(()=>{}).finally(()=>auth.onAuthStateChanged(u=>{
   if(!u){stopData();S.cfg={budgets:{},currency:"EUR"};$("#who").textContent="";authView("login");return}
   if(!u.emailVerified){stopData();authView("verify",u);return}
   startData(u)}));
+
+/* Atualização automática: compara a versão carregada com public/version.json (sem cache)
+   ao voltar para o app e a cada 10 minutos; recarrega sozinho se não houver formulário aberto. */
+const APP_VERSION="70061f44c036";
+let updPending=false;
+async function checkUpdate(){
+  try{const r=await fetch("/version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const {version}=await r.json();
+    if(!version||version===APP_VERSION)return;
+    const busy=document.querySelector("#modalRoot .scrim")||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
+    if(busy){if(!updPending){updPending=true;toast("Nova versão do app disponível. Toque em Atualizar (↻) quando terminar.")}return}
+    try{sessionStorage.setItem("fm_month",ym(S.month))}catch{}
+    try{history.replaceState(null,"",S.view==="painel"?location.pathname:"#"+S.view)}catch{}
+    location.reload()}catch{}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
+window.addEventListener("pageshow",e=>{if(e.persisted)checkUpdate()});
+setInterval(()=>{if(document.visibilityState==="visible")checkUpdate()},10*60*1000);
 const h0=(location.hash||"").slice(1);if(["lancamentos","importar","orcamentos","ano"].includes(h0))setView(h0);else updateChrome(S.view);
 </script>
 

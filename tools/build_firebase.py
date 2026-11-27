@@ -1,4 +1,4 @@
-import sys
+import sys, json
 src,dst=sys.argv[1],sys.argv[2]
 s=open(src).read()
 def rep(old,new,cnt=1):
@@ -264,5 +264,30 @@ extrap='''[/^Enviamos um link de confirmação para (.+)\\. Abra o e-mail, confi
 '''
 assert s.count('/* categories */')==1 and s.count(patt)==1
 s=s.replace('/* categories */',extra+'/* categories */').replace(patt,patt+'\n'+extrap)
+# ---- app version + automatic update for the home-screen shortcut ----
+upd=r'''
+/* Atualização automática: compara a versão carregada com public/version.json (sem cache)
+   ao voltar para o app e a cada 10 minutos; recarrega sozinho se não houver formulário aberto. */
+const APP_VERSION="__APP_VERSION__";
+let updPending=false;
+async function checkUpdate(){
+  try{const r=await fetch("/version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const {version}=await r.json();
+    if(!version||version===APP_VERSION)return;
+    const busy=document.querySelector("#modalRoot .scrim")||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
+    if(busy){if(!updPending){updPending=true;toast("Nova versão do app disponível. Toque em Atualizar (↻) quando terminar.")}return}
+    try{sessionStorage.setItem("fm_month",ym(S.month))}catch{}
+    try{history.replaceState(null,"",S.view==="painel"?location.pathname:"#"+S.view)}catch{}
+    location.reload()}catch{}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
+window.addEventListener("pageshow",e=>{if(e.persisted)checkUpdate()});
+setInterval(()=>{if(document.visibilityState==="visible")checkUpdate()},10*60*1000);
+'''
+assert s.count('const h0=(location.hash')==1
+s=s.replace('const h0=(location.hash',upd+'const h0=(location.hash',1)
+s=s.replace('"Atualizar":"Aktualisieren",','"Atualizar":"Aktualisieren","Nova versão do app disponível. Toque em Atualizar (↻) quando terminar.":"Neue App-Version verfügbar. Tippe auf Aktualisieren (↻), wenn du fertig bist.",',1)
+import hashlib,os
+ver=hashlib.sha256(s.encode()).hexdigest()[:12]
+s=s.replace("__APP_VERSION__",ver)
 open(dst,'w').write(s)
-print("i18n ok")
+json.dump({"version":ver},open(os.path.join(os.path.dirname(dst),'version.json'),'w'))
+print("i18n ok · versão",ver)

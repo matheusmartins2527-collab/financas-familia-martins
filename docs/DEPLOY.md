@@ -21,4 +21,6 @@ firebase deploy --only hosting,firestore:rules
 
 4. Faça commit e push no GitHub.
 
+O build grava a versão em `public/version.json`. Celulares e PCs com o app aberto (inclusive o atalho da tela inicial) recarregam sozinhos na próxima vez que o app voltar para a tela, ou em até 10 minutos.
+
 Voltar para a versão anterior do site: console do Firebase → Hosting → histórico de versões → **Reverter**.
