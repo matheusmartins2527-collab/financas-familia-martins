@@ -45,4 +45,6 @@ No app: **Orçamentos → Backup dos dados → Exportar backup**. Gera `backup-f
 
 **Importar backup** acrescenta e atualiza, nunca apaga.
 
+Se um dia a leitura automática mostrar "ainda não foi liberada pelo Google (conta de cobrança)", confira em https://console.cloud.google.com/billing se a conta de faturamento está ativa e sem pendências.
+
 Recomendação: exportar um JSON por mês e guardar no computador ou na nuvem pessoal.

@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 27/11/2026 — leitura automática liberada
+
+- Causa do bloqueio do Gemini: conta de faturamento em **período de teste gratuito**. Feito o upgrade para conta completa (créditos de teste mantidos).
+- Teste completo pelo mesmo caminho do app: extrato PDF fictício com 6 transações, todas corretas (fatura do cartão como Transferências), em 2,4 s; foto de recibo fictícia (REWE, 12,46 €, 4 itens) em 2,0 s.
+
 ## 27/11/2026 — atualização automática do atalho do celular
 
 - Corrigido: o endereço principal (`/`) era entregue com `cache-control: max-age=3600` (o celular guardava a página por até 1 hora). Agora `/`, `*.html` e o manifesto usam `no-cache`, e `version.json` usa `no-store`.
