@@ -1,6 +1,6 @@
 # Pendências e próximos passos
 
-- [ ] **GitHub:** criar o repositório privado `financas-familia-martins`, dar acesso ao Claude e enviar este código.
+- [x] **GitHub:** repositório privado `matheusmartins2527-collab/financas-familia-martins` criado e código enviado (27/11/2026).
 - [ ] **IA para ler PDFs e fotos:** escolher entre Gemini (Firebase AI Logic, sem chave separada) e Claude (API da Anthropic via Cloud Function, chave paga por uso). Até lá, só lançamento manual e importação JSON na versão Firebase.
 - [ ] **Migrar os dados** da versão claude.ai (ver `MIGRACAO.md`).
 - [ ] Testar a primeira criação de conta, a confirmação de e-mail e a gravação de dados com a conta real.
