@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 27/11/2026 — nome do app no topo do celular
+
+- No celular, o topo mostra **Finanças Família Martins** (antes "Painel de Matheus"); a seção aberta fica indicada pela aba acesa embaixo.
+
 ## 27/11/2026 — leitura automática liberada
 
 - Causa do bloqueio do Gemini: conta de faturamento em **período de teste gratuito**. Feito o upgrade para conta completa (créditos de teste mantidos).
