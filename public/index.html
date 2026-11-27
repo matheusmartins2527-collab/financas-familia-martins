@@ -111,9 +111,17 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rail button:active{transform:scale(.94)}
 .rail button[aria-selected="true"]{color:var(--accent);background:var(--glass-hi);box-shadow:0 2px 10px rgba(0,0,0,.08),inset 0 0 0 1px var(--glass-edge)}
 .rail .sep{height:1px;background:var(--line);margin:2px 8px}
+.rail .l,.sidebrand{display:none}
+.brand{display:flex;flex-direction:column;gap:1px}
+.brand .eyebrow{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.02em}
+.titlerow{display:flex;align-items:baseline;gap:10px;min-width:0}
+.hactions{display:none;gap:8px;flex-wrap:wrap}
+.hmenu{display:flex;align-items:center;gap:8px}
+.menubtn{display:none;border:1px solid var(--glass-edge);background:var(--glass-2);border-radius:50%;width:40px;height:40px;place-items:center;color:var(--ink-2)}
+.menubtn:hover{background:var(--glass-hi)}
 
 /* top bar */
-.top{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;margin-top:12px;border-radius:var(--r);padding:12px 14px 12px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.top{position:sticky;isolation:isolate;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;margin-top:12px;border-radius:var(--r);padding:12px 14px 12px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
 .brand h1{font-size:24px;font-weight:700}
 .brand .who{color:var(--ink-3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -122,17 +130,48 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .month button:hover{background:var(--surface-2)}
 .month span{min-width:132px;text-align:center;font-weight:600}
 
-@media (max-width:760px){
-  :root{--rail:56px}
-  .wrap{padding-left:calc(var(--rail) + 10px)}
-  body{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
-  .rail{left:max(8px,env(safe-area-inset-left,0px));padding:6px;border-radius:24px}
-  .rail button{padding:9px 0 6px;border-radius:17px}
+/* ===== PC (>=1100px): barra lateral larga, ferramentas da seção no topo ===== */
+@media (min-width:1100px){
+  :root{--side:236px}
+  .wrap{max-width:1260px;padding-left:calc(var(--side) + 30px)}
+  .rail{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:none;width:var(--side);padding:18px 12px;gap:4px;border-radius:26px}
+  .sidebrand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .sidebrand b{display:block;font-size:16px;letter-spacing:-.01em}
+  .sidebrand small{display:block;font-size:12px;color:var(--ink-3)}
+  .rail button{flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 14px;border-radius:14px}
   .rail button svg{width:22px;height:22px}
-  .rail button span{font-size:8.5px}
-  .brand h1{font-size:20px}
-  .top{padding:10px 10px 10px 14px}
-  .month span{min-width:100px;font-size:13px}
+  .rail button span{font-size:14px;font-weight:600;letter-spacing:0}
+  .rail .s{display:none}.rail .l{display:inline}
+  .brand .eyebrow{display:none}
+  .brand h1{font-size:26px}
+  .top{padding:14px 16px 14px 22px}
+  .hactions{display:flex}
+  .dt-hide{display:none!important}
+}
+/* ===== Celular (<=760px): abas embaixo com o + no centro, topo compacto, idioma/Sair no menu ⋯ ===== */
+@media (max-width:760px){
+  .wrap{padding-left:0;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  body{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .rail{top:auto;transform:none;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);
+    width:auto;flex-direction:row;align-items:center;justify-content:space-around;padding:6px 8px;border-radius:28px;gap:2px}
+  .rail button{flex:1;padding:8px 0 6px;border-radius:18px}
+  .rail button svg{width:23px;height:23px}
+  .rail button span{font-size:10px}
+  .rail button[data-view="importar"]{flex:0 0 58px;height:58px;margin-top:-26px;border-radius:50%;justify-content:center;padding:0;color:#fff;
+    background:linear-gradient(160deg,#3d9bff,#0060df);box-shadow:0 8px 20px rgba(0,96,223,.38),0 0 0 4px var(--bg)}
+  .rail button[data-view="importar"] span{display:none}
+  .rail button[data-view="importar"] svg{width:30px;height:30px}
+  .rail button[data-view="importar"][aria-selected="true"],.rail button[data-view="importar"]:hover{color:#fff;background:linear-gradient(160deg,#5aaaff,#0a6ff0)}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 10px 12px 16px}
+  .brand h1{font-size:22px}
+  .top>.month#monthStep{grid-column:1/-1;justify-self:stretch;justify-content:space-between}
+  .month span{min-width:100px;font-size:14px}
+  .menubtn{display:grid;grid-column:2;grid-row:1}
+  .hmenu{display:none;position:absolute;right:10px;top:calc(100% + 8px);z-index:12;flex-direction:column;align-items:stretch;gap:10px;padding:12px;border-radius:20px;min-width:180px;
+    background:var(--surface-solid);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
+  .top.menu-open .hmenu{display:flex}
+  .hmenu .lang{justify-content:center}
+  .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 }
 
 /* panels */
@@ -304,22 +343,27 @@ main{display:grid;gap:14px;padding-top:14px}
   </form>
 </div>
 <nav class="tabs rail" role="tablist" aria-label="Seções">
-  <button role="tab" data-view="painel" aria-selected="true" title="Painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></svg><span>Painel</span></button>
-  <button role="tab" data-view="lancamentos" aria-selected="false" title="Lançamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span>Lançam.</span></button>
-  <button role="tab" data-view="importar" aria-selected="false" title="Adicionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span>Adicionar</span></button>
-  <button role="tab" data-view="orcamentos" aria-selected="false" title="Orçamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg><span>Orçam.</span></button>
-  <button role="tab" data-view="ano" aria-selected="false" title="Resumo anual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Ano</span></button>
+  <div class="sidebrand" aria-hidden="true"><svg viewBox="0 0 64 64" width="34" height="34"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset="1" stop-color="#0060df"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#sbg)"/><path d="M16 44V30M26 44V22M36 44V34M46 44V18" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><div><b>Finanças</b><small>Família Martins</small></div></div>
+  <button role="tab" data-view="painel" aria-selected="true" title="Painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></svg><span class="s">Painel</span><span class="l">Painel</span></button>
+  <button role="tab" data-view="lancamentos" aria-selected="false" title="Lançamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span class="s">Lançam.</span><span class="l">Lançamentos</span></button>
+  <button role="tab" data-view="importar" aria-selected="false" title="Adicionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="s">Adicionar</span><span class="l">Adicionar</span></button>
+  <button role="tab" data-view="orcamentos" aria-selected="false" title="Orçamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg><span class="s">Orçam.</span><span class="l">Orçamentos</span></button>
+  <button role="tab" data-view="ano" aria-selected="false" title="Resumo anual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span class="s">Ano</span><span class="l">Resumo anual</span></button>
 </nav>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><h1>Finanças Família Martins</h1><span class="who" id="who"></span></div>
-    <div class="month" role="group" aria-label="Mês">
+    <div class="brand"><span class="eyebrow">Finanças Família Martins</span><div class="titlerow"><h1 id="viewTitle">Painel</h1><span class="who" id="who"></span></div></div>
+    <div class="month" id="monthStep" role="group" aria-label="Mês">
       <button id="prevM" aria-label="Mês anterior">‹</button>
       <span id="monthLbl" class="num"></span>
       <button id="nextM" aria-label="Próximo mês">›</button>
     </div>
-    <div class="lang month" role="group" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="de" aria-pressed="false">DE</button></div>
+    <div class="hactions" id="hActions"></div>
+    <div class="hmenu" id="hMenu">
+      <div class="lang month" role="group" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="de" aria-pressed="false">DE</button></div>
     <button class="logout" id="btnLogout" title="Sair da conta">Sair</button>
+    </div>
+    <button class="menubtn" id="btnMenu" type="button" aria-label="Mais opções" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   </header>
 
   <div id="status" class="notice" style="margin-top:16px" hidden></div>
@@ -351,7 +395,7 @@ main{display:grid;gap:14px;padding-top:14px}
   <main id="v-lancamentos" hidden>
     <section class="panel">
       <div class="rowflex" style="margin-bottom:12px"><h2 style="margin:0">Lançamentos do mês</h2>
-        <div style="display:flex;gap:8px"><button class="btn" id="btnCsv" hidden>Exportar CSV</button><button class="btn primary" id="btnNew">+ Novo</button></div></div>
+        <div class="dt-hide" style="display:flex;gap:8px"><button class="btn" id="btnCsv" hidden>Exportar CSV</button><button class="btn primary" id="btnNew">+ Novo</button></div></div>
       <div class="filters">
         <input id="fQ" type="search" placeholder="Buscar descrição…" aria-label="Buscar">
         <select id="fCat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
@@ -479,7 +523,20 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTi
 function status(msg,err){const s=$("#status");if(!msg){s.hidden=true;return}s.textContent=msg;s.className="notice"+(err?" err":"");s.hidden=false}
 
 /* ---------- views ---------- */
-function setView(v){S.view=v;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.view===v);
+const VIEW_TITLE={painel:"Painel",lancamentos:"Lançamentos",importar:"Adicionar",orcamentos:"Orçamentos",ano:"Resumo anual"};
+function updateChrome(v){
+  $("#viewTitle").textContent=VIEW_TITLE[v]||"";
+  $("#monthStep").hidden=!["painel","lancamentos","orcamentos"].includes(v);
+  const box=$("#hActions");box.replaceChildren();
+  const add=(t,fn,primary)=>box.append(el("button",{class:"btn"+(primary?" primary":""),type:"button",onclick:fn,text:t}));
+  if(v==="painel"||v==="lancamentos"){add("+ Novo lançamento",()=>openTxForm(null),true);add("Foto de recibo",()=>$("#actPhoto").click());add("Extrato PDF",()=>$("#actPdf").click())}
+  if(v==="lancamentos"&&!$("#btnCsv").hidden)add("Exportar CSV",()=>$("#btnCsv").click());
+  if(v==="orcamentos")add("Salvar orçamentos",()=>$("#btnSaveBud").click(),true);
+  if(v==="ano"){add("Lançamentos (CSV)",()=>$("#btnYearCsv").click());add("Resumo por categoria (CSV)",()=>$("#btnYearSum").click())}
+  $(".top").classList.remove("menu-open");$("#btnMenu").setAttribute("aria-expanded","false")}
+$("#btnMenu").onclick=e=>{e.stopPropagation();const o=$(".top").classList.toggle("menu-open");$("#btnMenu").setAttribute("aria-expanded",String(o))};
+document.addEventListener("click",e=>{if(!e.target.closest(".hmenu")&&!e.target.closest("#btnMenu")){$(".top").classList.remove("menu-open");$("#btnMenu").setAttribute("aria-expanded","false")}});
+function setView(v){S.view=v;updateChrome(v);for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.view===v);
   for(const id of["painel","lancamentos","importar","orcamentos","ano"])$("#v-"+id).hidden=id!==v;
   try{history.replaceState(null,"",v==="painel"?location.pathname+location.search:"#"+v)}catch{}
   render()}
@@ -970,7 +1027,7 @@ const DE={
 "Associe cada categoria a um grupo da declaração alemã. O total de cada grupo no ano aparece abaixo, pronto para conferir ao preencher no ELSTER. Dica: crie categorias próprias como “Material de trabalho” ou “Doações” para separar o que é dedutível.":"Ordne jede Kategorie einer Gruppe der Steuererklärung zu. Die Jahressumme jeder Gruppe steht unten, zum Abgleich beim Ausfüllen in ELSTER. Tipp: Lege eigene Kategorien wie „Arbeitsmittel“ oder „Spenden“ an, um Absetzbares zu trennen.",
 "Associar categorias aos grupos":"Kategorien den Gruppen zuordnen","Só gastos entram nos grupos.":"Nur Ausgaben fließen in die Gruppen ein.","Salvar grupos":"Gruppen speichern","Grupos salvos":"Gruppen gespeichert",
 "Isto organiza os seus lançamentos e não substitui consultoria fiscal. Guarde os comprovantes (Belege) e, em caso de dúvida, confira com um Steuerberater ou um Lohnsteuerhilfeverein.":"Dies ordnet deine Buchungen und ersetzt keine Steuerberatung. Bewahre die Belege auf und frage im Zweifel einen Steuerberater oder Lohnsteuerhilfeverein.",
-"Por categoria":"Nach Kategorie","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
+"Por categoria":"Nach Kategorie","Mais opções":"Weitere Optionen","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
 "Este arquivo não é um backup válido.":"Diese Datei ist keine gültige Sicherung.","Entre na sua conta para exportar.":"Melde dich an, um zu exportieren.","Entre na sua conta para importar.":"Melde dich an, um zu importieren.",
 "Exporte todos os seus lançamentos, categorias, orçamentos e grupos fiscais num único arquivo. Use para guardar uma cópia de segurança ou para levar os dados para outra versão do app. Importar não apaga nada: lançamentos com o mesmo código são atualizados e os novos são acrescentados.":"Exportiere alle Buchungen, Kategorien, Budgets und Steuergruppen in eine einzige Datei. Nutze sie als Sicherung oder um die Daten in eine andere Version der App zu übertragen. Beim Import wird nichts gelöscht: Buchungen mit demselben Code werden aktualisiert, neue werden ergänzt.","ano inteiro":"ganzes Jahr","Mês a mês":"Monat für Monat","Exportar o ano":"Jahr exportieren","Lançamentos (CSV)":"Buchungen (CSV)","Resumo por categoria (CSV)":"Summen nach Kategorie (CSV)",
 "Com o site em alemão, o CSV sai com cabeçalhos e categorias em alemão, datas no formato TT.MM.JJJJ e vírgula decimal, pronto para abrir no Excel ou entregar ao Steuerberater.":"Die CSV-Datei hat deutsche Spaltennamen und Kategorien, Datumsangaben im Format TT.MM.JJJJ und Dezimalkomma, bereit für Excel oder den Steuerberater.",
@@ -1253,7 +1310,7 @@ handleAction().catch(()=>{}).finally(()=>auth.onAuthStateChanged(u=>{
   if(!u){stopData();S.cfg={budgets:{},currency:"EUR"};$("#who").textContent="";authView("login");return}
   if(!u.emailVerified){stopData();authView("verify",u);return}
   startData(u)}));
-const h0=(location.hash||"").slice(1);if(["lancamentos","importar","orcamentos","ano"].includes(h0))setView(h0);
+const h0=(location.hash||"").slice(1);if(["lancamentos","importar","orcamentos","ano"].includes(h0))setView(h0);else updateChrome(S.view);
 </script>
 
 </body>

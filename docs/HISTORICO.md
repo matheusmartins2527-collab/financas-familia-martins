@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## 27/11/2026 — layouts para PC e celular
+
+- **PC (a partir de 1100 px):** barra lateral larga com nomes completos; no topo, título da seção, mês e as ferramentas da seção (novo lançamento, foto de recibo, extrato PDF, exportar CSV, salvar orçamentos).
+- **Tablet (761–1099 px):** barra de ícones à esquerda.
+- **Celular (até 760 px):** abas embaixo no estilo iPhone com o botão **+** central para adicionar; topo compacto; idioma e "Sair" no menu **⋯**.
+- O seletor de mês só aparece nas seções que usam mês (Painel, Lançamentos, Orçamentos).
+- Publicado no Firebase e na versão claude.ai.
+
 ## 27/11/2026 — leitura de PDF e foto com Gemini
 
 - Leitura automática de extratos PDF e fotos de recibos com **Gemini 3.5 Flash** (Firebase AI Logic, backend Vertex AI em Frankfurt), só para usuários logados.
