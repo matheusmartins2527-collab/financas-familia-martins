@@ -10,7 +10,7 @@ Controle financeiro da família: lançamentos do banco e em dinheiro, gráficos,
 
 | Área | Funções |
 |---|---|
-| Login | E-mail e senha (Firebase Authentication), confirmação de e-mail, recuperação de senha. Só e-mails liberados acessam os dados. |
+| Login | Conta Google ou e-mail e senha (Firebase Authentication), "Manter conectado", confirmação de e-mail, recuperação de senha. Só e-mails liberados acessam os dados. |
 | Painel | Entradas, saídas, saldo e dinheiro vivo do mês; gastos por categoria; gasto acumulado × mês anterior; entradas × saídas dos últimos 6 meses. |
 | Lançamentos | Lista por dia, busca e filtros, edição, exclusão, lançamento manual, CSV do mês. |
 | Adicionar | Extratos PDF e fotos de recibos (a leitura por IA ainda será configurada, ver `docs/PENDENCIAS.md`), lançamento manual. |

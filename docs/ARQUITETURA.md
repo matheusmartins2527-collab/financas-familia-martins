@@ -5,7 +5,7 @@
 | Peça | Serviço | Detalhe |
 |---|---|---|
 | Site | Firebase Hosting | Um único `public/index.html` (HTML, CSS e JS, sem etapa de build de JavaScript). |
-| Login | Firebase Authentication | E-mail e senha; e-mail confirmado obrigatório. |
+| Login | Firebase Authentication | Google (janela pop-up, com redirecionamento se o pop-up for bloqueado) e e-mail/senha; e-mail confirmado obrigatório; persistência LOCAL ("Manter conectado") ou SESSION. |
 | Banco | Cloud Firestore (modo nativo) | Região `europe-west3` (Frankfurt). Atualização em tempo real entre celular e notebook; cache offline no navegador. |
 | Backup | Backups agendados do Firestore | Diário, retenção de 7 dias. |
 | Bibliotecas (CDN) | gstatic / cdnjs | Firebase JS SDK 10.14.1 (compat), Chart.js 4.4.1, pdf.js 3.11.174. |

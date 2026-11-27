@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 27/11/2026 — login com Google
+
+- Botão **Entrar com Google** e caixa **Manter conectado** na tela de login (PT e DE).
+- Links de confirmação de e-mail e de nova senha tratados também dentro do app (aceita links alterados por programas de e-mail).
+- Testado no site publicado: a janela de login do Google abre sem erro de configuração.
+
 ## 27/11/2026 — versão Firebase
 
 - Projeto Firebase/Google Cloud `financas-familia-martins` criado; plano Blaze; alerta de orçamento de 5 €/mês.

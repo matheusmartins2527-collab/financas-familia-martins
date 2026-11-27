@@ -2,8 +2,8 @@
 
 ## Como o acesso funciona
 
-1. A pessoa cria conta no site com e-mail e senha (mínimo de 8 caracteres).
-2. Precisa **confirmar o e-mail** pelo link enviado.
+1. A pessoa entra com a **conta Google** (recomendado) ou cria conta com e-mail e senha (mínimo de 8 caracteres).
+2. Com e-mail e senha, precisa **confirmar o e-mail** pelo link enviado. Contas Google já vêm confirmadas.
 3. O e-mail precisa estar na lista **`admin/members`**. Sem isso, o app mostra "ainda não tem acesso".
 4. Cada pessoa só lê e grava os próprios dados (`users/{seu uid}/...`).
 
@@ -23,6 +23,11 @@ curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/js
   "https://firestore.googleapis.com/v1/projects/financas-familia-martins/databases/(default)/documents/admin/members?updateMask.fieldPaths=emails" \
   -d '{"fields":{"emails":{"arrayValue":{"values":[{"stringValue":"pessoa1@exemplo.com"},{"stringValue":"pessoa2@exemplo.com"}]}}}}'
 ```
+
+## "Manter conectado"
+
+- **Marcado** (padrão): a sessão fica salva no navegador e o app abre já logado, até tocar em **Sair**.
+- **Desmarcado**: a sessão dura só enquanto a aba/janela estiver aberta. Use em computadores de outras pessoas.
 
 ## Outros cuidados
 

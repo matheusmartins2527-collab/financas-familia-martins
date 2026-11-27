@@ -21,6 +21,13 @@ img{max-width:100%}
 .authcard .field input{background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:11px 12px;font-size:16px}
 .authcard .btn.primary{padding:12px 16px;font-size:15px}
 .authcard .notice.ok{color:var(--pos)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface-solid);color:var(--ink);font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.gbtn:hover{filter:brightness(.97)}
+.gbtn:disabled{opacity:.6}
+.keep{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer;user-select:none}
+.keep input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.or{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .linkbtn{border:0;background:none;color:var(--accent);font-weight:600;padding:4px 0;font-size:13px}
 .logout{border:1px solid var(--glass-edge);background:var(--glass-2);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--ink-2)}''',1)
 shell_head='''<!doctype html>
@@ -43,7 +50,12 @@ s=shell_head+head+'\n</head>\n<body>\n'+body+'\n</body>\n</html>\n'
 rep('<nav class="tabs rail"','''<div id="authScreen" class="authwrap" hidden>
   <form class="authcard glass" id="authForm" novalidate>
     <h1>Finanças Família Martins</h1>
-    <p class="muted" id="authSub" style="font-size:13px;margin:0">Entre com seu e-mail e senha.</p>
+    <p class="muted" id="authSub" style="font-size:13px;margin:0">Entre com sua conta Google ou com e-mail e senha.</p>
+    <div id="authGoogleWrap" style="display:flex;flex-direction:column;gap:12px">
+      <button type="button" class="gbtn" id="authGoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Entrar com Google</span></button>
+      <label class="keep" for="authKeep"><input type="checkbox" id="authKeep" checked><span>Manter conectado</span></label>
+      <div class="or"><span>ou com e-mail</span></div>
+    </div>
     <div id="authFields" style="display:flex;flex-direction:column;gap:12px">
       <div class="field" id="authNameRow" hidden><label for="authName">Seu nome</label><input id="authName" type="text" autocomplete="given-name"></div>
       <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" required></div>
@@ -100,18 +112,30 @@ let unsubs=[],authMode="login";
 const aErr=(m,ok)=>{const e=$("#authErr");e.textContent=m||"";e.hidden=!m;e.className="notice "+(ok?"ok":"err")};
 function authView(mode,u){ // mode: login | signup | verify | hidden
   $("#authScreen").hidden=mode==="hidden";if(mode==="hidden")return;
-  const v=mode==="verify";$("#authFields").hidden=v;$("#authGo").hidden=v;$("#authLinks").hidden=v;$("#verifyBox").hidden=!v;
+  const v=mode==="verify";$("#authGoogleWrap").hidden=v||mode==="reset";$("#authFields").hidden=v;$("#authGo").hidden=v;$("#authLinks").hidden=v;$("#verifyBox").hidden=!v;
   if(v){$("#authSub").textContent=`Enviamos um link de confirmação para ${u.email}. Abra o e-mail, confirme e depois toque em “Já confirmei”.`;return}
   authMode=mode;const su=mode==="signup",rs=mode==="reset";$("#authNameRow").hidden=!su;
   $("#authEmail").closest(".field").hidden=rs;$("#authLinks").hidden=rs;
   if(rs){$("#authGo").textContent="Salvar nova senha";$("#authSub").textContent=`Crie uma nova senha para ${u}.`;$("#authPass").value="";$("#authPass").setAttribute("autocomplete","new-password");return}
   $("#authGo").textContent=su?"Criar conta":"Entrar";$("#authToggle").textContent=su?"Já tenho conta":"Criar conta";
-  $("#authSub").textContent=su?"Crie sua conta com e-mail e senha (mínimo de 8 caracteres).":"Entre com seu e-mail e senha.";
+  $("#authSub").textContent=su?"Crie sua conta com e-mail e senha (mínimo de 8 caracteres), ou use a sua conta Google.":"Entre com sua conta Google ou com e-mail e senha.";
   $("#authPass").setAttribute("autocomplete",su?"new-password":"current-password")}
 function authMsg(e){const c=(e&&e.code)||"";
   return /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?"E-mail ou senha incorretos.":/email-already-in-use/.test(c)?"Já existe uma conta com este e-mail. Use Entrar.":
   /weak-password/.test(c)?"A senha precisa ter pelo menos 8 caracteres.":/invalid-email/.test(c)?"E-mail inválido.":/too-many-requests/.test(c)?"Muitas tentativas. Aguarde alguns minutos e tente de novo.":
-  /network/.test(c)?"Sem conexão com a internet.":"Não foi possível concluir ("+(c||"erro")+")."}
+  /network/.test(c)?"Sem conexão com a internet.":/operation-not-allowed/.test(c)?"Este tipo de login não está ativado no Firebase.":
+  /account-exists-with-different-credential/.test(c)?"Já existe uma conta com este e-mail. Entre com e-mail e senha.":/unauthorized-domain/.test(c)?"Este endereço não está autorizado para login.":"Não foi possível concluir ("+(c||"erro")+")."}
+const KEEP_KEY="fm_keep";try{$("#authKeep").checked=localStorage.getItem(KEEP_KEY)!=="0"}catch{}
+async function applyKeep(){const keep=$("#authKeep").checked;try{localStorage.setItem(KEEP_KEY,keep?"1":"0")}catch{}
+  try{await auth.setPersistence(keep?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION)}catch{}}
+$("#authGoogle").onclick=async()=>{aErr("");const b=$("#authGoogle");b.disabled=true;await applyKeep();
+  const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});auth.languageCode=S.lang==="de"?"de":"pt";
+  try{await auth.signInWithPopup(prov)}
+  catch(x){const c=x.code||"";
+    if(/popup-blocked|operation-not-supported-in-this-environment|web-storage-unsupported/.test(c)){try{await auth.signInWithRedirect(prov);return}catch(y){aErr(authMsg(y))}}
+    else if(!/popup-closed-by-user|cancelled-popup-request|user-cancelled/.test(c))aErr(authMsg(x))}
+  finally{b.disabled=false}};
+auth.getRedirectResult().catch(x=>{if(!/no-auth-event/.test(x.code||""))aErr(authMsg(x))});
 $("#authToggle").onclick=()=>{aErr("");authView(authMode==="login"?"signup":"login")};
 $("#authForm").addEventListener("submit",async e=>{e.preventDefault();aErr("");
   const em=$("#authEmail").value.trim(),pw=$("#authPass").value,btn=$("#authGo");
@@ -120,7 +144,7 @@ $("#authForm").addEventListener("submit",async e=>{e.preventDefault();aErr("");
     btn.disabled=true;try{await auth.confirmPasswordReset(S.resetCode,pw);S.resetCode=null;S.resetDone&&S.resetDone();aErr("Senha alterada. Agora entre com a nova senha.",true);authView("login")}
     catch(x){aErr(/invalid-action-code|expired-action-code/.test(x.code||"")?"Este link já foi usado ou expirou. Peça um novo em “Esqueci a senha”.":authMsg(x));authView("login")}finally{btn.disabled=false}return}
   if(authMode==="signup"&&pw.length<8){aErr("A senha precisa ter pelo menos 8 caracteres.");return}
-  btn.disabled=true;auth.languageCode=S.lang==="de"?"de":"pt";
+  btn.disabled=true;auth.languageCode=S.lang==="de"?"de":"pt";await applyKeep();
   try{if(authMode==="login")await auth.signInWithEmailAndPassword(em,pw);
     else{const c=await auth.createUserWithEmailAndPassword(em,pw);const n=$("#authName").value.trim();if(n)await c.user.updateProfile({displayName:n});await c.user.sendEmailVerification();authView("verify",c.user)}}
   catch(x){aErr(authMsg(x))}finally{btn.disabled=false}});
@@ -189,7 +213,11 @@ extra='''"Seu nome":"Dein Name","E-mail":"E-Mail","Senha":"Passwort","Entrar":"A
 "E-mail inválido.":"Ungültige E-Mail.","Muitas tentativas. Aguarde alguns minutos e tente de novo.":"Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.","Sem conexão com a internet.":"Keine Internetverbindung.","Preencha e-mail e senha.":"Gib E-Mail und Passwort ein.",
 "Digite seu e-mail acima e toque de novo em “Esqueci a senha”.":"Gib oben deine E-Mail ein und tippe erneut auf „Passwort vergessen“.","Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha.":"Falls ein Konto mit dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen gesendet.",
 "O e-mail ainda não foi confirmado. Abra o link que enviamos e tente de novo.":"Die E-Mail wurde noch nicht bestätigt. Öffne den Link und versuche es erneut.",
-"Salvar nova senha":"Neues Passwort speichern","Senha alterada. Agora entre com a nova senha.":"Passwort geändert. Melde dich jetzt mit dem neuen Passwort an.",
+"Salvar nova senha":"Neues Passwort speichern","Entrar com Google":"Mit Google anmelden","Manter conectado":"Angemeldet bleiben","ou com e-mail":"oder mit E-Mail",
+"Entre com sua conta Google ou com e-mail e senha.":"Melde dich mit deinem Google-Konto oder mit E-Mail und Passwort an.",
+"Crie sua conta com e-mail e senha (mínimo de 8 caracteres), ou use a sua conta Google.":"Erstelle dein Konto mit E-Mail und Passwort (mindestens 8 Zeichen) oder nutze dein Google-Konto.",
+"Este tipo de login não está ativado no Firebase.":"Diese Anmeldeart ist in Firebase nicht aktiviert.","Já existe uma conta com este e-mail. Entre com e-mail e senha.":"Mit dieser E-Mail gibt es bereits ein Konto. Melde dich mit E-Mail und Passwort an.",
+"Este endereço não está autorizado para login.":"Diese Adresse ist für die Anmeldung nicht freigegeben.","Senha alterada. Agora entre com a nova senha.":"Passwort geändert. Melde dich jetzt mit dem neuen Passwort an.",
 "Este link já foi usado ou expirou. Peça um novo em “Esqueci a senha”.":"Dieser Link wurde bereits verwendet oder ist abgelaufen. Fordere über „Passwort vergessen“ einen neuen an.",
 "E-mail confirmado! Agora é só entrar com seu e-mail e senha.":"E-Mail bestätigt! Melde dich jetzt mit E-Mail und Passwort an.","O e-mail da conta foi restaurado. Entre de novo.":"Die E-Mail des Kontos wurde wiederhergestellt. Melde dich erneut an.",
 "Este link já foi usado ou expirou. Entre com seu e-mail e senha; se o e-mail ainda não estiver confirmado, peça um novo link.":"Dieser Link wurde bereits verwendet oder ist abgelaufen. Melde dich an; falls die E-Mail noch nicht bestätigt ist, fordere einen neuen Link an.",
