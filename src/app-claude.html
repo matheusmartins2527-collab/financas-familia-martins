@@ -155,6 +155,24 @@ main{display:grid;gap:14px;padding-top:14px}
 .kpi .lbl{font-size:12px;font-weight:600;color:var(--ink-2)}
 .kpi .val{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+.kpi.click{position:relative;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.kpi.click:hover{transform:translateY(-2px)}
+.kpi.click:active{transform:scale(.98)}
+.kpi.click .lbl::after{content:"›";float:right;font-size:18px;line-height:12px;color:var(--ink-3)}
+.dsum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dsum .big{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dcats{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.dcat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 10px;border:0;border-radius:12px;background:transparent;text-align:left;width:100%}
+.dcat:hover{background:var(--surface-2)}
+.dcat[aria-pressed="true"]{background:var(--accent-soft)}
+.dcat .n{font-weight:600;font-size:13px}
+.dcat .v{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right;white-space:nowrap}
+.dcat .bar{grid-column:1/-1;height:6px}
+.dcat .bar i.inc{background:var(--pos)} .dcat .bar i.exp{background:var(--neg)}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface-2)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface-solid);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
 @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi .val{font-size:19px}}
 .pos{color:var(--pos)} .neg{color:var(--neg)}
 
@@ -186,7 +204,7 @@ main{display:grid;gap:14px;padding-top:14px}
 .filters input:focus,.field input:focus,.field select:focus{border-color:var(--accent);outline:none;background:var(--glass-hi)}
 .filters input{flex:1 1 180px}
 .txlist{display:flex;flex-direction:column}
-.dayhead{font-size:12px;font-weight:600;color:var(--ink-3);padding:14px 4px 6px;display:flex;justify-content:space-between;text-transform:capitalize}
+.dayhead{font-size:12px;font-weight:600;color:var(--ink-3);padding:14px 4px 6px;display:flex;justify-content:space-between}
 .tx{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 8px;border:0;border-radius:14px;background:transparent;text-align:left;width:100%}
 .tx+.tx{box-shadow:0 -1px 0 var(--line)}
 .tx:hover{background:var(--surface-2);box-shadow:none}
@@ -311,10 +329,10 @@ main{display:grid;gap:14px;padding-top:14px}
   <!-- PAINEL -->
   <main id="v-painel">
     <section class="kpis" aria-label="Resumo do mês">
-      <div class="kpi"><div class="lbl">Entradas</div><div class="val pos" id="kIn">–</div><div class="sub" id="kInSub">&nbsp;</div></div>
-      <div class="kpi"><div class="lbl">Saídas</div><div class="val neg" id="kOut">–</div><div class="sub" id="kOutSub">&nbsp;</div></div>
+      <div class="kpi click" role="button" tabindex="0" data-kpi="in" aria-label="Ver todas as entradas do mês"><div class="lbl">Entradas</div><div class="val pos" id="kIn">–</div><div class="sub" id="kInSub">&nbsp;</div></div>
+      <div class="kpi click" role="button" tabindex="0" data-kpi="out" aria-label="Ver todas as saídas do mês"><div class="lbl">Saídas</div><div class="val neg" id="kOut">–</div><div class="sub" id="kOutSub">&nbsp;</div></div>
       <div class="kpi"><div class="lbl">Saldo do mês</div><div class="val" id="kBal">–</div><div class="sub" id="kBalSub">&nbsp;</div></div>
-      <div class="kpi"><div class="lbl">Dinheiro vivo</div><div class="val" id="kCash">–</div><div class="sub" id="kCashSub">&nbsp;</div></div>
+      <div class="kpi click" role="button" tabindex="0" data-kpi="cash" aria-label="Ver os gastos em dinheiro vivo do mês"><div class="lbl">Dinheiro vivo</div><div class="val" id="kCash">–</div><div class="sub" id="kCashSub">&nbsp;</div></div>
     </section>
     <div class="grid2">
       <section class="panel"><h2>Gastos por categoria <small id="catTotal"></small></h2><div class="chartbox tall"><canvas id="cCat" role="img" aria-label="Gastos por categoria"></canvas></div><div id="catEmpty" class="empty" hidden><b>Sem gastos neste mês</b>Importe um extrato ou fotografe um recibo.</div></section>
@@ -449,7 +467,7 @@ const fmt=v=>{try{return new Intl.NumberFormat(L(),{style:"currency",currency:S.
 const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const monthName=d=>{const t=d.toLocaleDateString(L(),{month:"long",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)};
 const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const dayLabel=iso=>{const[y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(L(),{weekday:"short",day:"2-digit",month:"short"})};
+const dayLabel=iso=>{const[y,m,d]=iso.split("-").map(Number);const t=new Date(y,m-1,d).toLocaleDateString(L(),{weekday:"short",day:"2-digit",month:"short"});return t.charAt(0).toUpperCase()+t.slice(1)};
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"").slice(0,24);
 const hashTx=t=>t.date+"|"+Number(t.amount).toFixed(2)+"|"+norm(t.desc);
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -497,13 +515,49 @@ function render(){
   if(S.view==="orcamentos")renderBudgets();
   if(S.view==="ano")renderYear();
 }
-function txRow(t){
-  const cat=t.category||"Outros";
+function txRow(t,showDate){
+  const cat=t.category||"Outros";const dd=showDate?t.date.slice(8,10)+"/"+t.date.slice(5,7)+" · ":"";
   const b=el("button",{class:"tx",onclick:()=>openTxForm(t)},
     el("span",{class:"dot",text:cat.slice(0,2).toUpperCase(),"aria-hidden":"true"}),
-    el("span",{class:"d"},t.desc?el("b",{text:t.desc,"data-notr":""}):el("b",{text:"(sem descrição)"}),el("span",{},el("span",{class:"chip"+(t.account==="dinheiro"?" cash":""),text:t.account==="dinheiro"?"Dinheiro":"Banco"}),cat+(t.source==="foto"?" · recibo":t.source==="pdf"?" · extrato":""))),
+    el("span",{class:"d"},t.desc?el("b",{text:t.desc,"data-notr":""}):el("b",{text:"(sem descrição)"}),el("span",{},el("span",{class:"chip"+(t.account==="dinheiro"?" cash":""),text:t.account==="dinheiro"?"Dinheiro":"Banco"}),dd+cat+(t.source==="foto"?" · recibo":t.source==="pdf"?" · extrato":""))),
     el("span",{class:"amt "+(t.amount<0?"neg":"pos"),text:(t.amount>0?"+":"")+fmt(t.amount)}));
   return b}
+/* ---------- detalhe de entradas / saídas / dinheiro vivo (toque no cartão do Painel) ---------- */
+const KPI_TITLE={in:"Entradas",out:"Saídas",cash:"Gastos em dinheiro vivo"};
+function openKpiDetail(kind){
+  const key=ym(S.month),all=inMonth(null,key);
+  const pick=t=>kind==="in"?t.amount>0:kind==="out"?t.amount<0:(t.amount<0&&t.account==="dinheiro");
+  const list=all.filter(t=>t.category!==NEUTRAL&&pick(t));
+  const transf=all.filter(t=>t.category===NEUTRAL&&pick(t)).length;
+  const total=list.reduce((a,t)=>a+Math.abs(t.amount),0);
+  const by={};for(const t of list){const c=t.category||"Outros";(by[c]=by[c]||{v:0,n:0});by[c].v+=Math.abs(t.amount);by[c].n++}
+  const cats=Object.entries(by).sort((a,b)=>b[1].v-a[1].v);
+  let sort="date",only=null;
+  const body=el("div",{});
+  if(!list.length){body.append(el("div",{class:"empty"},el("b",{text:kind==="in"?"Nenhuma entrada neste mês":kind==="out"?"Nenhuma saída neste mês":"Nenhum gasto em dinheiro neste mês"}),"Os lançamentos aparecem aqui assim que forem adicionados."))}
+  else{
+    body.append(el("div",{class:"dsum"},el("span",{class:"big "+(kind==="in"?"pos":"neg"),text:fmt(kind==="in"?total:-total)}),el("span",{class:"muted",text:list.length+(list.length===1?" lançamento":" lançamentos")})));
+    const catBox=el("div",{class:"dcats"});
+    const listBox=el("div",{class:"txlist"});
+    const seg=el("div",{class:"seg",role:"group","aria-label":"Ordenar"});
+    const sb=(k,t)=>el("button",{type:"button","aria-pressed":String(sort===k),text:t,onclick:()=>{sort=k;seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===sort)));draw()},"data-k":k});
+    seg.append(sb("date","Por data"),sb("value","Por valor"));
+    const info=el("span",{class:"muted"});
+    for(const[c,o]of cats){const pct=total?o.v/total*100:0;
+      const b=el("button",{type:"button",class:"dcat","aria-pressed":"false",onclick:()=>{only=only===c?null:c;catBox.querySelectorAll(".dcat").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.c===only)));draw()},"data-c":c},
+        el("span",{class:"n",text:c}),el("span",{class:"v",text:fmt(o.v)+" · "+pct.toFixed(0)+"%"}),
+        el("div",{class:"bar"},el("i",{class:kind==="in"?"inc":"exp",style:"width:"+Math.max(2,pct).toFixed(1)+"%"})));
+      catBox.append(b)}
+    const draw=()=>{let l=only?list.filter(t=>(t.category||"Outros")===only):list;
+      info.textContent=only?`Mostrando: ${T(only)} (${l.length})`:"Toque numa categoria para filtrar";
+      if(sort==="value"){l=[...l].sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount));listBox.replaceChildren(...l.map(t=>txRow(t,true)))}
+      else groupByDay(l,listBox)};
+    body.append(el("div",{class:"muted",style:"margin-bottom:6px",text:"Por categoria"}),catBox,el("div",{class:"dhead"},info,seg),listBox);
+    draw()}
+  if(transf)body.append(el("p",{class:"muted",style:"margin:12px 0 0",text:transf+(transf===1?" transferência entre contas não entra neste total.":" transferências entre contas não entram neste total.")}));
+  modal({title:KPI_TITLE[kind]+" · "+monthName(S.month),body,wide:true});
+}
+document.querySelectorAll(".kpi.click").forEach(k=>{k.addEventListener("click",()=>openKpiDetail(k.dataset.kpi));k.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openKpiDetail(k.dataset.kpi)}})});
 function groupByDay(list,box){
   box.replaceChildren();let cur=null,head=null,sum=0;
   const flush=()=>{if(head)head.lastChild.textContent=fmt(sum)};
@@ -947,7 +1001,10 @@ const DE={
 "Associe cada categoria a um grupo da declaração alemã. O total de cada grupo no ano aparece abaixo, pronto para conferir ao preencher no ELSTER. Dica: crie categorias próprias como “Material de trabalho” ou “Doações” para separar o que é dedutível.":"Ordne jede Kategorie einer Gruppe der Steuererklärung zu. Die Jahressumme jeder Gruppe steht unten, zum Abgleich beim Ausfüllen in ELSTER. Tipp: Lege eigene Kategorien wie „Arbeitsmittel“ oder „Spenden“ an, um Absetzbares zu trennen.",
 "Associar categorias aos grupos":"Kategorien den Gruppen zuordnen","Só gastos entram nos grupos.":"Nur Ausgaben fließen in die Gruppen ein.","Salvar grupos":"Gruppen speichern","Grupos salvos":"Gruppen gespeichert",
 "Isto organiza os seus lançamentos e não substitui consultoria fiscal. Guarde os comprovantes (Belege) e, em caso de dúvida, confira com um Steuerberater ou um Lohnsteuerhilfeverein.":"Dies ordnet deine Buchungen und ersetzt keine Steuerberatung. Bewahre die Belege auf und frage im Zweifel einen Steuerberater oder Lohnsteuerhilfeverein.",
-"Por categoria":"Nach Kategorie","Mais opções":"Weitere Optionen","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
+"Por categoria":"Nach Kategorie","Gastos em dinheiro vivo":"Barausgaben","Por data":"Nach Datum","Por valor":"Nach Betrag","Ordenar":"Sortieren",
+"Toque numa categoria para filtrar":"Tippe auf eine Kategorie zum Filtern","Nenhuma entrada neste mês":"Keine Einnahmen in diesem Monat","Nenhuma saída neste mês":"Keine Ausgaben in diesem Monat",
+"Nenhum gasto em dinheiro neste mês":"Keine Barausgaben in diesem Monat","Os lançamentos aparecem aqui assim que forem adicionados.":"Die Buchungen erscheinen hier, sobald sie hinzugefügt werden.",
+"Ver todas as entradas do mês":"Alle Einnahmen des Monats anzeigen","Ver todas as saídas do mês":"Alle Ausgaben des Monats anzeigen","Ver os gastos em dinheiro vivo do mês":"Barausgaben des Monats anzeigen","Mais opções":"Weitere Optionen","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
 "Este arquivo não é um backup válido.":"Diese Datei ist keine gültige Sicherung.","Entre na sua conta para exportar.":"Melde dich an, um zu exportieren.","Entre na sua conta para importar.":"Melde dich an, um zu importieren.",
 "Exporte todos os seus lançamentos, categorias, orçamentos e grupos fiscais num único arquivo. Use para guardar uma cópia de segurança ou para levar os dados para outra versão do app. Importar não apaga nada: lançamentos com o mesmo código são atualizados e os novos são acrescentados.":"Exportiere alle Buchungen, Kategorien, Budgets und Steuergruppen in eine einzige Datei. Nutze sie als Sicherung oder um die Daten in eine andere Version der App zu übertragen. Beim Import wird nichts gelöscht: Buchungen mit demselben Code werden aktualisiert, neue werden ergänzt.","ano inteiro":"ganzes Jahr","Mês a mês":"Monat für Monat","Exportar o ano":"Jahr exportieren","Lançamentos (CSV)":"Buchungen (CSV)","Resumo por categoria (CSV)":"Summen nach Kategorie (CSV)",
 "Com o site em alemão, o CSV sai com cabeçalhos e categorias em alemão, datas no formato TT.MM.JJJJ e vírgula decimal, pronto para abrir no Excel ou entregar ao Steuerberater.":"Die CSV-Datei hat deutsche Spaltennamen und Kategorien, Datumsangaben im Format TT.MM.JJJJ und Dezimalkomma, bereit für Excel oder den Steuerberater.",
@@ -982,6 +1039,9 @@ const DEP=[
 [/^Categoria removida; (\d+) lançamentos foram para “(.+)”$/,"Kategorie gelöscht; $1 Buchungen wurden nach „$2“ verschoben"],[/^Categoria removida$/,"Kategorie gelöscht"],
 [/^“(.+)” é fixa e não pode ser alterada\.$/,"„$1“ ist fest und kann nicht geändert werden."],[/^Mantenha pelo menos uma categoria de (gasto|ganho)\.$/,(t)=>"Behalte mindestens eine "+(t==="gasto"?"Ausgaben":"Einnahmen")+"kategorie."],
 [/^Itens: (.+)$/,"Artikel: $1"],
+[/^(Entradas|Saídas|Gastos em dinheiro vivo) · (.+)$/,"$1 · $2"],[/^(\d+) lançamentos?$/,"$1 Buchung(en)"],[/^Mostrando: (.+) \((\d+)\)$/,"Angezeigt: $1 ($2)"],
+[/^(\d+) transferências? entre contas não (entra|entram) neste total\.$/,"$1 Umbuchung(en) zwischen eigenen Konten zählen nicht zu dieser Summe."],
+[/^(\d\d\/\d\d) · (.+)$/,"$1 · $2"],
 [/^(\d+) lançamentos importados$/,"$1 Buchungen importiert"],[/^Importando… (\d+)\/(\d+)$/,"Importiere… $1/$2"],[/^Não foi possível importar: (.+)$/,"Import nicht möglich: $1"],
 [/^(\d+) lançamentos e as configurações \(categorias, orçamentos, grupos fiscais\) serão importados\. Nada será apagado\.$/,"$1 Buchungen und die Einstellungen (Kategorien, Budgets, Steuergruppen) werden importiert. Nichts wird gelöscht."],
 [/^Reorganizando (\d+) lançamentos para o novo formato com mais capacidade…$/,"$1 Buchungen werden ins neue Format mit mehr Kapazität übertragen…"],

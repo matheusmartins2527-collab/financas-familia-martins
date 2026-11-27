@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 27/11/2026 — detalhe de entradas e saídas
+
+- No Painel, os cartões **Entradas**, **Saídas** e **Dinheiro vivo** abrem um painel com todos os lançamentos do mês: total, divisão por categoria (com %), filtro por categoria e ordenação por data ou por valor.
+- Transferências (ex.: pagamento da fatura do cartão) ficam fora do total, com aviso.
+- Datas agora aparecem como "Qua., 18 de nov." (antes "18 De Nov.").
+
 ## 27/11/2026 — layouts para PC e celular
 
 - **PC (a partir de 1100 px):** barra lateral larga com nomes completos; no topo, título da seção, mês e as ferramentas da seção (novo lançamento, foto de recibo, extrato PDF, exportar CSV, salvar orçamentos).
