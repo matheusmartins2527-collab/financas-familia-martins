@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 27/11/2026 — botão Atualizar
+
+- Ícone discreto de **Atualizar** (setas circulares) no topo, no PC e no celular: recarrega o app com os dados e a versão mais recentes, mantendo a seção e o mês abertos.
+- No PC, as ferramentas da seção ficam numa segunda linha do topo, em qualquer largura de tela (antes o idioma podia ser empurrado para baixo).
+
 ## 27/11/2026 — detalhe de entradas e saídas
 
 - No Painel, os cartões **Entradas**, **Saídas** e **Dinheiro vivo** abrem um painel com todos os lançamentos do mês: total, divisão por categoria (com %), filtro por categoria e ordenação por data ou por valor.

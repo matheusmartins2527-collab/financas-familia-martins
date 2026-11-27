@@ -119,6 +119,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hmenu{display:flex;align-items:center;gap:8px}
 .menubtn{display:none;border:1px solid var(--glass-edge);background:var(--glass-2);border-radius:50%;width:40px;height:40px;place-items:center;color:var(--ink-2)}
 .menubtn:hover{background:var(--glass-hi)}
+.iconbtn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink-3);transition:color .2s,background .2s}
+.iconbtn:hover{color:var(--accent);background:var(--surface-2)}
+.iconbtn.spin svg{animation:sp .8s linear infinite}
 
 /* top bar */
 .top{position:sticky;isolation:isolate;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;margin-top:12px;border-radius:var(--r);padding:12px 14px 12px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
@@ -145,8 +148,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .brand .eyebrow{display:none}
   .brand h1{font-size:26px}
   .top{padding:14px 16px 14px 22px}
-  .hactions{display:flex}
+  .hactions{display:flex;gap:6px}
+  .hactions .btn{padding:7px 13px;font-size:13px;white-space:nowrap}
+  .top>.brand{order:1}.top>#monthStep{order:2}.top>.hactions{order:3}.top>.iconbtn{order:4;margin-left:auto}.top>.hmenu{order:5}
   .dt-hide{display:none!important}
+}
+@media (min-width:1100px){
+  .top>.hactions{order:6;flex-basis:100%;justify-content:flex-start;padding-top:2px}
+  .top>.hactions:empty{display:none}
 }
 /* ===== Celular (<=760px): abas embaixo com o + no centro, topo compacto, idioma/Sair no menu ⋯ ===== */
 @media (max-width:760px){
@@ -166,7 +175,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .brand h1{font-size:22px}
   .top>.month#monthStep{grid-column:1/-1;justify-self:stretch;justify-content:space-between}
   .month span{min-width:100px;font-size:14px}
-  .menubtn{display:grid;grid-column:2;grid-row:1}
+  .top{grid-template-columns:minmax(0,1fr) auto auto}
+  .iconbtn{grid-column:2;grid-row:1;width:40px;height:40px}
+  .menubtn{display:grid;grid-column:3;grid-row:1}
   .hmenu{display:none;position:absolute;right:10px;top:calc(100% + 8px);z-index:12;flex-direction:column;align-items:stretch;gap:10px;padding:12px;border-radius:20px;min-width:180px;
     background:var(--surface-solid);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
   .top.menu-open .hmenu{display:flex}
@@ -377,6 +388,7 @@ main{display:grid;gap:14px;padding-top:14px}
       <button id="nextM" aria-label="Próximo mês">›</button>
     </div>
     <div class="hactions" id="hActions"></div>
+    <button class="iconbtn" id="btnRefresh" type="button" title="Atualizar" aria-label="Atualizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button>
     <div class="hmenu" id="hMenu">
       <div class="lang month" role="group" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="de" aria-pressed="false">DE</button></div>
     <button class="logout" id="btnLogout" title="Sair da conta">Sair</button>
@@ -552,6 +564,11 @@ function updateChrome(v){
   if(v==="orcamentos")add("Salvar orçamentos",()=>$("#btnSaveBud").click(),true);
   if(v==="ano"){add("Lançamentos (CSV)",()=>$("#btnYearCsv").click());add("Resumo por categoria (CSV)",()=>$("#btnYearSum").click())}
   $(".top").classList.remove("menu-open");$("#btnMenu").setAttribute("aria-expanded","false")}
+$("#btnRefresh").onclick=()=>{const b=$("#btnRefresh");b.classList.add("spin");b.disabled=true;
+  try{sessionStorage.setItem("fm_month",ym(S.month))}catch{}
+  try{history.replaceState(null,"",S.view==="painel"?location.pathname+location.search:"#"+S.view)}catch{}
+  setTimeout(()=>location.reload(),250)};
+try{const mm=sessionStorage.getItem("fm_month");if(mm&&/^\d{4}-\d{2}$/.test(mm)){const[y,m]=mm.split("-").map(Number);S.month=new Date(y,m-1,1)}sessionStorage.removeItem("fm_month")}catch{}
 $("#btnMenu").onclick=e=>{e.stopPropagation();const o=$(".top").classList.toggle("menu-open");$("#btnMenu").setAttribute("aria-expanded",String(o))};
 document.addEventListener("click",e=>{if(!e.target.closest(".hmenu")&&!e.target.closest("#btnMenu")){$(".top").classList.remove("menu-open");$("#btnMenu").setAttribute("aria-expanded","false")}});
 function setView(v){S.view=v;updateChrome(v);for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.view===v);
@@ -1084,7 +1101,7 @@ const DE={
 "Por categoria":"Nach Kategorie","Gastos em dinheiro vivo":"Barausgaben","Por data":"Nach Datum","Por valor":"Nach Betrag","Ordenar":"Sortieren",
 "Toque numa categoria para filtrar":"Tippe auf eine Kategorie zum Filtern","Nenhuma entrada neste mês":"Keine Einnahmen in diesem Monat","Nenhuma saída neste mês":"Keine Ausgaben in diesem Monat",
 "Nenhum gasto em dinheiro neste mês":"Keine Barausgaben in diesem Monat","Os lançamentos aparecem aqui assim que forem adicionados.":"Die Buchungen erscheinen hier, sobald sie hinzugefügt werden.",
-"Ver todas as entradas do mês":"Alle Einnahmen des Monats anzeigen","Ver todas as saídas do mês":"Alle Ausgaben des Monats anzeigen","Ver os gastos em dinheiro vivo do mês":"Barausgaben des Monats anzeigen","Mais opções":"Weitere Optionen","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
+"Ver todas as entradas do mês":"Alle Einnahmen des Monats anzeigen","Ver todas as saídas do mês":"Alle Ausgaben des Monats anzeigen","Ver os gastos em dinheiro vivo do mês":"Barausgaben des Monats anzeigen","Mais opções":"Weitere Optionen","Atualizar":"Aktualisieren","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
 "Este arquivo não é um backup válido.":"Diese Datei ist keine gültige Sicherung.","Entre na sua conta para exportar.":"Melde dich an, um zu exportieren.","Entre na sua conta para importar.":"Melde dich an, um zu importieren.",
 "Exporte todos os seus lançamentos, categorias, orçamentos e grupos fiscais num único arquivo. Use para guardar uma cópia de segurança ou para levar os dados para outra versão do app. Importar não apaga nada: lançamentos com o mesmo código são atualizados e os novos são acrescentados.":"Exportiere alle Buchungen, Kategorien, Budgets und Steuergruppen in eine einzige Datei. Nutze sie als Sicherung oder um die Daten in eine andere Version der App zu übertragen. Beim Import wird nichts gelöscht: Buchungen mit demselben Code werden aktualisiert, neue werden ergänzt.","ano inteiro":"ganzes Jahr","Mês a mês":"Monat für Monat","Exportar o ano":"Jahr exportieren","Lançamentos (CSV)":"Buchungen (CSV)","Resumo por categoria (CSV)":"Summen nach Kategorie (CSV)",
 "Com o site em alemão, o CSV sai com cabeçalhos e categorias em alemão, datas no formato TT.MM.JJJJ e vírgula decimal, pronto para abrir no Excel ou entregar ao Steuerberater.":"Die CSV-Datei hat deutsche Spaltennamen und Kategorien, Datumsangaben im Format TT.MM.JJJJ und Dezimalkomma, bereit für Excel oder den Steuerberater.",
