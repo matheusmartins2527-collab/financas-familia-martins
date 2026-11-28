@@ -194,7 +194,7 @@ function startData(u){stopData();authView("hidden");
   const denied=e=>{clearTimeout(timer);S.loaded=true;
     status(e&&e.code==="permission-denied"?`A conta ${u.email} ainda não tem acesso aos dados. Peça ao administrador para liberar este e-mail.`:"Seus dados não puderam ser carregados ("+((e&&e.code)||"erro")+"). Recarregue a página.",true);render()};
   unsubs.push(S.col.doc("cfg").onSnapshot(d=>{const cfg=d.exists?d.data()||{}:null;if(!cfg)return;
-    S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{}};S.cfgVersion=(S.cfgVersion||0)+1;
+    S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{},rules:cfg.rules||{}};S.cfgVersion=(S.cfgVersion||0)+1;
     if(cfg.lang&&cfg.lang!==S.lang&&!S.langTouched)setLang(cfg.lang,false);else render()},()=>{}));
   unsubs.push(S.col.onSnapshot(snap=>{
     const txs=[];S.monthIds=new Set();

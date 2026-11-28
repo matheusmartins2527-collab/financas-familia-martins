@@ -37,6 +37,12 @@ Lançamento (`tx.<id>`):
 
 Gravações usam `set(..., {merge: true})` no documento do mês; excluir um lançamento grava `FieldValue.delete()` no campo `tx.<id>`.
 
+## Regras automáticas de categoria
+
+- `users/{uid}/data/cfg.rules`: mapa `{ chaveDoEstabelecimento: categoria }`.
+- Chave = até 2 palavras da descrição em minúsculas, sem acentos, números, pontuação e palavras genéricas (`merchantKey`); duas chaves combinam se forem iguais ou se uma tiver 1 palavra igual à primeira da outra (`sameMerchant`).
+- Aplicadas em `cleanTx` (importação de PDF/foto) e ao digitar a descrição de um lançamento manual. Transferências não são sobrescritas.
+
 ## Regras de negócio importantes
 
 - A categoria **Transferências** não conta como gasto nem como ganho. Exemplo: o pagamento da fatura do cartão de crédito no extrato da conta, para não contar duas vezes as compras do Mastercard.

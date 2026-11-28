@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 28/11/2026 — categoria aplicada a todos os meses e regras automáticas
+
+- Ao trocar a categoria de um lançamento, a opção (já marcada) **"Aplicar também aos outros N lançamentos de X"** atualiza o mesmo estabelecimento em todos os meses de uma vez.
+- O app memoriza a regra (ex.: SachsenEnergie → Moradia) e aplica nos próximos extratos e recibos importados e ao digitar a descrição num lançamento manual.
+- Lista de **Regras automáticas** em Orçamentos → Categorias, com opção de apagar. Renomear ou remover uma categoria atualiza as regras.
+- Comparação de nomes ignora sufixos e palavras genéricas (GmbH, AG, PayPal, cidade…): "SachsenEnergie" = "SachsenEnergie AG", "Picnic" = "PAYPAL *PICNIC GMBH"; "Dr. Schmidt" ≠ "Dr. Müller".
+
 ## 27/11/2026 — nome do app no topo do celular
 
 - No celular, o topo mostra **Finanças Família Martins** (antes "Painel de Matheus"); a seção aberta fica indicada pela aba acesa embaixo.

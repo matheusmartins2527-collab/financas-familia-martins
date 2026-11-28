@@ -467,6 +467,8 @@ main{display:grid;gap:14px;padding-top:14px}
         <select id="newCatType" aria-label="Tipo"><option value="gasto">Gasto</option><option value="ganho">Ganho</option></select>
         <button class="btn primary" id="btnAddCat">Adicionar</button>
       </div>
+      <h3 class="cathead" style="margin-top:16px">Regras automáticas</h3>
+      <div class="chips" id="ruleList"></div>
       <p class="muted" style="margin:10px 0 0">“Outros” e “Transferências” são fixas. Transferências (como o pagamento da fatura do cartão) não contam como gasto nem como ganho.</p>
     </section>
     <section class="panel"><h2>Situação do mês</h2><div id="budFull"></div></section>
@@ -726,10 +728,14 @@ function renderCatManager(){
     for(const c of catsOf(t)){const n=S.txs.filter(x=>x.category===c).length;
       box.append(el("button",{class:"catchip"+(FIXED.includes(c)?" fixed":""),title:FIXED.includes(c)?"Categoria fixa":"Renomear ou remover",onclick:()=>FIXED.includes(c)?toast("“"+c+"” é fixa e não pode ser alterada."):openCatEdit(c,t)},
         c,el("small",{text:n?String(n):""})))}}
+  const rl=$("#ruleList");rl.replaceChildren();const rules=Object.entries(S.cfg.rules||{}).sort((a,b)=>a[0].localeCompare(b[0]));
+  if(!rules.length)rl.append(el("span",{class:"muted",text:"Nenhuma ainda. Ao trocar a categoria de um lançamento, marque “Aplicar também…” para criar uma."}));
+  for(const[k,c]of rules)rl.append(el("span",{class:"catchip"},el("span",{"data-notr":"",text:k}),el("small",{text:"→ "+T(c)}),
+    el("button",{type:"button",class:"x",style:"width:22px;height:22px;font-size:14px",title:"Apagar regra","aria-label":"Apagar regra",onclick:async()=>{const r={...(S.cfg.rules||{})};delete r[k];try{await saveCfg({rules:r});toast("Regra apagada")}catch(e){toast("Não foi possível salvar: "+(e.message||e.code))}}},"×")));
   const nb=$("#catNeutral");nb.replaceChildren(el("span",{class:"catchip fixed"},NEUTRAL,el("small",{text:String(S.txs.filter(x=>x.category===NEUTRAL).length||"")})));
 }
 async function saveCfg(patch){Object.assign(S.cfg,patch);
-  await S.col.doc("cfg").set({kind:"cfg",budgets:S.cfg.budgets||{},currency:S.cfg.currency||"EUR",categories:{gasto:catsOf("gasto"),ganho:catsOf("ganho")},tax:S.cfg.tax||{},lang:S.lang})}
+  await S.col.doc("cfg").set({kind:"cfg",budgets:S.cfg.budgets||{},currency:S.cfg.currency||"EUR",categories:{gasto:catsOf("gasto"),ganho:catsOf("ganho")},tax:S.cfg.tax||{},rules:S.cfg.rules||{},lang:S.lang})}
 async function moveTxCategory(from,to,onProgress){const list=S.txs.filter(x=>x.category===from);let done=0;
   const legacy=list.filter(x=>x._legacy),cur=list.filter(x=>!x._legacy);
   for(const x of legacy)await putTx({...x,category:to,updatedAt:Date.now()},x.id,x);
@@ -760,13 +766,13 @@ function openCatEdit(c,t){
     if(allCats().some(x=>x!==c&&x.toLowerCase()===name.toLowerCase())){err.hidden=false;err.textContent="Já existe uma categoria com esse nome.";return}
     lock(true);try{const cats={gasto:catsOf("gasto").map(x=>x===c?name:x),ganho:catsOf("ganho").map(x=>x===c?name:x)};
       const budgets={...(S.cfg.budgets||{})};if(budgets[c]!=null){budgets[name]=budgets[c];delete budgets[c]}
-      await saveCfg({categories:cats,budgets});await moveTxCategory(c,name,(d,tot)=>save.textContent="Atualizando "+d+"/"+tot);
+      const rules=Object.fromEntries(Object.entries(S.cfg.rules||{}).map(([k,v])=>[k,v===c?name:v]));await saveCfg({categories:cats,budgets,rules});await moveTxCategory(c,name,(d,tot)=>save.textContent="Atualizando "+d+"/"+tot);
       toast("Categoria renomeada para “"+name+"”");h.close()}catch(e){lock(false);err.hidden=false;err.textContent="Não foi possível renomear: "+(e.message||e.code)}};
   del.onclick=async()=>{if(del.dataset.armed!=="1"){del.dataset.armed="1";del.textContent="Confirmar remoção";return}
     if(catsOf(t).length<=1){err.hidden=false;err.textContent="Mantenha pelo menos uma categoria de "+(t==="gasto"?"gasto":"ganho")+".";return}
     lock(true);try{const moved=await moveTxCategory(c,dest.value,(d,tot)=>del.textContent="Movendo "+d+"/"+tot);
       const cats={gasto:catsOf("gasto").filter(x=>x!==c),ganho:catsOf("ganho").filter(x=>x!==c)};const budgets={...(S.cfg.budgets||{})};delete budgets[c];
-      await saveCfg({categories:cats,budgets});toast("Categoria removida"+(moved?"; "+moved+" lançamentos foram para “"+dest.value+"”":""));h.close()}
+      const rules=Object.fromEntries(Object.entries(S.cfg.rules||{}).map(([k,v])=>[k,v===c?dest.value:v]));await saveCfg({categories:cats,budgets,rules});toast("Categoria removida"+(moved?"; "+moved+" lançamentos foram para “"+dest.value+"”":""));h.close()}
     catch(e){lock(false);err.hidden=false;err.textContent="Não foi possível remover: "+(e.message||e.code)}};
 }
 
@@ -827,6 +833,17 @@ function catSelect(val,id){const s=el("select",id?{id}:{});const v=val||"Outros"
   s.append(grp("Gastos",catsOf("gasto")),grp("Ganhos",catsOf("ganho")),grp("Neutro",[NEUTRAL]));
   if(val&&!allCats().includes(val))s.prepend(el("option",{value:val,text:val+" (removida)",selected:true}));return s}
 
+/* ---------- mesmo estabelecimento em vários meses: categoria aplicada a todos + regra para importações futuras ---------- */
+const MSTOP=new Set(["gmbh","ag","se","kg","co","ug","mbh","ohg","ev","eg","sa","ltd","inc","und","the","der","die","das","von","fur","bei","sagt","danke","de","deu","sn","lux","luxembourg","online","shop","www","com","paypal","sepa","lastschrift","lastschrifteinzug","kartenzahlung","zahlung","ihre","rechnung","aluguel","pagamento","dresden","berlin","munchen","frankfurt","leipzig","hamburg"]);
+function merchantKey(desc){return String(desc||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\s]/g," ").split(/\s+/).filter(x=>x.length>1&&!MSTOP.has(x)).slice(0,2).join(" ")}
+function sameMerchant(ka,kb){if(!ka||!kb)return false;if(ka===kb)return true;const a=ka.split(" "),b=kb.split(" ");return a[0]===b[0]&&(a.length===1||b.length===1)}
+function ruleFor(desc){const k=merchantKey(desc),r=S.cfg.rules||{};if(!k)return null;for(const[rk,c]of Object.entries(r))if(sameMerchant(k,rk)&&allCats().includes(c))return c;return null}
+function similarTx(t,desc,cat){const k=merchantKey(desc);return S.txs.filter(x=>x.id!==t.id&&x.category!==cat&&sameMerchant(merchantKey(x.desc),k))}
+async function setCategoryFor(list,cat){const legacy=list.filter(x=>x._legacy),cur=list.filter(x=>!x._legacy);
+  for(const x of legacy)await putTx({...x,category:cat,updatedAt:Date.now()},x.id,x);
+  const by={};for(const x of cur)(by[mkey(x.date)]=by[mkey(x.date)]||{})[x.id]={category:cat,updatedAt:Date.now()};
+  for(const[mk,map]of Object.entries(by))await queueWrite(mk,map)}
+
 function openTxForm(t){
   const isNew=!t;t=t||{date:todayISO(),desc:"",amount:0,category:"Mercado",account:"dinheiro",source:"manual"};
   const kind=el("select",{id:"fKind"},el("option",{value:"out",text:"Saída (gasto)",selected:t.amount<=0}),el("option",{value:"in",text:"Entrada",selected:t.amount>0}));
@@ -837,7 +854,15 @@ function openTxForm(t){
   const acc=el("select",{id:"fAccSel"},el("option",{value:"banco",text:"Banco",selected:t.account!=="dinheiro"}),el("option",{value:"dinheiro",text:"Dinheiro vivo",selected:t.account==="dinheiro"}));
   const err=el("div",{class:"notice err",hidden:true});
   const f=(lbl,inp,wide)=>el("div",{class:"field"+(wide?" wide":"")},el("label",{for:inp.id,text:lbl}),inp);
-  const body=el("div",{class:"formgrid"},f("Tipo",kind),f("Valor",amt),f("Data",date),f("Conta",acc),f("Descrição",desc,true),f("Categoria",cat,true),err);
+  const applyCb=el("input",{type:"checkbox",id:"fApplyAll",checked:true,style:"width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none"});
+  const applyTxt=el("span",{});
+  const applyRow=el("label",{class:"wide",for:"fApplyAll",hidden:true,style:"display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);background:var(--accent-soft);padding:10px 12px;border-radius:12px;cursor:pointer"},applyCb,applyTxt);
+  const refreshApply=()=>{if(isNew||!S.col){applyRow.hidden=true;return}
+    const sim=similarTx(t,desc.value||t.desc,cat.value);const months=new Set(sim.map(x=>x.date.slice(0,7))).size;
+    const changed=cat.value!==t.category;applyRow.hidden=!changed||(!sim.length&&!merchantKey(desc.value||t.desc));
+    applyTxt.textContent=sim.length?`Aplicar “${T(cat.value)}” também aos outros ${sim.length} lançamentos de “${desc.value||t.desc}” (${months} ${months===1?"mês":"meses"}) e aos próximos importados`:`Usar “${T(cat.value)}” automaticamente nos próximos lançamentos de “${desc.value||t.desc}”`};
+  cat.addEventListener("change",refreshApply);desc.addEventListener("input",refreshApply);
+  const body=el("div",{class:"formgrid"},f("Tipo",kind),f("Valor",amt),f("Data",date),f("Conta",acc),f("Descrição",desc,true),f("Categoria",cat,true),applyRow,err);
   if(t.items&&t.items.length){body.append(el("div",{class:"wide"},el("div",{class:"muted",text:"Itens do recibo"}),
     el("div",{class:"num","data-notr":"",style:"font-size:12px;color:var(--ink-2)"},...t.items.map(i=>el("div",{class:"rowflex"},el("span",{text:i.name}),el("span",{text:i.price!=null?fmt(+i.price):""}))))))}
   const save=el("button",{class:"btn primary",text:isNew?"Lançar":"Salvar"});
@@ -851,8 +876,14 @@ function openTxForm(t){
     const rec={kind:"tx",date:date.value,desc:desc.value.trim(),amount:+(kind.value==="out"?-v:v).toFixed(2),category:cat.value,account:acc.value,source:t.source||"manual"};
     if(t.items)rec.items=t.items;rec.hash=hashTx(rec);rec.updatedAt=Date.now();if(isNew)rec.createdAt=Date.now();
     save.disabled=true;
-    try{if(isNew)await putTx(rec,newId());else await putTx({...t,...rec},t.id,t);toast(isNew?"Lançado":"Salvo");close()}
+    try{if(isNew){await putTx(rec,newId());toast("Lançado");close();return}
+      const sim=(!applyRow.hidden&&applyCb.checked)?similarTx(t,rec.desc,rec.category):[];const learn=!applyRow.hidden&&applyCb.checked;
+      await putTx({...t,...rec},t.id,t);
+      if(sim.length){save.textContent="Atualizando "+sim.length+"…";await setCategoryFor(sim,rec.category)}
+      if(learn){const k=merchantKey(rec.desc);if(k){const rules={...(S.cfg.rules||{})};for(const rk of Object.keys(rules))if(sameMerchant(k,rk))delete rules[rk];rules[k]=rec.category;await saveCfg({rules})}}
+      toast(sim.length?`Salvo e aplicado a mais ${sim.length} lançamentos`:"Salvo");close()}
     catch(e){save.disabled=false;err.hidden=false;err.textContent="Não foi possível salvar: "+(e.code==="quota_exceeded"?"limite de armazenamento atingido.":e.message||e.code)}};
+  if(isNew)desc.addEventListener("change",()=>{const c=ruleFor(desc.value);if(c&&cat.value!==c)cat.value=c});
   amt.focus();
 }
 $("#btnNew").onclick=()=>openTxForm(null);
@@ -905,6 +936,7 @@ Se a imagem não for um recibo, responda {"error":"não é um recibo"}.`;
 
 function cleanTx(r,extra){const amount=+parseFloat(String(r.amount).replace(",",".")).toFixed(2);
   const t={kind:"tx",date:validISO(r.date)?r.date:todayISO(),desc:String(r.desc||"").slice(0,120),amount:isFinite(amount)?amount:0,category:allCats().includes(r.category)?r.category:(amount>0?(catsOf("ganho").at(-1)||"Outros"):"Outros"),account:"banco",source:"pdf",...extra};
+  const rc=ruleFor(t.desc);if(rc&&rc!==NEUTRAL&&t.category!==NEUTRAL)t.category=rc;
   t.hash=hashTx(t);return t}
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1100,7 +1132,8 @@ const DE={
 "Associe cada categoria a um grupo da declaração alemã. O total de cada grupo no ano aparece abaixo, pronto para conferir ao preencher no ELSTER. Dica: crie categorias próprias como “Material de trabalho” ou “Doações” para separar o que é dedutível.":"Ordne jede Kategorie einer Gruppe der Steuererklärung zu. Die Jahressumme jeder Gruppe steht unten, zum Abgleich beim Ausfüllen in ELSTER. Tipp: Lege eigene Kategorien wie „Arbeitsmittel“ oder „Spenden“ an, um Absetzbares zu trennen.",
 "Associar categorias aos grupos":"Kategorien den Gruppen zuordnen","Só gastos entram nos grupos.":"Nur Ausgaben fließen in die Gruppen ein.","Salvar grupos":"Gruppen speichern","Grupos salvos":"Gruppen gespeichert",
 "Isto organiza os seus lançamentos e não substitui consultoria fiscal. Guarde os comprovantes (Belege) e, em caso de dúvida, confira com um Steuerberater ou um Lohnsteuerhilfeverein.":"Dies ordnet deine Buchungen und ersetzt keine Steuerberatung. Bewahre die Belege auf und frage im Zweifel einen Steuerberater oder Lohnsteuerhilfeverein.",
-"Por categoria":"Nach Kategorie","Gastos em dinheiro vivo":"Barausgaben","Por data":"Nach Datum","Por valor":"Nach Betrag","Ordenar":"Sortieren",
+"Por categoria":"Nach Kategorie","Regras automáticas":"Automatische Regeln","Apagar regra":"Regel löschen","Regra apagada":"Regel gelöscht","mês":"Monat","meses":"Monate",
+"Nenhuma ainda. Ao trocar a categoria de um lançamento, marque “Aplicar também…” para criar uma.":"Noch keine. Wenn du die Kategorie einer Buchung änderst, aktiviere „Auch anwenden…“, um eine zu erstellen.","Gastos em dinheiro vivo":"Barausgaben","Por data":"Nach Datum","Por valor":"Nach Betrag","Ordenar":"Sortieren",
 "Toque numa categoria para filtrar":"Tippe auf eine Kategorie zum Filtern","Nenhuma entrada neste mês":"Keine Einnahmen in diesem Monat","Nenhuma saída neste mês":"Keine Ausgaben in diesem Monat",
 "Nenhum gasto em dinheiro neste mês":"Keine Barausgaben in diesem Monat","Os lançamentos aparecem aqui assim que forem adicionados.":"Die Buchungen erscheinen hier, sobald sie hinzugefügt werden.",
 "Ver todas as entradas do mês":"Alle Einnahmen des Monats anzeigen","Ver todas as saídas do mês":"Alle Ausgaben des Monats anzeigen","Ver os gastos em dinheiro vivo do mês":"Barausgaben des Monats anzeigen","Mais opções":"Weitere Optionen","Atualizar":"Aktualisieren","Nova versão do app disponível. Toque em Atualizar (↻) quando terminar.":"Neue App-Version verfügbar. Tippe auf Aktualisieren (↻), wenn du fertig bist.","+ Novo lançamento":"+ Neue Buchung","Foto de recibo":"Foto eines Belegs","Extrato PDF":"Kontoauszug (PDF)","Família Martins":"Familie Martins","Finanças":"Finanzen","Backup dos dados":"Datensicherung","arquivo JSON":"JSON-Datei","Exportar backup":"Sicherung exportieren","Importar backup":"Sicherung importieren","Importar":"Importieren",
@@ -1143,6 +1176,9 @@ const DEP=[
 [/^Não foi possível concluir \((.+)\)\.$/,"Vorgang nicht möglich ($1)."],
 [/^Crie uma nova senha para (.+)\.$/,"Lege ein neues Passwort für $1 fest."],
 
+[/^Aplicar “(.+)” também aos outros (\d+) lançamentos de “(.+)” \((\d+) (mês|meses)\) e aos próximos importados$/,(c,n,d,m)=>`„${T(c)}“ auch auf die anderen ${n} Buchungen von „${d}“ (${m} Monat${m==="1"?"":"e"}) und künftige Importe anwenden`],
+[/^Usar “(.+)” automaticamente nos próximos lançamentos de “(.+)”$/,(c,d)=>`„${T(c)}“ künftig automatisch für „${d}“ verwenden`],
+[/^Salvo e aplicado a mais (\d+) lançamentos$/,"Gespeichert und auf $1 weitere Buchungen angewendet"],[/^Atualizando (\d+)…$/,"Aktualisiere $1…"],[/^→ (.+)$/,"→ $1"],
 [/^(Entradas|Saídas|Gastos em dinheiro vivo) · (.+)$/,"$1 · $2"],[/^(\d+) lançamentos?$/,"$1 Buchung(en)"],[/^Mostrando: (.+) \((\d+)\)$/,"Angezeigt: $1 ($2)"],
 [/^(\d+) transferências? entre contas não (entra|entram) neste total\.$/,"$1 Umbuchung(en) zwischen eigenen Konten zählen nicht zu dieser Summe."],
 [/^(\d\d\/\d\d) · (.+)$/,"$1 · $2"],
@@ -1352,7 +1388,7 @@ function startData(u){stopData();authView("hidden");
   const denied=e=>{clearTimeout(timer);S.loaded=true;
     status(e&&e.code==="permission-denied"?`A conta ${u.email} ainda não tem acesso aos dados. Peça ao administrador para liberar este e-mail.`:"Seus dados não puderam ser carregados ("+((e&&e.code)||"erro")+"). Recarregue a página.",true);render()};
   unsubs.push(S.col.doc("cfg").onSnapshot(d=>{const cfg=d.exists?d.data()||{}:null;if(!cfg)return;
-    S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{}};S.cfgVersion=(S.cfgVersion||0)+1;
+    S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{},rules:cfg.rules||{}};S.cfgVersion=(S.cfgVersion||0)+1;
     if(cfg.lang&&cfg.lang!==S.lang&&!S.langTouched)setLang(cfg.lang,false);else render()},()=>{}));
   unsubs.push(S.col.onSnapshot(snap=>{
     const txs=[];S.monthIds=new Set();
@@ -1392,7 +1428,7 @@ handleAction().catch(()=>{}).finally(()=>auth.onAuthStateChanged(u=>{
 
 /* Atualização automática: compara a versão carregada com public/version.json (sem cache)
    ao voltar para o app e a cada 10 minutos; recarrega sozinho se não houver formulário aberto. */
-const APP_VERSION="2b710338ca53";
+const APP_VERSION="a6da7b10a736";
 let updPending=false;
 async function checkUpdate(){
   try{const r=await fetch("/version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const {version}=await r.json();
