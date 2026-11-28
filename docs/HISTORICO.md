@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 28/11/2026 — variações de nome e gastos × entradas
+
+- Variações do mesmo nome agora combinam (ex.: "DREWAG Stadtwerke", "DREWAG Stadtwerke Dresden" e "DREW AG - Stadtwerke Dresden"): a primeira palavra pode ser início da outra (mín. 4 letras) e a segunda palavra, se houver nas duas, precisa ser igual.
+- "Aplicar também…" só altera lançamentos do mesmo tipo (gasto com gasto, entrada com entrada): um reembolso da mesma empresa não vira despesa.
+- Observação: a conta de luz aparece como DREWAG até julho/2026 e como SachsenEnergie a partir de agosto (nomes diferentes, cada um com sua regra).
+
 ## 28/11/2026 — categoria aplicada a todos os meses e regras automáticas
 
 - Ao trocar a categoria de um lançamento, a opção (já marcada) **"Aplicar também aos outros N lançamentos de X"** atualiza o mesmo estabelecimento em todos os meses de uma vez.

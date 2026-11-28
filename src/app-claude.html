@@ -774,9 +774,12 @@ function catSelect(val,id){const s=el("select",id?{id}:{});const v=val||"Outros"
 /* ---------- mesmo estabelecimento em vários meses: categoria aplicada a todos + regra para importações futuras ---------- */
 const MSTOP=new Set(["gmbh","ag","se","kg","co","ug","mbh","ohg","ev","eg","sa","ltd","inc","und","the","der","die","das","von","fur","bei","sagt","danke","de","deu","sn","lux","luxembourg","online","shop","www","com","paypal","sepa","lastschrift","lastschrifteinzug","kartenzahlung","zahlung","ihre","rechnung","aluguel","pagamento","dresden","berlin","munchen","frankfurt","leipzig","hamburg"]);
 function merchantKey(desc){return String(desc||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\s]/g," ").split(/\s+/).filter(x=>x.length>1&&!MSTOP.has(x)).slice(0,2).join(" ")}
-function sameMerchant(ka,kb){if(!ka||!kb)return false;if(ka===kb)return true;const a=ka.split(" "),b=kb.split(" ");return a[0]===b[0]&&(a.length===1||b.length===1)}
+function sameMerchant(ka,kb){if(!ka||!kb)return false;if(ka===kb)return true;const a=ka.split(" "),b=kb.split(" ");
+  const first=a[0]===b[0]||(Math.min(a[0].length,b[0].length)>=4&&(a[0].startsWith(b[0])||b[0].startsWith(a[0])));
+  return first&&(a.length===1||b.length===1||a[1]===b[1])}
 function ruleFor(desc){const k=merchantKey(desc),r=S.cfg.rules||{};if(!k)return null;for(const[rk,c]of Object.entries(r))if(sameMerchant(k,rk)&&allCats().includes(c))return c;return null}
-function similarTx(t,desc,cat){const k=merchantKey(desc);return S.txs.filter(x=>x.id!==t.id&&x.category!==cat&&sameMerchant(merchantKey(x.desc),k))}
+function similarTx(t,desc,cat,sign){const k=merchantKey(desc),sg=sign!=null?sign:Math.sign(t.amount||-1);
+  return S.txs.filter(x=>x.id!==t.id&&x.category!==cat&&Math.sign(x.amount)===sg&&sameMerchant(merchantKey(x.desc),k))}
 async function setCategoryFor(list,cat){const legacy=list.filter(x=>x._legacy),cur=list.filter(x=>!x._legacy);
   for(const x of legacy)await putTx({...x,category:cat,updatedAt:Date.now()},x.id,x);
   const by={};for(const x of cur)(by[mkey(x.date)]=by[mkey(x.date)]||{})[x.id]={category:cat,updatedAt:Date.now()};
@@ -796,10 +799,10 @@ function openTxForm(t){
   const applyTxt=el("span",{});
   const applyRow=el("label",{class:"wide",for:"fApplyAll",hidden:true,style:"display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);background:var(--accent-soft);padding:10px 12px;border-radius:12px;cursor:pointer"},applyCb,applyTxt);
   const refreshApply=()=>{if(isNew||!S.col){applyRow.hidden=true;return}
-    const sim=similarTx(t,desc.value||t.desc,cat.value);const months=new Set(sim.map(x=>x.date.slice(0,7))).size;
+    const sim=similarTx(t,desc.value||t.desc,cat.value,kind.value==="out"?-1:1);const months=new Set(sim.map(x=>x.date.slice(0,7))).size;
     const changed=cat.value!==t.category;applyRow.hidden=!changed||(!sim.length&&!merchantKey(desc.value||t.desc));
     applyTxt.textContent=sim.length?`Aplicar “${T(cat.value)}” também aos outros ${sim.length} lançamentos de “${desc.value||t.desc}” (${months} ${months===1?"mês":"meses"}) e aos próximos importados`:`Usar “${T(cat.value)}” automaticamente nos próximos lançamentos de “${desc.value||t.desc}”`};
-  cat.addEventListener("change",refreshApply);desc.addEventListener("input",refreshApply);
+  cat.addEventListener("change",refreshApply);desc.addEventListener("input",refreshApply);kind.addEventListener("change",refreshApply);
   const body=el("div",{class:"formgrid"},f("Tipo",kind),f("Valor",amt),f("Data",date),f("Conta",acc),f("Descrição",desc,true),f("Categoria",cat,true),applyRow,err);
   if(t.items&&t.items.length){body.append(el("div",{class:"wide"},el("div",{class:"muted",text:"Itens do recibo"}),
     el("div",{class:"num","data-notr":"",style:"font-size:12px;color:var(--ink-2)"},...t.items.map(i=>el("div",{class:"rowflex"},el("span",{text:i.name}),el("span",{text:i.price!=null?fmt(+i.price):""}))))))}
@@ -815,7 +818,7 @@ function openTxForm(t){
     if(t.items)rec.items=t.items;rec.hash=hashTx(rec);rec.updatedAt=Date.now();if(isNew)rec.createdAt=Date.now();
     save.disabled=true;
     try{if(isNew){await putTx(rec,newId());toast("Lançado");close();return}
-      const sim=(!applyRow.hidden&&applyCb.checked)?similarTx(t,rec.desc,rec.category):[];const learn=!applyRow.hidden&&applyCb.checked;
+      const sim=(!applyRow.hidden&&applyCb.checked)?similarTx(t,rec.desc,rec.category,Math.sign(rec.amount)):[];const learn=!applyRow.hidden&&applyCb.checked;
       await putTx({...t,...rec},t.id,t);
       if(sim.length){save.textContent="Atualizando "+sim.length+"…";await setCategoryFor(sim,rec.category)}
       if(learn){const k=merchantKey(rec.desc);if(k){const rules={...(S.cfg.rules||{})};for(const rk of Object.keys(rules))if(sameMerchant(k,rk))delete rules[rk];rules[k]=rec.category;await saveCfg({rules})}}

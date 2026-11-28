@@ -40,7 +40,7 @@ Gravações usam `set(..., {merge: true})` no documento do mês; excluir um lan�
 ## Regras automáticas de categoria
 
 - `users/{uid}/data/cfg.rules`: mapa `{ chaveDoEstabelecimento: categoria }`.
-- Chave = até 2 palavras da descrição em minúsculas, sem acentos, números, pontuação e palavras genéricas (`merchantKey`); duas chaves combinam se forem iguais ou se uma tiver 1 palavra igual à primeira da outra (`sameMerchant`).
+- Chave = até 2 palavras da descrição em minúsculas, sem acentos, números, pontuação e palavras genéricas (`merchantKey`); duas chaves combinam se forem iguais, ou se a primeira palavra de uma for igual ou início da outra (mín. 4 letras) e, quando ambas têm segunda palavra, ela for igual (`sameMerchant`). Só lançamentos do mesmo sinal (gasto/entrada) são alterados juntos.
 - Aplicadas em `cleanTx` (importação de PDF/foto) e ao digitar a descrição de um lançamento manual. Transferências não são sobrescritas.
 
 ## Regras de negócio importantes
