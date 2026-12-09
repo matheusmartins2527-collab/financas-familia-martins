@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 09/12/2026 — logo da marca
+
+- Logo **MM em alta** (proposta A) aplicado na barra lateral, topo do celular, tela de login, aba do navegador e ícone da tela inicial.
+- Arquivos da marca em `brand/` (SVG e PNG, com e sem nome, fundo claro e escuro).
+
 ## 09/12/2026 — gráficos de evolução e Renda fixa
 
 - Gráfico **Evolução** na aba Investimentos: valor × investido ao longo do tempo (área verde = rendimento, vermelha = perda), carteira inteira ou cada investimento, períodos 1M, 3M, 6M, 1A e Tudo.

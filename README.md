@@ -32,6 +32,7 @@ functions/              Tarefas agendadas no Google Cloud (preços, Sparplan, pa
 firestore.rules         Regras de segurança do banco
 firebase.json           Configuração de hosting e Firestore
 docs/                   Documentação
+brand/                  Logo e arquivos da marca (ver brand/README.md)
 ```
 
 ## Comandos mais usados

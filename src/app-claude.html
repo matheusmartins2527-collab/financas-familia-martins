@@ -82,6 +82,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rail .l,.sidebrand{display:none}
 .brand{display:flex;flex-direction:column;gap:1px}
 .brand .eyebrow{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.02em}
+.brand .eyebrow{display:flex;align-items:center;gap:8px}
+.hlogo{flex:none;width:20px;height:20px;border-radius:5px}
+@media (max-width:760px){.hlogo{width:30px;height:30px}}
 .titlerow{display:flex;align-items:baseline;gap:10px;min-width:0}
 .hactions{display:none;gap:8px;flex-wrap:wrap}
 .hmenu{display:flex;align-items:center;gap:8px}
@@ -329,7 +332,7 @@ main{display:grid;gap:14px;padding-top:14px}
 </style>
 
 <nav class="tabs rail" role="tablist" aria-label="Seções">
-  <div class="sidebrand" aria-hidden="true"><svg viewBox="0 0 64 64" width="34" height="34"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset="1" stop-color="#0060df"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#sbg)"/><path d="M16 44V30M26 44V22M36 44V34M46 44V18" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><div><b>Finanças</b><small>Família Martins</small></div></div>
+  <div class="sidebrand" aria-hidden="true"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mmgSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset="1" stop-color="#4b2fd6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#mmgSide)"/><path d="M11 45 V22 L19 33 L27 22 V40 L35 28 L43 37 L51 18" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="18" r="4.2" fill="#7cf0c8"/></svg><div><b>Finanças</b><small>Família Martins</small></div></div>
   <button role="tab" data-view="painel" aria-selected="true" title="Painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></svg><span class="s">Painel</span><span class="l">Painel</span></button>
   <button role="tab" data-view="lancamentos" aria-selected="false" title="Lançamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg><span class="s">Lançam.</span><span class="l">Lançamentos</span></button>
   <button role="tab" data-view="importar" aria-selected="false" title="Adicionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="s">Adicionar</span><span class="l">Adicionar</span></button>
@@ -339,7 +342,7 @@ main{display:grid;gap:14px;padding-top:14px}
 </nav>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><span class="eyebrow">Finanças Família Martins</span><div class="titlerow"><h1 id="viewTitle">Painel</h1><span class="who" id="who"></span></div></div>
+    <div class="brand"><span class="eyebrow"><svg class="hlogo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><defs><linearGradient id="mmgTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset="1" stop-color="#4b2fd6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#mmgTop)"/><path d="M11 45 V22 L19 33 L27 22 V40 L35 28 L43 37 L51 18" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="18" r="4.2" fill="#7cf0c8"/></svg><span>Finanças Família Martins</span></span><div class="titlerow"><h1 id="viewTitle">Painel</h1><span class="who" id="who"></span></div></div>
     <div class="month" id="monthStep" role="group" aria-label="Mês">
       <button id="prevM" aria-label="Mês anterior">‹</button>
       <span id="monthLbl" class="num"></span>
