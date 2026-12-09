@@ -28,6 +28,12 @@ Depois da publicação, atualize `docs/HISTORICO.md` e faça commit.
 
 - Gemini `gemini-3.5-flash` em `europe-west3`, via Firebase AI Logic (função `makeAI` em `tools/build_firebase.py`). Detalhes em `docs/ARQUITETURA.md`.
 
+## Investimentos
+
+- Tarefas agendadas em `functions/` (lógica em `functions/lib.js`); publicar com `firebase deploy --only functions` (rode `npm install` em `functions/` antes). Detalhes em `docs/ARQUITETURA.md`.
+- Testar código das funções aqui exige `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` (o `fetch` do Node não usa o proxy por padrão).
+- O panorama é informativo, nunca recomendação personalizada; manter o aviso na tela.
+
 ## Dados e segurança
 
 - Firestore: `users/{uid}/data/cfg` e `users/{uid}/data/m{AAAA-MM}` (um documento por mês). Lista de acesso em `admin/members` (campo `emails`).

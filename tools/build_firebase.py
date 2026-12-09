@@ -138,7 +138,11 @@ function makeAI(){
   f.json=call;
   f.limits=async()=>({maxPromptBytes:400000,images:{maxCount:8,maxInputBytes:7000000,mediaTypes:["image/jpeg","image/png","image/webp","image/heic","image/heif"]}});
   return f}
-S.sample=makeAI();$("#btnCsv").hidden=false;
+S.sample=makeAI();
+/* carteira de investimentos: merge no Firestore (null apaga o campo) */
+const fbDel=v=>{if(v===null)return firebase.firestore.FieldValue.delete();if(v&&typeof v==="object"&&!Array.isArray(v)){const o={};for(const[k,x]of Object.entries(v))o[k]=fbDel(x);return o}return v};
+S.fbMerge=(id,patch)=>S.col.doc(id).set({kind:id,...fbDel(patch)},{merge:true});
+S.market={};$("#btnCsv").hidden=false;
 let unsubs=[],authMode="login";
 const aErr=(m,ok)=>{const e=$("#authErr");e.textContent=m||"";e.hidden=!m;e.className="notice "+(ok?"ok":"err")};
 function authView(mode,u){ // mode: login | signup | verify | hidden
@@ -186,19 +190,20 @@ $("#vResend").onclick=async()=>{try{auth.languageCode=S.lang==="de"?"de":"pt";aw
 $("#vDone").onclick=async()=>{const u=auth.currentUser;if(!u)return;await u.reload();if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);aErr("");startData(auth.currentUser)}else aErr("O e-mail ainda não foi confirmado. Abra o link que enviamos e tente de novo.")};
 $("#vOut").onclick=()=>auth.signOut();
 $("#btnLogout").onclick=()=>auth.signOut();
-function stopData(){unsubs.forEach(f=>{try{f()}catch{}});unsubs=[];S.col=null;S.txs=[];S.loaded=false;S.uid=null;render()}
+function stopData(){unsubs.forEach(f=>{try{f()}catch{}});unsubs=[];S.col=null;S.txs=[];S.inv=null;S.invExists=false;S.market={};S.loaded=false;S.uid=null;render()}
 function startData(u){stopData();authView("hidden");
   S.uid=u.uid;$("#who").textContent="de "+((u.displayName||u.email||"").split(/[ @]/)[0]);
   S.col=fdb.collection("users").doc(u.uid).collection("data");
   const timer=setTimeout(()=>{if(!S.loaded)status("Ainda não consegui carregar seus dados. Verifique a conexão; a página continua tentando.")},10000);
   const denied=e=>{clearTimeout(timer);S.loaded=true;
     status(e&&e.code==="permission-denied"?`A conta ${u.email} ainda não tem acesso aos dados. Peça ao administrador para liberar este e-mail.`:"Seus dados não puderam ser carregados ("+((e&&e.code)||"erro")+"). Recarregue a página.",true);render()};
+  for(const k of["prices","panorama_week","panorama_month"])unsubs.push(fdb.doc("market/"+k).onSnapshot(d=>{S.market={...S.market,[k]:d.exists?d.data():null};if(S.view==="invest")render()},()=>{}));
   unsubs.push(S.col.doc("cfg").onSnapshot(d=>{const cfg=d.exists?d.data()||{}:null;if(!cfg)return;
     S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{},rules:cfg.rules||{}};S.cfgVersion=(S.cfgVersion||0)+1;
     if(cfg.lang&&cfg.lang!==S.lang&&!S.langTouched)setLang(cfg.lang,false);else render()},()=>{}));
   unsubs.push(S.col.onSnapshot(snap=>{
     const txs=[];S.monthIds=new Set();
-    for(const d of snap.docs){const v=d.data()||{};if(d.id==="cfg"||v.kind!=="month")continue;S.monthIds.add(d.id);
+    for(const d of snap.docs){const v=d.data()||{};if(d.id==="inv"){S.inv=v;S.invExists=true;continue}if(d.id==="cfg"||v.kind!=="month")continue;S.monthIds.add(d.id);
       for(const[id,t]of Object.entries(v.tx||{})){if(t&&validISO(t.date))txs.push({...t,id,amount:+t.amount||0})}}
     txs.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
     S.txs=txs;S.txVer=(S.txVer||0)+1;

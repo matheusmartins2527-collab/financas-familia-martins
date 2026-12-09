@@ -15,6 +15,12 @@ service cloud.firestore {
         && request.auth.token.email.lower() in get(members).data.emails;
     }
 
+    // Preços e panorama gerados pelas tarefas agendadas (só o servidor grava).
+    match /market/{doc} {
+      allow read: if isMember();
+      allow write: if false;
+    }
+
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid && isMember();
     }

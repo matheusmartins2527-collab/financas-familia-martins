@@ -16,6 +16,7 @@ Controle financeiro da família: lançamentos do banco e em dinheiro, gráficos,
 | Adicionar | Extratos PDF e fotos de recibos lidos pelo Gemini 3.5 Flash (Firebase AI Logic, processado em Frankfurt), revisão antes de lançar, lançamento manual. |
 | Orçamentos | Categorias editáveis (gastos/ganhos), limite mensal por categoria, backup JSON (exportar/importar). |
 | Ano | Totais do ano, por categoria e mês a mês; grupos da Steuererklärung (Werbungskosten etc.); CSV em formato alemão. |
+| Investimentos | Carteira (Trade Republic) com preços diários, resultado, Sparplans registrados sozinhos, prints/comprovantes lidos por IA, vendas, dividendos e juros, Sparer-Pauschbetrag; panorama de mercado semanal e mensal gerado por IA com pesquisa no Google. |
 | Idiomas | Português e alemão (botão PT/DE). |
 
 ## Estrutura do repositório
@@ -27,6 +28,7 @@ public/                 Site publicado no Firebase Hosting (gerado — não edit
   manifest.webmanifest  Para "Adicionar à tela inicial"
 src/app-claude.html     Fonte principal do app (versão claude.ai, artefato)
 tools/build_firebase.py Gera public/index.html a partir de src/app-claude.html
+functions/              Tarefas agendadas no Google Cloud (preços, Sparplan, panorama)
 firestore.rules         Regras de segurança do banco
 firebase.json           Configuração de hosting e Firestore
 docs/                   Documentação

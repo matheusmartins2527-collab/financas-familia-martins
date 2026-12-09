@@ -13,6 +13,12 @@ python3 tools/build_firebase.py src/app-claude.html public/index.html
 firebase deploy --only hosting
 ```
 
+Para publicar também as tarefas do Google Cloud (pasta `functions/`; rode `npm install` dentro dela antes):
+
+```bash
+firebase deploy --only functions
+```
+
 Para publicar também as regras de segurança:
 
 ```bash

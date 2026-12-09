@@ -1,0 +1,12 @@
+{
+  "name": "financas-functions",
+  "private": true,
+  "description": "Tarefas agendadas: preços diários, Sparplan automático e panorama de investimentos",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": {
+    "@google/genai": "3.6.1",
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0"
+  }
+}

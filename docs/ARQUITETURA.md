@@ -56,6 +56,31 @@ Gravações usam `set(..., {merge: true})` no documento do mês; excluir um lan�
 - Os modelos Gemini 2.5 não estão disponíveis para projetos novos; por isso o modelo é o 3.5 Flash. O Flash-Lite 3.5 não está disponível para o projeto.
 - Configuração do AI Logic (`projects/financas-familia-martins/locations/global/config`): `trafficFilter.firebaseAuthRequired = true`. APIs ativadas: `firebasevertexai.googleapis.com`, `aiplatform.googleapis.com` (e `generativelanguage.googleapis.com`, não usada: exige créditos pré-pagos no AI Studio).
 
+## Investimentos
+
+**Dados por pessoa** (`users/{uid}/data/inv`):
+
+```
+assets: { <id>: { name, isin, type: etf|stock|crypto|other, ticker, tickerError } }
+ops:    { <id>: { type: buy|sell|div|interest, asset, date, amount, qty, price, fee, tax, source: manual|comprovante|inicial|sparplan, estimated, plan } }
+plans:  { <id>: { asset, amount, day, start, active } }
+```
+
+**Dados globais** (só o servidor grava; leitura para membros): `market/prices` (cotações em EUR + 6 meses de fechamento), `market/panorama_week`, `market/panorama_month`, histórico em `market_history/`.
+
+**Tarefas no Google Cloud** (`functions/`, Cloud Functions 2ª geração, `europe-west3`):
+
+| Função | Quando | O que faz |
+|---|---|---|
+| `atualizarPrecos` | todo dia 22:30 (Berlim) | descobre o símbolo pelo ISIN (Yahoo Finance, prefere Xetra/EUR), busca preços, converte para EUR, lança os Sparplans do mês como "estimado" |
+| `carteiraAlterada` | quando `inv` muda | faz o mesmo na hora para aquela carteira, só se houver pendência |
+| `panoramaSemanal` | segunda 07:00 | Gemini 3.5 Flash + pesquisa no Google → panorama da semana (perfil moderado); repete se vier sem fontes |
+| `panoramaMensal` | dia 1º 07:00 | idem, panorama do mês |
+
+Rodar uma tarefa na hora: `gcloud scheduler jobs run firebase-schedule-panoramaSemanal-europe-west3 --location europe-west3`.
+
+Cálculos no app: custo médio por ativo; venda gera ganho realizado; Sparer-Pauschbetrag usado = ganhos realizados no ano + dividendos + juros (estimativa simples, sem Teilfreistellung/Vorabpauschale). A categoria **Investimentos** (dinheiro enviado à corretora) fica fora dos gastos e aparece no Painel como "investido no mês".
+
 ## Duas versões do mesmo app
 
 - `src/app-claude.html` é a versão que roda como artefato na claude.ai (login pela conta claude.ai, leitura de PDF/foto pelo Claude embutido).

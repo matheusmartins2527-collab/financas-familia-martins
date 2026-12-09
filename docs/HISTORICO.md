@@ -1,5 +1,17 @@
 # Histórico de mudanças
 
+## 09/12/2026 — aba Investimentos e barra lateral no celular
+
+- **Barra vertical à esquerda também no celular** (antes ficava embaixo).
+- Nova aba **Investimentos**: valor atual, investido, resultado, rendimentos no ano; carteira com divisão por tipo; Sparplans; Sparer-Pauschbetrag; histórico de operações.
+- **Prints e comprovantes** da Trade Republic (imagem ou PDF) lidos pelo Gemini, com revisão antes de salvar; posições existentes entram como "posição inicial".
+- **Sparplan automático**: lançado todo mês com o preço de fechamento (estimado); o comprovante substitui a estimativa.
+- **Panorama de mercado** semanal (segunda 07:00) e mensal (dia 1º 07:00) gerado no Google Cloud pelo Gemini com pesquisa no Google, perfil moderado, com fontes e aviso de que não é recomendação.
+- Preços diários (22:30) do Yahoo Finance em EUR, preferindo Xetra (ex.: VWCE.DE, SXR8.DE, NVD.DE, BTC-EUR).
+- Nova categoria **Investimentos** (transferências para a corretora) fora dos gastos; Painel mostra "investido no mês".
+- Ambiente na nuvem próprio do projeto (`financas-familia-martins`) com os endereços do Firebase e do Yahoo Finance.
+- Testado: tela com dados simulados (PC e celular), panorama real com 12 fontes, e na nuvem uma carteira de teste teve símbolo, preço e Sparplan lançados sozinhos (apagada depois).
+
 ## 28/11/2026 — variações de nome e gastos × entradas
 
 - Variações do mesmo nome agora combinam (ex.: "DREWAG Stadtwerke", "DREWAG Stadtwerke Dresden" e "DREW AG - Stadtwerke Dresden"): a primeira palavra pode ser início da outra (mín. 4 letras) e a segunda palavra, se houver nas duas, precisa ser igual.
