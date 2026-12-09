@@ -7,9 +7,11 @@
 <meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-mm.svg" type="image/svg+xml">
+<link rel="icon" href="icon-mm-180.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-mm-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Finanças Família Martins</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1831,7 +1833,7 @@ handleAction().catch(()=>{}).finally(()=>auth.onAuthStateChanged(u=>{
 
 /* Atualização automática: compara a versão carregada com public/version.json (sem cache)
    ao voltar para o app e a cada 10 minutos; recarrega sozinho se não houver formulário aberto. */
-const APP_VERSION="eeb3d60a023f";
+const APP_VERSION="adef6b1fb99d";
 let updPending=false;
 async function checkUpdate(){
   try{const r=await fetch("/version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const {version}=await r.json();

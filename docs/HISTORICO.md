@@ -4,6 +4,7 @@
 
 - Logo **MM em alta** (proposta A) aplicado na barra lateral, topo do celular, tela de login, aba do navegador e ícone da tela inicial.
 - Arquivos da marca em `brand/` (SVG e PNG, com e sem nome, fundo claro e escuro).
+- Ícones renomeados para `icon-mm*` para o Safari não reaproveitar o ícone antigo em cache. No iPhone, o ícone da tela inicial só muda apagando o atalho e adicionando de novo.
 
 ## 09/12/2026 — gráficos de evolução e Renda fixa
 

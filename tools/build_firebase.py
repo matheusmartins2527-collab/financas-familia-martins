@@ -39,9 +39,11 @@ shell_head='''<!doctype html>
 <meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-mm.svg" type="image/svg+xml">
+<link rel="icon" href="icon-mm-180.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-mm-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 '''
 s=shell_head+head+'\n</head>\n<body>\n'+body+'\n</body>\n</html>\n'

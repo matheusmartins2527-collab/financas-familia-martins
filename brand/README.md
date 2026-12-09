@@ -13,4 +13,4 @@ Logo **MM em alta**: as duas letras M (Matheus Martins) desenhadas por uma únic
 
 **Cores:** gradiente `#3d9bff` → `#4b2fd6`, linha branca `#ffffff`, ponto `#7cf0c8`. **Fonte:** Inter (700 no nome, 600 com espaçamento no subtítulo).
 
-No app: barra lateral, topo do celular, tela de login, aba do navegador (`public/icon.svg`) e ícone da tela inicial (`public/icon-180.png`, `public/icon-512.png`).
+No app: barra lateral, topo do celular, tela de login, aba do navegador (`public/icon-mm.svg`) e ícone da tela inicial (`public/icon-mm-180.png`, `public/icon-mm-512.png`).
