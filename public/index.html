@@ -336,6 +336,11 @@ main{display:grid;gap:14px;padding-top:14px}
 .taxcard .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 2px}
 .taxcard span{font-size:12px;color:var(--ink-3)}
 .taxdet{margin-top:14px}
+.chartsel{background:var(--surface-2);border:1px solid transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;max-width:220px}
+.istats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:2px 0 10px}
+.istats div{background:var(--surface-2);border-radius:12px;padding:8px 10px}
+.istats span{display:block;font-size:11px;color:var(--ink-3)}
+.istats b{font-size:15px;font-variant-numeric:tabular-nums}
 .allocbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--surface-2);gap:2px}
 .allocbar i{display:block;height:100%}
 .pan-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -511,6 +516,14 @@ main{display:grid;gap:14px;padding-top:14px}
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-inv="plan">+ Cadastrar Sparplan</button><button class="btn" type="button" data-inv="print">Enviar print ou comprovante</button></div>
     </section>
     <section class="panel dt-hide" id="iTools"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-inv="print">Enviar print ou comprovante</button><button class="btn" type="button" data-inv="manual">+ Operação manual</button><button class="btn" type="button" data-inv="plan">+ Sparplan</button></div></section>
+    <section class="panel">
+      <div class="rowflex" style="margin-bottom:6px"><h2 style="margin:0">Evolução</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="iChartAsset" aria-label="Investimento" class="chartsel"><option value="">Carteira inteira</option></select>
+        <div class="seg" id="iRange" role="group" aria-label="Período"><button type="button" data-r="30" aria-pressed="false">1M</button><button type="button" data-r="91" aria-pressed="false">3M</button><button type="button" data-r="182" aria-pressed="true">6M</button><button type="button" data-r="365" aria-pressed="false">1A</button><button type="button" data-r="0" aria-pressed="false">Tudo</button></div></div></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Valor</span><span><i style="background:var(--ink-3)"></i>Investido</span><span id="iChartRes" class="num"></span></div>
+      <div class="chartbox"><canvas id="cInv" role="img" aria-label="Evolução do valor e do investido"></canvas></div>
+      <div id="iChartEmpty" class="empty" hidden></div>
+    </section>
     <section class="panel">
       <div class="rowflex" style="margin-bottom:10px"><h2 style="margin:0">Panorama</h2><div class="seg" id="panSeg" role="group" aria-label="Período"><button type="button" data-k="week" aria-pressed="true">Semana</button><button type="button" data-k="month" aria-pressed="false">Mês</button></div></div>
       <div id="iPanorama"></div>
@@ -1177,7 +1190,10 @@ const DE={
 "Associe cada categoria a um grupo da declaração alemã. O total de cada grupo no ano aparece abaixo, pronto para conferir ao preencher no ELSTER. Dica: crie categorias próprias como “Material de trabalho” ou “Doações” para separar o que é dedutível.":"Ordne jede Kategorie einer Gruppe der Steuererklärung zu. Die Jahressumme jeder Gruppe steht unten, zum Abgleich beim Ausfüllen in ELSTER. Tipp: Lege eigene Kategorien wie „Arbeitsmittel“ oder „Spenden“ an, um Absetzbares zu trennen.",
 "Associar categorias aos grupos":"Kategorien den Gruppen zuordnen","Só gastos entram nos grupos.":"Nur Ausgaben fließen in die Gruppen ein.","Salvar grupos":"Gruppen speichern","Grupos salvos":"Gruppen gespeichert",
 "Isto organiza os seus lançamentos e não substitui consultoria fiscal. Guarde os comprovantes (Belege) e, em caso de dúvida, confira com um Steuerberater ou um Lohnsteuerhilfeverein.":"Dies ordnet deine Buchungen und ersetzt keine Steuerberatung. Bewahre die Belege auf und frage im Zweifel einen Steuerberater oder Lohnsteuerhilfeverein.",
-"Por categoria":"Nach Kategorie","Investimentos":"Geldanlage","Invest.":"Anlage","Valor atual":"Aktueller Wert","Investido":"Investiert","Resultado":"Ergebnis","Rendimentos no ano":"Erträge im Jahr","Resumo dos investimentos":"Übersicht der Anlagen",
+"Por categoria":"Nach Kategorie","Investimentos":"Geldanlage","Invest.":"Anlage","Renda fixa":"Anleihen/Zins","Evolução":"Entwicklung","Carteira inteira":"Gesamtes Depot","Investimento":"Anlage","Valor":"Wert",
+"Evolução do valor e do investido":"Entwicklung von Wert und Einsatz","O gráfico aparece com o primeiro aporte":"Das Diagramm erscheint mit der ersten Einzahlung","Cadastre um Sparplan ou envie um comprovante.":"Lege einen Sparplan an oder lade eine Abrechnung hoch.",
+"Ainda há poucos dados":"Noch wenige Daten","O gráfico ganha pontos a cada dia de cotação.":"Das Diagramm wächst mit jedem Handelstag.","Preço médio":"Durchschnittspreis","Dividendos e juros":"Dividenden und Zinsen","Evolução do ativo":"Entwicklung der Anlage",
+"O gráfico aparece quando houver cotações.":"Das Diagramm erscheint, sobald Kurse vorliegen.","Tudo":"Alles","Valor atual":"Aktueller Wert","Investido":"Investiert","Resultado":"Ergebnis","Rendimentos no ano":"Erträge im Jahr","Resumo dos investimentos":"Übersicht der Anlagen",
 "Começando do zero":"Neustart","Cadastre o seu Sparplan para o app registrar os aportes sozinho todo mês. Os investimentos que você já tem (ações, ETFs, cripto) podem entrar quando quiser: é só enviar um print da carteira ou dos comprovantes da Trade Republic.":"Lege deinen Sparplan an, damit die App die monatlichen Einzahlungen selbst bucht. Bestehende Anlagen (Aktien, ETFs, Krypto) kannst du jederzeit ergänzen: einfach einen Screenshot des Depots oder die Abrechnungen von Trade Republic hochladen.",
 "+ Cadastrar Sparplan":"+ Sparplan anlegen","Enviar print ou comprovante":"Screenshot oder Abrechnung hochladen","+ Operação manual":"+ Manuelle Buchung","+ Sparplan":"+ Sparplan","Panorama":"Marktüberblick","Período":"Zeitraum","Semana":"Woche","Mês":"Monat",
 "Carteira":"Depot","Sparplans":"Sparpläne","Imposto · Sparer-Pauschbetrag":"Steuer · Sparer-Pauschbetrag","Operações":"Transaktionen","compras, vendas, dividendos e juros":"Käufe, Verkäufe, Dividenden und Zinsen",
@@ -1246,7 +1262,7 @@ const DEP=[
 [/^Não foi possível concluir \((.+)\)\.$/,"Vorgang nicht möglich ($1)."],
 [/^Crie uma nova senha para (.+)\.$/,"Lege ein neues Passwort für $1 fest."],
 
-[/^preços de (.+)$/,"Kurse vom $1"],[/^aportado este mês: (.+)$/,"diesen Monat eingezahlt: $1"],[/^([+-]?[\d.,]+)% sobre o investido$/,"$1 % auf das Investierte"],[/^dividendos e juros em (\d{4})$/,"Dividenden und Zinsen $1"],
+[/^preços de (.+)$/,"Kurse vom $1"],[/^médio (.+)$/,"Ø $1"],[/^Resultado: (.+)$/,"Ergebnis: $1"],[/^aportado este mês: (.+)$/,"diesen Monat eingezahlt: $1"],[/^([+-]?[\d.,]+)% sobre o investido$/,"$1 % auf das Investierte"],[/^dividendos e juros em (\d{4})$/,"Dividenden und Zinsen $1"],
 [/^([\d.,]+) cotas$/,"$1 Anteile"],[/^preço (.+)$/,"Kurs $1"],[/^aguardando preço: (.+)$/,"wartet auf Kurs: $1"],[/^todo dia (\d+)$/,"jeden $1."],[/^pausado · dia (\d+)$/,"pausiert · $1."],[/^Usado em (\d{4})$/,"Genutzt $1"],
 [/^Dividendos e juros (.+) · ganhos realizados (.+?)( · imposto retido (.+))?$/,(a,b,c,d)=>`Dividenden und Zinsen ${a} · realisierte Gewinne ${b}`+(d?` · einbehaltene Steuer ${d}`:"")],[/^gerado em (.+)$/,"erstellt am $1"],[/^risco (.+)$/,(r)=>"Risiko "+({baixo:"niedrig","médio":"mittel",alto:"hoch"}[r]||r)],
 [/^Fontes \((\d+)\)$/,"Quellen ($1)"],[/^Último preço: (.+) em (\S+)( \((.+)% no dia\))?$/,(p,d,x,c)=>`Letzter Kurs: ${p} am ${d}`+(c?` (${c} % am Tag)`:"")],[/^Salvar (\d+)$/,"$1 speichern"],[/^(\d+) itens encontrados$/,"$1 Einträge gefunden"],[/^(\d+) operações salvas$/,"$1 Transaktionen gespeichert"],[/^Lendo (.+)…$/,"$1 wird gelesen…"],
@@ -1380,11 +1396,11 @@ $("#btnYearSum").onclick=()=>{const by={};for(const t of S.yList||[]){const c=t.
 /* ---------- investimentos (Trade Republic etc.) ----------
    users/{uid}/data/inv = { assets:{id:{name,isin,type,ticker,symbol}}, ops:{id:{type,asset,date,amount,qty,price,fee,tax,source,estimated,plan}}, plans:{id:{asset,amount,day,start,active}} }
    Preços e panorama vêm de market/* (gerados pelas tarefas agendadas do Firebase). */
-const INV_TYPES={etf:"ETF",stock:"Ação",crypto:"Cripto",other:"Outro",cash:"Conta"};
+const INV_TYPES={etf:"ETF",bond:"Renda fixa",stock:"Ação",crypto:"Cripto",other:"Outro",cash:"Conta"};
 const OP_TYPES={buy:"Compra",sell:"Venda",div:"Dividendo",interest:"Juros"};
 const FREIBETRAG=1000;
 const pctf=v=>(v>0?"+":"")+v.toLocaleString(L(),{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
-const INV_ICON={etf:"ETF",stock:"AÇ",crypto:"₿",other:"•",cash:"€"};
+const INV_ICON={etf:"ETF",bond:"RF",stock:"AÇ",crypto:"₿",other:"•",cash:"€"};
 const invNew=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 async function invWrite(patch){
   if(!S.col)throw{message:"Entre na sua conta para salvar."};
@@ -1427,14 +1443,14 @@ function renderInvest(){
   if(!c.rows.length)hb.append(el("div",{class:"empty"},el("b",{text:"Nenhum ativo ainda"}),"Envie o print de uma compra ou da sua carteira, ou cadastre um Sparplan."));
   const tot=c.rows.reduce((a,r)=>a+r.value,0)||1;const byType={};
   for(const r of c.rows){byType[r.a.type||"other"]=(byType[r.a.type||"other"]||0)+r.value;
-    const sub=[];if(r.qty>1e-9)sub.push(r.qty.toLocaleString(L(),{maximumFractionDigits:6})+" cotas");if(r.price)sub.push("preço "+fmt(r.price)+(r.date?" ("+r.date.slice(8,10)+"/"+r.date.slice(5,7)+")":""));
+    const sub=[];if(r.qty>1e-9){sub.push(r.qty.toLocaleString(L(),{maximumFractionDigits:6})+" cotas");if(r.cost>0)sub.push("médio "+fmt(r.cost/r.qty))}if(r.price)sub.push("preço "+fmt(r.price)+(r.date?" ("+r.date.slice(8,10)+"/"+r.date.slice(5,7)+")":""));
     if(r.pending)sub.push("aguardando preço: "+fmt(r.pending));if(r.a.tickerError&&!r.a.ticker)sub.push("preço não encontrado");else if(!r.a.ticker&&r.a.type!=="cash")sub.push("buscando preço…");
     hb.append(el("button",{type:"button",class:"tx",onclick:()=>openAsset(r.id)},
       el("span",{class:"dot",text:INV_ICON[r.a.type]||"•","aria-hidden":"true","data-notr":""}),
       el("span",{class:"d"},el("b",{text:r.a.name||"(sem nome)","data-notr":""}),el("span",{text:sub.join(" · ")})),
       el("span",{class:"amt",style:"text-align:right"},el("div",{text:fmt(r.value)}),r.pl!=null?el("div",{class:r.pl<0?"neg":"pos",style:"font-size:12px",text:(r.pl>0?"+":"")+fmt(r.pl)+" ("+pctf(r.cost?r.pl/r.cost*100:0)+")"}):r.income?el("div",{class:"pos",style:"font-size:12px",text:"+"+fmt(r.income)}):null)))}
   const al=$("#iAlloc");al.replaceChildren();
-  if(c.rows.length){const bar=el("div",{class:"allocbar"}),leg=el("div",{class:"legend",style:"flex-wrap:wrap;margin:6px 0 10px"});const cols={etf:"var(--s1)",stock:"var(--s2)",crypto:"#8b5cf6",other:"var(--ink-3)",cash:"var(--pos)"};
+  if(c.rows.length){const bar=el("div",{class:"allocbar"}),leg=el("div",{class:"legend",style:"flex-wrap:wrap;margin:6px 0 10px"});const cols={etf:"var(--s1)",bond:"var(--pos)",stock:"var(--s2)",crypto:"#8b5cf6",other:"var(--ink-3)",cash:"#00b894"};
     for(const[t,v]of Object.entries(byType).sort((a,b)=>b[1]-a[1])){const pct=v/tot*100;bar.append(el("i",{style:`width:${pct.toFixed(2)}%;background:${cols[t]||"var(--ink-3)"}`}));leg.append(el("span",{},el("i",{style:"background:"+(cols[t]||"var(--ink-3)")}),T(INV_TYPES[t]||"Outro")+" "+pct.toFixed(0)+"%"))}
     al.append(bar,leg)}
   $("#iUpd").textContent=S.market===undefined?"preços disponíveis no app Firebase":"";
@@ -1458,7 +1474,58 @@ function renderInvest(){
     ob.append(el("button",{type:"button",class:"tx",onclick:()=>openInvOp(o)},el("span",{class:"dot",text:({buy:"+",sell:"−",div:"D",interest:"%"})[o.type]||"•","aria-hidden":"true","data-notr":""}),
       el("span",{class:"d"},el("b",{text:a.name,"data-notr":""}),el("span",{text:sub.join(" · ")})),el("span",{class:"amt "+(o.type==="buy"?"":"pos"),text:(o.type==="buy"?"":"+")+fmt(+o.amount||0)})))}
   renderPanorama();
+  updateInvChart();
 }
+/* evolução: valor × investido ao longo do tempo */
+S.histCache={};
+async function getHist(a){
+  if(!a||!a.ticker)return[];const key=a.ticker.replace(/\./g,"_");
+  if(S.histCache[key])return S.histCache[key];
+  const m=new Map();const q=quoteOf(a);for(const p of (q&&q.series)||[])m.set(p[0],p[1]);
+  if(S.fbGetDoc){try{const h=await S.fbGetDoc("market_hist/"+key);for(const p of (h&&h.series)||[])if(!m.has(p.d))m.set(p.d,p.v)}catch(e){}}
+  const arr=[...m.entries()].sort((x,y)=>x[0]<y[0]?-1:1);if(arr.length)S.histCache[key]=arr;return arr}
+async function invSeries(ids){
+  const assets=invAssets();const ops=invOps().filter(o=>ids.includes(o.asset)&&(o.type==="buy"||o.type==="sell"));
+  if(!ops.length)return[];
+  const hist={};for(const id of ids)hist[id]=await getHist(assets[id]);
+  const first=ops[0].date,today=todayISO();const ds=new Set([first,today]);
+  for(const id of ids)for(const[d]of hist[id])if(d>=first&&d<=today)ds.add(d);for(const o of ops)ds.add(o.date);
+  const dates=[...ds].sort();const st={};for(const id of ids)st[id]={qty:0,cost:0,pend:0,pi:0,last:null};
+  let oi=0;const out=[];
+  for(const d of dates){
+    while(oi<ops.length&&ops[oi].date<=d){const o=ops[oi++],s=st[o.asset],q=+o.qty||0,amt=+o.amount||0,fee=+o.fee||0;
+      if(o.type==="buy"){if(q>0){s.qty+=q;s.cost+=amt+fee;if(s.last==null&&o.price)s.last=+o.price}else s.pend+=amt}
+      else{const avg=s.qty>0?s.cost/s.qty:0,qs=Math.min(q,s.qty);s.qty-=qs;s.cost-=avg*qs}}
+    let val=0,inv=0;
+    for(const id of ids){const s=st[id],h=hist[id];while(s.pi<h.length&&h[s.pi][0]<=d){s.last=h[s.pi][1];s.pi++}
+      if(d===today){const q=quoteOf(assets[id]);if(q&&q.price)s.last=q.price}
+      val+=(s.qty>1e-9?(s.last!=null?s.qty*s.last:s.cost):0)+s.pend;inv+=s.cost+s.pend}
+    out.push([d,+val.toFixed(2),+inv.toFixed(2)])}
+  return out}
+function drawInvChart(canvasId,series,days,resEl){
+  if(typeof Chart==="undefined")return;
+  let pts=series;if(days>0&&pts.length){const lim=new Date(Date.now()-days*864e5).toISOString().slice(0,10);const cut=pts.filter(p=>p[0]>=lim);pts=cut.length>1?cut:pts.slice(-2)}
+  const s1=cssv("--s1"),ink3=cssv("--ink-3");
+  const o=baseOpts();o.interaction={mode:"index",intersect:false};o.scales.y.ticks.callback=shortMoney;o.scales.x.grid.display=false;o.scales.x.ticks.maxTicksLimit=6;
+  o.plugins.tooltip.callbacks.footer=items=>{const v=items[0]&&items[0].parsed.y,i=items[1]&&items[1].parsed.y;if(v==null||i==null||!i)return"";const r=v-i;return T("Resultado")+": "+(r>0?"+":"")+fmt(r)+" ("+pctf(r/i*100)+")"};
+  mk(canvasId,{type:"line",data:{labels:pts.map(p=>p[0].slice(8,10)+"/"+p[0].slice(5,7)+(days===0||days>200?"/"+p[0].slice(2,4):"")),datasets:[
+    {label:T("Valor"),data:pts.map(p=>p[1]),borderColor:s1,borderWidth:2.5,pointRadius:0,pointHoverRadius:5,cubicInterpolationMode:"monotone",fill:{target:1,above:"rgba(52,199,89,.16)",below:"rgba(255,59,48,.14)"}},
+    {label:T("Investido"),data:pts.map(p=>p[2]),borderColor:ink3,borderWidth:2,borderDash:[5,4],pointRadius:0,pointHoverRadius:4,stepped:true,fill:false}]},options:o});
+  if(resEl&&pts.length){const a=pts[0],b=pts[pts.length-1],r=b[1]-b[2];resEl.textContent=T("Resultado")+": "+(r>0?"+":"")+fmt(r)+(b[2]?" ("+pctf(r/b[2]*100)+")":"");resEl.className="num "+(r<0?"neg":r>0?"pos":"")}}
+let invRange=182,invChartSeq=0;
+document.querySelectorAll("#iRange button").forEach(b=>b.onclick=()=>{invRange=+b.dataset.r;document.querySelectorAll("#iRange button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));updateInvChart()});
+$("#iChartAsset").onchange=()=>updateInvChart();
+async function updateInvChart(){
+  const seq=++invChartSeq;const assets=invAssets();const sel=$("#iChartAsset");
+  const ids=Object.keys(assets).filter(id=>invOps().some(o=>o.asset===id&&o.type==="buy"));
+  const k=ids.join("|");if(sel.dataset.k!==k){const v=sel.value;sel.replaceChildren(el("option",{value:"",text:"Carteira inteira"}),...ids.map(id=>el("option",{value:id,text:assets[id].name,selected:id===v})));sel.dataset.k=k}
+  const empty=$("#iChartEmpty"),box=$("#cInv").parentElement;
+  if(!ids.length){empty.hidden=false;box.hidden=true;empty.replaceChildren(el("b",{text:"O gráfico aparece com o primeiro aporte"}),"Cadastre um Sparplan ou envie um comprovante.");$("#iChartRes").textContent="";return}
+  const series=await invSeries(sel.value?[sel.value]:ids);if(seq!==invChartSeq)return;
+  empty.hidden=series.length>1;box.hidden=series.length<2;
+  if(series.length<2){empty.replaceChildren(el("b",{text:"Ainda há poucos dados"}),"O gráfico ganha pontos a cada dia de cotação.");return}
+  drawInvChart("cInv",series,invRange,$("#iChartRes"))}
+
 /* panorama semanal / mensal */
 let panK="week";
 document.querySelectorAll("#panSeg button").forEach(b=>b.onclick=()=>{panK=b.dataset.k;document.querySelectorAll("#panSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===panK)));renderPanorama()});
@@ -1489,17 +1556,23 @@ function renderPanorama(){
 function assetFields(prefix,a){a=a||{};const id=k=>prefix+k;
   const name=el("input",{id:id("Name"),type:"text",value:a.name||"",placeholder:"Ex.: Vanguard FTSE All-World"});
   const isin=el("input",{id:id("Isin"),type:"text",value:a.isin||"",placeholder:"Ex.: IE00BK5BQT80",style:"text-transform:uppercase"});
-  const type=el("select",{id:id("Type")},...["etf","stock","crypto","other"].map(k=>el("option",{value:k,text:INV_TYPES[k],selected:(a.type||"etf")===k})));
+  const type=el("select",{id:id("Type")},...["etf","bond","stock","crypto","other"].map(k=>el("option",{value:k,text:INV_TYPES[k],selected:(a.type||"etf")===k})));
   return{name,isin,type,get:()=>({name:name.value.trim(),isin:isin.value.trim().toUpperCase(),type:type.value})}}
 function openAsset(id){
   const a=invAssets()[id];if(!a){if(id==="_cash")toast("Juros da conta não têm ativo para editar.");return}
   const f=assetFields("aE",a);const tick=el("input",{id:"aETick",type:"text",value:a.ticker||"",placeholder:"automático"});
   const err=el("div",{class:"notice err",hidden:true});const q=quoteOf(a);
   const fl=(l,i,w)=>el("div",{class:"field"+(w?" wide":"")},el("label",{for:i.id,text:l}),i);
-  const body=el("div",{class:"formgrid"},fl("Nome",f.name,true),fl("ISIN",f.isin),fl("Tipo",f.type),fl("Símbolo da cotação",tick,true),
+  const row=invCompute().rows.find(r=>r.id===id);
+  const stat=(l,v,c)=>el("div",{},el("span",{text:l}),el("b",{class:c||"",text:v}));
+  const stats=row?el("div",{class:"istats wide"},stat("Cotas",row.qty.toLocaleString(L(),{maximumFractionDigits:6})),stat("Preço médio",row.qty>1e-9?fmt(row.cost/row.qty):"–"),stat("Investido",fmt(row.cost+row.pending)),stat("Valor atual",fmt(row.value)),
+    stat("Resultado",row.pl!=null?(row.pl>0?"+":"")+fmt(row.pl)+" ("+pctf(row.cost?row.pl/row.cost*100:0)+")":"–",row.pl<0?"neg":row.pl>0?"pos":""),stat("Dividendos e juros",fmt(row.income),"pos")):null;
+  const chartBox=el("div",{class:"chartbox wide",style:"height:220px"},el("canvas",{id:"cAsset",role:"img","aria-label":"Evolução do ativo"}));
+  const body=el("div",{class:"formgrid"},stats,chartBox,fl("Nome",f.name,true),fl("ISIN",f.isin),fl("Tipo",f.type),fl("Símbolo da cotação",tick,true),
     el("p",{class:"muted wide",style:"margin:0",text:q?`Último preço: ${fmt(q.price)} em ${q.date}${q.changePct!=null?` (${q.changePct>0?"+":""}${q.changePct}% no dia)`:""}`:(a.tickerError?"Preço não encontrado: confira o ISIN ou informe o símbolo (ex.: VWCE.DE).":"O preço aparece depois da próxima atualização.")}),err);
   const save=el("button",{class:"btn primary",text:"Salvar"}),del=el("button",{class:"btn danger",text:"Excluir ativo"});
-  const h=modal({title:a.name||"Ativo",body,foot:[del,el("span",{style:"flex:1"}),save]});
+  const h=modal({title:a.name||"Ativo",body,wide:true,foot:[del,el("span",{style:"flex:1"}),save]});
+  invSeries([id]).then(sr=>{if(sr.length>1)drawInvChart("cAsset",sr,0,null);else chartBox.replaceChildren(el("div",{class:"empty",text:"O gráfico aparece quando houver cotações."}))});
   save.onclick=async()=>{const v=f.get();if(!v.name){err.hidden=false;err.textContent="Informe o nome.";return}
     const t=tick.value.trim().toUpperCase();const na={...a,...v,ticker:t||null};if(t!==(a.ticker||"")||v.isin!==(a.isin||"")){na.tickerError=null;if(!t)na.ticker=null}
     save.disabled=true;try{await invWrite({assets:{[id]:na}});toast("Salvo");h.close()}catch(e){save.disabled=false;err.hidden=false;err.textContent="Não foi possível salvar: "+(e.message||e.code)}};
@@ -1561,9 +1634,9 @@ function openPlan(p){
 /* print / comprovante / extrato da corretora */
 const invPrompt=()=>`Você recebe um documento ou print de uma corretora (normalmente Trade Republic, em alemão ou português): comprovante de compra/venda (Wertpapierabrechnung, Kauf, Verkauf), execução de plano de poupança (Sparplanausführung), dividendo (Dividende, Ausschüttung), juros (Zinsen), extrato de conta, extrato da carteira (Depotauszug) ou print da tela da carteira/posições.
 Extraia TODAS as operações ou posições. Responda só com JSON:
-{"itens":[{"tipo":"compra|venda|dividendo|juros|posicao","ativo":"nome do ativo","isin":"ISIN de 12 caracteres ou vazio","classe":"etf|acao|cripto|outro","data":"YYYY-MM-DD ou vazio","cotas":número ou null,"preco":preço por cota em EUR ou null,"valor":valor total em EUR (positivo),"taxa":taxa/Fremdkostenzuschlag em EUR ou 0,"imposto":imposto retido (Kapitalertragsteuer, Soli, Kirchensteuer) em EUR ou 0,"sparplan":true se for execução de Sparplan}]}
-Regras: "posicao" é para carteira atual (print da carteira ou Depotauszug) — informe cotas, preço médio de compra se aparecer (senão null) e em valor o valor investido se aparecer, senão o valor atual. Use números com ponto decimal. Cripto: use o nome da moeda (ex.: "Bitcoin"). Juros da conta: tipo "juros" e ativo "Conta Trade Republic". Se não for um documento de investimentos, responda {"itens":[]}.`;
-const CLS={etf:"etf",acao:"stock",cripto:"crypto",outro:"other"};
+{"itens":[{"tipo":"compra|venda|dividendo|juros|posicao","ativo":"nome do ativo","isin":"ISIN de 12 caracteres ou vazio","classe":"etf|renda_fixa|acao|cripto|outro","data":"YYYY-MM-DD ou vazio","cotas":número ou null,"preco":preço por cota em EUR ou null,"valor":valor total em EUR (positivo),"taxa":taxa/Fremdkostenzuschlag em EUR ou 0,"imposto":imposto retido (Kapitalertragsteuer, Soli, Kirchensteuer) em EUR ou 0,"sparplan":true se for execução de Sparplan}]}
+Regras: "posicao" é para carteira atual (print da carteira ou Depotauszug) — informe cotas, preço médio de compra se aparecer (senão null) e em valor o valor investido se aparecer, senão o valor atual. Use números com ponto decimal. Cripto: use o nome da moeda (ex.: "Bitcoin"). Classe "renda_fixa" para ETFs/fundos de títulos, money market e overnight (ex.: Xtrackers EUR Overnight Rate Swap, iShares Euro Government Bond); "etf" para ETFs de ações. Juros da conta: tipo "juros" e ativo "Conta Trade Republic". Se não for um documento de investimentos, responda {"itens":[]}.`;
+const CLS={etf:"etf",renda_fixa:"bond",rendafixa:"bond",titulo:"bond",acao:"stock",cripto:"crypto",outro:"other"};
 async function importInvFiles(files){
   if(!needAI())return;
   const b=busyModal("Lendo comprovante","Preparando…");const all=[],errs=[];
@@ -1657,7 +1730,8 @@ S.sample=makeAI();
 /* carteira de investimentos: merge no Firestore (null apaga o campo) */
 const fbDel=v=>{if(v===null)return firebase.firestore.FieldValue.delete();if(v&&typeof v==="object"&&!Array.isArray(v)){const o={};for(const[k,x]of Object.entries(v))o[k]=fbDel(x);return o}return v};
 S.fbMerge=(id,patch)=>S.col.doc(id).set({kind:id,...fbDel(patch)},{merge:true});
-S.market={};$("#btnCsv").hidden=false;
+S.market={};
+S.fbGetDoc=path=>fdb.doc(path).get().then(d=>d.exists?d.data():null);$("#btnCsv").hidden=false;
 let unsubs=[],authMode="login";
 const aErr=(m,ok)=>{const e=$("#authErr");e.textContent=m||"";e.hidden=!m;e.className="notice "+(ok?"ok":"err")};
 function authView(mode,u){ // mode: login | signup | verify | hidden
@@ -1712,7 +1786,7 @@ function startData(u){stopData();authView("hidden");
   const timer=setTimeout(()=>{if(!S.loaded)status("Ainda não consegui carregar seus dados. Verifique a conexão; a página continua tentando.")},10000);
   const denied=e=>{clearTimeout(timer);S.loaded=true;
     status(e&&e.code==="permission-denied"?`A conta ${u.email} ainda não tem acesso aos dados. Peça ao administrador para liberar este e-mail.`:"Seus dados não puderam ser carregados ("+((e&&e.code)||"erro")+"). Recarregue a página.",true);render()};
-  for(const k of["prices","panorama_week","panorama_month"])unsubs.push(fdb.doc("market/"+k).onSnapshot(d=>{S.market={...S.market,[k]:d.exists?d.data():null};if(S.view==="invest")render()},()=>{}));
+  for(const k of["prices","panorama_week","panorama_month"])unsubs.push(fdb.doc("market/"+k).onSnapshot(d=>{if(k==="prices")S.histCache={};S.market={...S.market,[k]:d.exists?d.data():null};if(S.view==="invest")render()},()=>{}));
   unsubs.push(S.col.doc("cfg").onSnapshot(d=>{const cfg=d.exists?d.data()||{}:null;if(!cfg)return;
     S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{},rules:cfg.rules||{}};S.cfgVersion=(S.cfgVersion||0)+1;
     if(cfg.lang&&cfg.lang!==S.lang&&!S.langTouched)setLang(cfg.lang,false);else render()},()=>{}));
@@ -1754,7 +1828,7 @@ handleAction().catch(()=>{}).finally(()=>auth.onAuthStateChanged(u=>{
 
 /* Atualização automática: compara a versão carregada com public/version.json (sem cache)
    ao voltar para o app e a cada 10 minutos; recarrega sozinho se não houver formulário aberto. */
-const APP_VERSION="965e3edb2051";
+const APP_VERSION="c3b9beee5669";
 let updPending=false;
 async function checkUpdate(){
   try{const r=await fetch("/version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const {version}=await r.json();

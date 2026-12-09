@@ -154,6 +154,18 @@ async function runPrices(onlyRef) {
   await db.doc("market/prices").set({ quotes: { ...(prevDoc.quotes || {}), ...quotes }, updatedAt: new Date().toISOString() });
   const allQuotes = { ...(prevDoc.quotes || {}), ...quotes };
 
+  // histórico completo por ativo (cresce todo dia; market/prices guarda só ~6 meses)
+  for (const [key, q] of Object.entries(quotes)) {
+    try {
+      const ref = db.doc(`market_hist/${key}`);
+      const old = ((await ref.get()).data() || {}).series || [];
+      const byDate = new Map(old.map(p => [p.d, p.v]));
+      for (const [d, v] of q.series) byDate.set(d, v);
+      const series = [...byDate.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([d, v]) => ({ d, v }));
+      await ref.set({ symbol: q.symbol, currency: "EUR", series, updatedAt: new Date().toISOString() });
+    } catch (e) { logger.warn("histórico", key, e.message); }
+  }
+
   // 3) Sparplans do mês
   const [y, m, d] = today.split("-").map(Number);
   const ym = today.slice(0, 7);

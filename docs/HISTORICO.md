@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## 09/12/2026 — gráficos de evolução e Renda fixa
+
+- Gráfico **Evolução** na aba Investimentos: valor × investido ao longo do tempo (área verde = rendimento, vermelha = perda), carteira inteira ou cada investimento, períodos 1M, 3M, 6M, 1A e Tudo.
+- Detalhe de cada ativo com cotas, preço médio, investido, valor atual, resultado, dividendos/juros e gráfico próprio.
+- Novo tipo **Renda fixa** (ETFs de títulos, money market, overnight) na divisão da carteira e na leitura de comprovantes.
+- Carteira mostra o **preço médio** de cada ativo; novos aportes no mesmo ativo somam cotas e custo.
+- Histórico completo de preços em `market_hist/{símbolo}` (cresce todo dia; antes só 6 meses).
+
 ## 09/12/2026 — correção: preço de criptomoedas
 
 - Bitcoin cadastrado como "Bitcoin (BTC)" pelo comprovante não achava preço (a busca tentava "BITCO-EUR"), e o app mostrava o valor de compra no lugar do atual.

@@ -61,12 +61,14 @@ Gravações usam `set(..., {merge: true})` no documento do mês; excluir um lan�
 **Dados por pessoa** (`users/{uid}/data/inv`):
 
 ```
-assets: { <id>: { name, isin, type: etf|stock|crypto|other, ticker, tickerError } }
+assets: { <id>: { name, isin, type: etf|bond|stock|crypto|other, ticker, tickerError } }
 ops:    { <id>: { type: buy|sell|div|interest, asset, date, amount, qty, price, fee, tax, source: manual|comprovante|inicial|sparplan, estimated, plan } }
 plans:  { <id>: { asset, amount, day, start, active } }
 ```
 
-**Dados globais** (só o servidor grava; leitura para membros): `market/prices` (cotações em EUR + 6 meses de fechamento), `market/panorama_week`, `market/panorama_month`, histórico em `market_history/`.
+**Dados globais** (só o servidor grava; leitura para membros): `market/prices` (cotações em EUR + 6 meses de fechamento), `market_hist/{símbolo}` (todos os fechamentos desde o primeiro dia, `series: [{d, v}]`), `market/panorama_week`, `market/panorama_month`, histórico dos panoramas em `market_history/`.
+
+Gráfico de evolução: para cada dia, soma cotas × fechamento (último disponível) de cada ativo e compara com o custo acumulado (custo médio).
 
 **Tarefas no Google Cloud** (`functions/`, Cloud Functions 2ª geração, `europe-west3`):
 

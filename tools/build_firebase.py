@@ -142,7 +142,8 @@ S.sample=makeAI();
 /* carteira de investimentos: merge no Firestore (null apaga o campo) */
 const fbDel=v=>{if(v===null)return firebase.firestore.FieldValue.delete();if(v&&typeof v==="object"&&!Array.isArray(v)){const o={};for(const[k,x]of Object.entries(v))o[k]=fbDel(x);return o}return v};
 S.fbMerge=(id,patch)=>S.col.doc(id).set({kind:id,...fbDel(patch)},{merge:true});
-S.market={};$("#btnCsv").hidden=false;
+S.market={};
+S.fbGetDoc=path=>fdb.doc(path).get().then(d=>d.exists?d.data():null);$("#btnCsv").hidden=false;
 let unsubs=[],authMode="login";
 const aErr=(m,ok)=>{const e=$("#authErr");e.textContent=m||"";e.hidden=!m;e.className="notice "+(ok?"ok":"err")};
 function authView(mode,u){ // mode: login | signup | verify | hidden
@@ -197,7 +198,7 @@ function startData(u){stopData();authView("hidden");
   const timer=setTimeout(()=>{if(!S.loaded)status("Ainda não consegui carregar seus dados. Verifique a conexão; a página continua tentando.")},10000);
   const denied=e=>{clearTimeout(timer);S.loaded=true;
     status(e&&e.code==="permission-denied"?`A conta ${u.email} ainda não tem acesso aos dados. Peça ao administrador para liberar este e-mail.`:"Seus dados não puderam ser carregados ("+((e&&e.code)||"erro")+"). Recarregue a página.",true);render()};
-  for(const k of["prices","panorama_week","panorama_month"])unsubs.push(fdb.doc("market/"+k).onSnapshot(d=>{S.market={...S.market,[k]:d.exists?d.data():null};if(S.view==="invest")render()},()=>{}));
+  for(const k of["prices","panorama_week","panorama_month"])unsubs.push(fdb.doc("market/"+k).onSnapshot(d=>{if(k==="prices")S.histCache={};S.market={...S.market,[k]:d.exists?d.data():null};if(S.view==="invest")render()},()=>{}));
   unsubs.push(S.col.doc("cfg").onSnapshot(d=>{const cfg=d.exists?d.data()||{}:null;if(!cfg)return;
     S.cfg={budgets:cfg.budgets||{},currency:cfg.currency||"EUR",categories:cfg.categories||null,tax:cfg.tax||{},rules:cfg.rules||{}};S.cfgVersion=(S.cfgVersion||0)+1;
     if(cfg.lang&&cfg.lang!==S.lang&&!S.langTouched)setLang(cfg.lang,false);else render()},()=>{}));
