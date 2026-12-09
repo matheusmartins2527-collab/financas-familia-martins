@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 09/12/2026 — correção: preço de criptomoedas
+
+- Bitcoin cadastrado como "Bitcoin (BTC)" pelo comprovante não achava preço (a busca tentava "BITCO-EUR"), e o app mostrava o valor de compra no lugar do atual.
+- Agora a identificação de cripto aceita símbolo entre parênteses, nome ou símbolo em qualquer posição (Bitcoin, BTC, XBT, Ethereum, ETH, Solana, Cardano…) e, por último, a busca de criptomoedas do Yahoo.
+- Testado com 7 variações de nome; o Bitcoin da carteira real passou a usar BTC-EUR.
+
 ## 09/12/2026 — aba Investimentos e barra lateral no celular
 
 - **Barra vertical à esquerda também no celular** (antes ficava embaixo).

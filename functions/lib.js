@@ -52,11 +52,23 @@ async function chart(symbol) {
 /** Descobre o símbolo do Yahoo para um ativo (prefere bolsas alemãs, em EUR). */
 async function resolveTicker(asset) {
   if (asset.type === "crypto") {
-    const coin = String(asset.symbol || asset.name || "").toUpperCase().replace(/[^A-Z]/g, "");
-    const map = { BITCOIN: "BTC", ETHEREUM: "ETH", SOLANA: "SOL", CARDANO: "ADA", RIPPLE: "XRP", POLKADOT: "DOT", DOGECOIN: "DOGE", LITECOIN: "LTC" };
-    const sym = (map[coin] || coin.slice(0, 5)) + "-EUR";
-    await chart(sym);
-    return sym;
+    // aceita "Bitcoin", "Bitcoin (BTC)", "BTC", "Ethereum ETH", "XBT"...
+    const map = { BITCOIN: "BTC", XBT: "BTC", ETHEREUM: "ETH", ETHER: "ETH", SOLANA: "SOL", CARDANO: "ADA", RIPPLE: "XRP", POLKADOT: "DOT",
+      DOGECOIN: "DOGE", LITECOIN: "LTC", CHAINLINK: "LINK", AVALANCHE: "AVAX", POLYGON: "MATIC", TRON: "TRX", STELLAR: "XLM", BNB: "BNB", BINANCE: "BNB" };
+    const raw = String(asset.symbol || "") + " " + String(asset.name || "");
+    const cands = [];
+    const paren = raw.match(/\(([A-Za-z]{2,6})\)/); if (paren) cands.push(paren[1].toUpperCase());
+    for (const w of raw.toUpperCase().split(/[^A-Z]+/).filter(Boolean)) { if (map[w]) cands.push(map[w]); else if (w.length >= 2 && w.length <= 5) cands.push(w); }
+    for (const c of [...new Set(cands)]) { try { const r = await chart(c + "-EUR"); if (r.price != null) return c + "-EUR"; } catch (e) { /* tenta o próximo */ } }
+    // último recurso: busca do Yahoo por criptomoeda
+    try {
+      const j = await getJson(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(asset.name || asset.symbol || "")}&quotesCount=10&newsCount=0`);
+      for (const x of (j.quotes || []).filter(x => x.quoteType === "CRYPTOCURRENCY" && x.symbol)) {
+        const sym = x.symbol.replace(/-[A-Z]{3}$/, "-EUR");
+        try { const r = await chart(sym); if (r.price != null) return sym; } catch (e) { /* tenta o próximo */ }
+      }
+    } catch (e) { /* sem busca */ }
+    throw new Error(`criptomoeda não encontrada: ${asset.name || asset.symbol}`);
   }
   const queries = [asset.isin, asset.name].filter(Boolean);
   const found = new Map();
